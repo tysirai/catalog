@@ -1,0 +1,46 @@
+# TysirAI catalog
+
+The core catalog of [TysirAI](https://github.com/tysirai/tysirai): the details of datasets and
+models, kept outside the code and the package.
+
+| Folder | Content |
+|---|---|
+| `datasets/` | Dataset cards (`<name>/card.yaml`), with their splits files and manifests. No data. |
+| `protocols/<pack>/` | Evaluation protocols, `<name>-<version>.yaml`, and their prefix graphs. |
+| `boards/` | Leaderboard specifications. |
+| `configs/<pack>/` | Graph configurations of the published models of the zoo. |
+| `models/`, `stacks/` | Model cards and stacks (empty for now). |
+
+`catalog.yaml` marks the root (`schema: catalog/1`).
+
+## 1. Use
+
+The package fetches the catalog through its hosts at the first use and keeps it in the cache:
+
+```bash
+tysirai catalog status     # the setting, the version in use and the latest version
+tysirai catalog refresh    # move to the latest version
+```
+
+In `~/.tysirai/config.yaml` (or with `TYSIRAI_CATALOG`):
+
+```yaml
+catalog: tysirai/catalog                # the latest version (default)
+catalog: tysirai/catalog@v1             # a pinned version
+catalog: file:///path/to/catalog        # a local clone of this repository
+```
+
+A run records the catalog version it used.
+
+## 2. Changes
+
+1. Changes come by pull request and are checked by CI (`python scripts/check.py`: every card,
+   protocol and board loads, and every protocol finds its datasets, splits and labels).
+2. A change of a protocol that changes a number is a new version of the protocol, never an edit.
+3. Each merge to `main` is published as a new version (`v1`, `v2`, ...) on Hugging Face,
+   [huggingface.co/tysirai/catalog](https://huggingface.co/tysirai/catalog).
+
+## 3. License
+
+Apache-2.0. The cards describe datasets; they do not grant any right on them. The terms of each
+dataset are in its card.
