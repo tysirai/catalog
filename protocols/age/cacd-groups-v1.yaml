@@ -1,0 +1,30 @@
+# The samples, splits and face prefix of age/cacd@v1, scored as the 9 age classes of FairFace
+# for models that predict a class of age (face/age/group): class accuracy (primary) and
+# one-off accuracy (the predicted class at most one class away).
+protocol: protocol/2
+name: age/cacd-groups
+version: v1
+title: CACD, test folder of Paplham and Franc, FairFace age groups
+task: face/age/group
+inputs:
+  images: image
+target: age
+prediction: age:group
+preprocessing: the images as stored in the copy, decoded as RGB; the prefix detects one face per image with YuNet (the largest face) and aligns it by its 5 landmarks to a 224 x 224 crop with a margin of 0.4; the model gets the uint8 crops
+prefix:
+  graph: prefixes/yunet-align5-v1.json
+  output: faces
+  found: found
+metrics: [class_accuracy, one_off]
+primary: class_accuracy
+classes: [0, 3, 10, 20, 30, 40, 50, 60, 70]
+groups:
+  test:
+    title: Test set
+datasets:
+  - {name: CACD, dataset: tysirai/CACD-Age@v1, split: test, group: test}
+notes:
+  - Images where the prefix finds no face are not scored; their share is reported (no_face).
+  - Our detector (YuNet) differs from the one of Paplham and Franc (RetinaFace), so the results are not equal to theirs.
+  - The exact age of each label is put in its FairFace class (0-2, 3-9, 10-19, 20-29, 30-39, 40-49, 50-59, 60-69, 70+, numbered 0 to 8); the model predicts the class number.
+  - The ages of CACD are the year of the photo minus the year of birth; the authors say they are rough.
