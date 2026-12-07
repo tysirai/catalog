@@ -11,7 +11,7 @@ prediction: boxes
 detection:
   scores: scores
   valid: valid
-preprocessing: the images as stored in the copy, decoded as RGB, one at a time at their own size; each detector resizes them as its card states
+preprocessing: the images as stored in the copy, decoded as RGB, one at a time at their own size; the input size of the detector (resizing, padding, a size limit) is part of the model, set by its graph arguments, and the board states it for every entry
 metrics: [ap@easy, ap@medium, ap@hard]
 primary: ap@hard
 groups:
