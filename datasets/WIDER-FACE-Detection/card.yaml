@@ -1,0 +1,87 @@
+card: dataset-card/2
+name: tysirai/WIDER-FACE-Detection
+version: v1
+title: WIDER FACE, validation set
+tasks:
+- face/detection
+lineage:
+  paper: 'Yang, Luo, Loy and Tang, "WIDER FACE: A Face Detection Benchmark", CVPR 2016'
+  source: https://huggingface.co/datasets/CUHK-CSE/wider_face
+  images: WIDER dataset (images of 61 event classes)
+license:
+  name: CC-BY-NC-ND-4.0
+  url: https://huggingface.co/datasets/CUHK-CSE/wider_face
+  redistribution: allowed
+  commercial: forbidden
+  checked: '2026-12-07'
+acquire:
+  access: open
+  source: https://huggingface.co/datasets/CUHK-CSE/wider_face
+  instructions: Download data/WIDER_val.zip (362,752,168 bytes) of the dataset repository at revision
+    db171f1b7fedf4d3453e81297ff02f9915356d19 and unzip it; the copy is the folder that holds WIDER_val.
+    The ground truth of the evaluation is read by the face pack (label reader face.wider).
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - no_commercial
+  personal_data:
+  - faces
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  faces:
+    level: sample
+    type: det.boxes
+    scheme: 'every annotated face as x, y, w, h in pixels, from wider_face_val.mat of the evaluation tools
+      (39,708 faces)'
+    coverage: 1.0
+    sensitive: false
+  easy:
+    level: sample
+    type: det.subset
+    scheme: 0-based indices into faces of the faces of the Easy subset (wider_easy_val.mat, 7,211 faces)
+    coverage: 1.0
+    sensitive: false
+  medium:
+    level: sample
+    type: det.subset
+    scheme: 0-based indices into faces of the faces of the Medium subset (wider_medium_val.mat, 13,319
+      faces)
+    coverage: 1.0
+    sensitive: false
+  hard:
+    level: sample
+    type: det.subset
+    scheme: 0-based indices into faces of the faces of the Hard subset (wider_hard_val.mat, 31,958 faces)
+    coverage: 1.0
+    sensitive: false
+splits:
+  val:
+    size: 3226
+    official: true
+    note: The validation set; the test boxes are not released.
+variants:
+  official:
+    format: image-folder
+    labels: face.wider
+    columns:
+      image: path
+      faces: faces
+      easy: easy
+      medium: medium
+      hard: hard
+    manifest:
+      path: manifests/val.tsv
+      sha256: f3c8456a33268e4a1f4413093a8721443a3464afff74c0a7a0e4260dace930f2
+notes:
+- The license is the one of the Hugging Face card of CUHK-CSE/wider_face (CC BY-NC-ND 4.0), the repository
+  linked by the official homepage; the homepage itself could not be read on 2026-12-07 (TLS error).
+- The Easy, Medium and Hard lists are the ground-truth files of the official evaluation tools; they are not
+  in the Hugging Face copy. The face pack reads them from biubug6/Pytorch_Retinaface (widerface_evaluate/ground_truth,
+  MIT repository; the license of the files themselves is not stated) at commit b984b4b775b2c4dced95c1eadd195a5c7d32a60b,
+  checked against their SHA-256.
+- Faces outside a subset are ignored when that subset is scored (7,750 of the 39,708 faces are in no subset).

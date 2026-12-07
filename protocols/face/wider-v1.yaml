@@ -1,0 +1,25 @@
+# WIDER FACE validation set: AP on the Easy, Medium and Hard subsets, as its official evaluation.
+protocol: protocol/2
+name: face/wider
+version: v1
+title: WIDER FACE, validation set
+task: face/detection
+inputs:
+  images: image
+target: faces
+prediction: boxes
+detection:
+  scores: scores
+  valid: valid
+preprocessing: the images as stored in the copy, decoded as RGB, one at a time at their own size; the input size of the detector (resizing, padding, a size limit) is part of the model, set by its graph arguments, and the board states it for every entry
+metrics: [ap@easy, ap@medium, ap@hard]
+primary: ap@hard
+groups:
+  val:
+    title: Validation set
+datasets:
+  - {name: WIDER-FACE, dataset: tysirai/WIDER-FACE-Detection@v1, split: val, group: val}
+notes:
+  - The scores are normalized over the whole set, then AP is computed at 1,000 score thresholds with an IoU of 0.5, as the official evaluation (tysirai.eval.metrics.detection).
+  - Faces outside the subset that is scored are ignored; a prediction that matches one is neither a true nor a false positive.
+  - Published values were computed with other test settings (input size, multi-scale testing, flipping); the board says the setting of each model.
