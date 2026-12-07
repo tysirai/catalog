@@ -1,0 +1,24 @@
+{
+  "schema": "graph/1",
+  "task": "face/age/group",
+  "inputs": {
+    "images": "face"
+  },
+  "nodes": {
+    "classifier": {
+      "type": "age.ImageClassifier@1",
+      "args": {
+        "model": "dima806/fairface_age_image_detection",
+        "revision": "4e02ab8057ea7fd74b1670940995c5dfda3e6ec0",
+        "labels": ["0-2", "3-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "more than 70"],
+        "dtype": "float32"
+      },
+      "inputs": {
+        "faces": "images"
+      }
+    }
+  },
+  "outputs": {
+    "age:group": "classifier:group"
+  }
+}
