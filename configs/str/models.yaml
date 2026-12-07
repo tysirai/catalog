@@ -688,3 +688,58 @@ models:
     training_data: *parseq_real
     training_data_note: *parseq_real_note
     notes: []
+
+  ABINet-Synth-STR:
+    kind: rebuild
+    case_sensitive: false
+    reference:
+      runner: abinet_original
+      commit: 789743c56eacbf114c2d63dfaeada533098dd19a
+    card_notes:
+      - >-
+        Not in DTR as a public repository. The ABINet of the authors, trained on MJSynth and
+        SynthText; the main tables of the STR study use this model, and ABINet-STR (the real
+        data model of the PARSeq release) only for the pairs trained on real data. The weight
+        map is configs/str/<name>/weight_map.yaml of the TysirAI catalog. The fidelity set
+        holds the outputs of the original model (modules/model_abinet_iter.py of the
+        repository, three iterations), decoded as its CharsetMapper.
+      - >-
+        The weights are not redistributed: the license of the repository is "ABINet for
+        non-commercial purposes". Download the pretrained models of the README (Google Drive
+        or BaiduNetdisk), and rebuild from workdir/train-abinet/best-train-abinet.pth.
+      - >-
+        The TysirAI nodes (str.ABINetModel@1) were written from the ABINet paper and the names
+        and shapes of the checkpoints, not from the code of the repository; the tensors of this
+        checkpoint have the names and shapes of the graph.
+      - >-
+        Predicts 36 characters (lower case letters and digits).
+    paper: >-
+      Fang et al., "Read Like Humans: Autonomous, Bidirectional and Iterative Language
+      Modeling for Scene Text Recognition", CVPR 2021, arXiv:2103.06495
+    code: https://github.com/FangShancheng/ABINet
+    code_license: unknown
+    code_license_note: >-
+      GitHub shows NOASSERTION. The LICENSE file is titled "ABINet for non-commercial purposes"
+      and has the text of the BSD 3-clause license.
+    weights_license: unknown
+    weights_license_note: >-
+      No separate license is stated for the weights; they are released by the README of a
+      repository whose LICENSE is titled "ABINet for non-commercial purposes". They are
+      treated as non-commercial and not redistributed (kind rebuild).
+    copyright: Copyright (c) 2021, USTC
+    copyright_note: From LICENSE of the repository.
+    originals:
+      - file: best-train-abinet.pth
+    download:
+      - url: https://drive.google.com/file/d/1mYM_26qHUom_5NU7iutHneB_KHlLjL5y/view?usp=sharing
+        label: pretrained models (GoogleDrive), workdir/train-abinet/best-train-abinet.pth
+      - url: https://pan.baidu.com/s/1b3vyvPwvh_75FkPlp87czQ
+        label: pretrained models (BaiduNetdisk, password kwck)
+    training_data: [MJSynth, SynthText, WikiText-103]
+    training_data_note: >-
+      The README trains the vision model and the full model on MJSynth and SynthText, and
+      pre-trains the language model on WikiText-103.
+    notes:
+      - >-
+        Input as the test transform of the repository: RGB, resized with cv2.resize to
+        32 x 128 (bilinear_cv2 here), scaled to [0, 1], ImageNet mean and standard deviation.

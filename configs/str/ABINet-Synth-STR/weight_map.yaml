@@ -1,0 +1,6 @@
+# The released checkpoint of FangShancheng/ABINet (workdir/train-abinet/best-train-abinet.pth)
+# to the graph of config.json: the state dict is under "model", with the names of the graph.
+schema: weight-map/1
+key: model
+rules:
+  - rename: {match: '(.*)', to: 'nodes.model.\1'}
