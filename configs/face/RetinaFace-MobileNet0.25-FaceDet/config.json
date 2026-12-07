@@ -1,0 +1,26 @@
+{
+  "schema": "graph/1",
+  "task": "face/detection",
+  "inputs": {
+    "images": "image"
+  },
+  "nodes": {
+    "detect": {
+      "type": "face.RetinaFace@1",
+      "args": {
+        "score_threshold": 0.02,
+        "model": "tysirai/RetinaFace-MobileNet0.25-ONNX",
+        "revision": "4c01b57572d48cecc04cab22b99638469633773c"
+      },
+      "inputs": {
+        "images": "images"
+      }
+    }
+  },
+  "outputs": {
+    "boxes": "detect:boxes",
+    "landmarks": "detect:landmarks",
+    "scores": "detect:scores",
+    "valid": "detect:valid"
+  }
+}

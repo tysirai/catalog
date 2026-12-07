@@ -1,0 +1,18 @@
+# The face detection board: the published face detectors on face/wider@v1 (WIDER FACE val),
+# ranked by AP on the Hard subset. Each model runs at the setting of its card (input size,
+# score threshold), the setting of its own evaluation where it has one.
+# AP is not a mean of per-sample values: the intervals and rank groups resample the images and
+# compute AP again on each resample.
+# Built with: tysirai leaderboard build boards/face-detection.yaml --out <folder>
+board: board/1
+name: face-detection
+title: Face detection
+protocol: face/wider@v1
+primary:
+  metric: ap@hard
+  aggregate: mean_over_datasets
+models:
+  - tysirai/YuNet-FaceDet@v1
+  - tysirai/RetinaFace-MobileNet0.25-FaceDet@v1
+  - tysirai/CenterFace-FaceDet@v1
+  - tysirai/UltraLight-RFB640-FaceDet@v1

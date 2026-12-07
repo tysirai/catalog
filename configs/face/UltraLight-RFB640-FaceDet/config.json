@@ -1,0 +1,28 @@
+{
+  "schema": "graph/1",
+  "task": "face/detection",
+  "inputs": {
+    "images": "image"
+  },
+  "nodes": {
+    "detect": {
+      "type": "face.UltraLight@1",
+      "args": {
+        "score_threshold": 0.1,
+        "candidates": 800,
+        "top_k": 400,
+        "model": "Linzaer/Ultra-Light-Fast-Generic-Face-Detector-1MB",
+        "revision": "dffdddda9794a50607cba8f318507a28c1c27cab"
+      },
+      "inputs": {
+        "images": "images"
+      }
+    }
+  },
+  "outputs": {
+    "boxes": "detect:boxes",
+    "landmarks": "detect:landmarks",
+    "scores": "detect:scores",
+    "valid": "detect:valid"
+  }
+}
