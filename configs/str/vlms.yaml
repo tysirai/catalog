@@ -15,9 +15,12 @@
 #   prompt           instruction (chat), task token (prompt) or null (image_only)
 #   stop_strings     optional stop string (vlm.External@1)
 #   max_batch        most images generated at once (vlm.External@1); DTR generated 16 at once
+#   device_map       optional placement over all visible GPUs (vlm.External@1), for a model
+#                    too large for one GPU
 #   version          published version (default v1); a new graph is a new version
 #
-# Checked on 2026-12-04: commits and licenses with the Hugging Face API, papers on arXiv.
+# Checked on 2026-12-04 (Qwen3-VL-32B-FP8: 2026-12-07): commits and licenses with the Hugging
+# Face API, papers on arXiv.
 
 schema: str-vlms/1
 defaults:
@@ -80,4 +83,12 @@ models:
     revision: 259a3b64a14623c0ec91a045cb43f7c5af5fa6af
     license: other (Qwen license)
     paper: "Zhu et al., InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models, arXiv:2504.10479, 2025"
+    input_mode: chat
+  Qwen3-VL-32B-FP8-STR:
+    max_batch: 2  # as DTR ran it
+    device_map: auto  # the FP8 weights (about 35 GB) do not fit in one 24 GB GPU; DTR used 3
+    repository: Qwen/Qwen3-VL-32B-Instruct-FP8  # pre-quantized: FP8 weights, bfloat16 elsewhere
+    revision: 4bf2c2f39c37c0fede78bede4056e1f18cdf8109
+    license: Apache-2.0
+    paper: "Bai et al., Qwen3-VL Technical Report, arXiv:2511.21631, 2025"
     input_mode: chat

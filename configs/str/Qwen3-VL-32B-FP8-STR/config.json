@@ -1,0 +1,46 @@
+{
+  "schema": "graph/1",
+  "task": "str/recognition",
+  "inputs": {
+    "images": "image"
+  },
+  "nodes": {
+    "prompt": {
+      "type": "vlm.ChatPrompt@1",
+      "args": {
+        "text": "What word is written in this image? Reply with only the word, nothing else."
+      },
+      "inputs": {
+        "images": "images"
+      }
+    },
+    "generate": {
+      "type": "vlm.External@1",
+      "args": {
+        "model": "Qwen/Qwen3-VL-32B-Instruct-FP8",
+        "revision": "4bf2c2f39c37c0fede78bede4056e1f18cdf8109",
+        "max_new_tokens": 16,
+        "dtype": "bfloat16",
+        "input_mode": "chat",
+        "max_batch": 2,
+        "device_map": "auto"
+      },
+      "inputs": {
+        "chat": "prompt:chat"
+      }
+    },
+    "parse": {
+      "type": "str.WordParser@1",
+      "args": {
+        "mode": "trim"
+      },
+      "inputs": {
+        "text": "generate:text"
+      }
+    }
+  },
+  "outputs": {
+    "text:labels": "parse:labels",
+    "text:clean": "parse:clean"
+  }
+}
