@@ -38,3 +38,4 @@ models:
   - tysirai/Qwen2.5-VL-7B-STR@v2
   - tysirai/LLaVA-NeXT-Mistral-7B-STR@v2
   - tysirai/InternVL3-8B-STR@v2
+  - tysirai/Qwen3-VL-32B-FP8-STR@v1
