@@ -42,7 +42,103 @@ splits:
     size: 5522808
     official: false
     note: word crops cut from the scene images; the size of the copy used in the DTR study
-variants: {}
+variants:
+  parquet:
+    format: parquet
+    columns:
+      image: image
+      text: text
+    splits:
+      train:
+      - data/train-00000-of-00043.parquet
+      - data/train-00001-of-00043.parquet
+      - data/train-00002-of-00043.parquet
+      - data/train-00003-of-00043.parquet
+      - data/train-00004-of-00043.parquet
+      - data/train-00005-of-00043.parquet
+      - data/train-00006-of-00043.parquet
+      - data/train-00007-of-00043.parquet
+      - data/train-00008-of-00043.parquet
+      - data/train-00009-of-00043.parquet
+      - data/train-00010-of-00043.parquet
+      - data/train-00011-of-00043.parquet
+      - data/train-00012-of-00043.parquet
+      - data/train-00013-of-00043.parquet
+      - data/train-00014-of-00043.parquet
+      - data/train-00015-of-00043.parquet
+      - data/train-00016-of-00043.parquet
+      - data/train-00017-of-00043.parquet
+      - data/train-00018-of-00043.parquet
+      - data/train-00019-of-00043.parquet
+      - data/train-00020-of-00043.parquet
+      - data/train-00021-of-00043.parquet
+      - data/train-00022-of-00043.parquet
+      - data/train-00023-of-00043.parquet
+      - data/train-00024-of-00043.parquet
+      - data/train-00025-of-00043.parquet
+      - data/train-00026-of-00043.parquet
+      - data/train-00027-of-00043.parquet
+      - data/train-00028-of-00043.parquet
+      - data/train-00029-of-00043.parquet
+      - data/train-00030-of-00043.parquet
+      - data/train-00031-of-00043.parquet
+      - data/train-00032-of-00043.parquet
+      - data/train-00033-of-00043.parquet
+      - data/train-00034-of-00043.parquet
+      - data/train-00035-of-00043.parquet
+      - data/train-00036-of-00043.parquet
+      - data/train-00037-of-00043.parquet
+      - data/train-00038-of-00043.parquet
+      - data/train-00039-of-00043.parquet
+      - data/train-00040-of-00043.parquet
+      - data/train-00041-of-00043.parquet
+      - data/train-00042-of-00043.parquet
+    files:
+      data/train-00000-of-00043.parquet: 2fc69ae984024ff88dc85dae54f90f1790c2d384b5e720bcc76618bfd1c2ad42
+      data/train-00001-of-00043.parquet: ab1dba3f733d91102efec472af5e12b8e9195820e3c5dd788d7aec57df9d25a8
+      data/train-00002-of-00043.parquet: 9d462bf70abce69210e0777a21bfda9742e760f9d237e0aebba6bdd96546a223
+      data/train-00003-of-00043.parquet: 20dfa57527aec1a079e37f0943aedeb6f9d9a3d839aa3ef54c8186b07ad6849d
+      data/train-00004-of-00043.parquet: 5d435f2486e85e2b9b7587c4d9b46c8440fee58d79e2e22fc031df19c7c19080
+      data/train-00005-of-00043.parquet: 185b07b566570b4ed0a9d56517c8a73763d79d11f361bfacb940c9724ad9ee0a
+      data/train-00006-of-00043.parquet: cbf91f9c8fd297235bd6c080a8c57a8b6af13423329f60f97f113c2607401834
+      data/train-00007-of-00043.parquet: edd2f511b63017364eed861e96454dfe89fd340f5bbb8464fd817037f2553736
+      data/train-00008-of-00043.parquet: 0fbf10019f01d832e825ee16c87b16eb73b6e6222e0b1f79d6a813770385e80c
+      data/train-00009-of-00043.parquet: a026c9d506d9f57610e1f7df8f45a3a3d7a53501ea3c52d2bfd1cc5f7b72a124
+      data/train-00010-of-00043.parquet: 5d47d35baf3d7bf7de0fc75368719ca60778bceb86800ee36ccc68df3c785e67
+      data/train-00011-of-00043.parquet: 5a7f9a2baedc6dc70b901cf480e5ea9bfa2aef99cd1b0f82c4de819838a7c873
+      data/train-00012-of-00043.parquet: 115d7152925feeaac38d174145defd6d4b30f34518bd40c0b2a04f08982efd7a
+      data/train-00013-of-00043.parquet: 80d1cc10a59b0e3db9bc61b93399bccb1969badec64ad9d786ee554c723075b1
+      data/train-00014-of-00043.parquet: b322cb1b76d3bbda3842568cf685a35e8611829ab3e4caff921c2a707c977bcb
+      data/train-00015-of-00043.parquet: 9d1a1948c7bb6019c41610d9e90b1118b66b4989f0869dc543aab7d681f49a6a
+      data/train-00016-of-00043.parquet: d163397b9290d23f73784152fc2db7e3f63e417bd524b54eb28099271775c819
+      data/train-00017-of-00043.parquet: da43bb511b487615ee4d6d18342de44f023e75fb6a55586aff3ae30321123e29
+      data/train-00018-of-00043.parquet: 82975c3dc73bb049b2c1b68455b3c2b136564a68b266952af27adf50a5b7cb0d
+      data/train-00019-of-00043.parquet: e2f022757a3e4263e3a80e4d588bef4b429bf2dc040d8bd3200e4ce07a4b56a8
+      data/train-00020-of-00043.parquet: 2949a86fc93f2df807bb0af21ab4d4aaaf0db465aa00bf5a398ef4962f61ccc5
+      data/train-00021-of-00043.parquet: cecdd35e0da31c5a5a256fe1046830a8ef80fa3e71e3660ac6429d0e7c676ef0
+      data/train-00022-of-00043.parquet: c78a5178c7cefbcb3585d6ecc41741fbb9766026a5e22bd95582f60183f585fb
+      data/train-00023-of-00043.parquet: 7102465106f9cb9a3915563e1bda12af20727825bec9de77fad5b74e506ea942
+      data/train-00024-of-00043.parquet: 6ec4c494991d72e8a2a7e2b92081fceecd3882e90faa456d5263e3a3354501a7
+      data/train-00025-of-00043.parquet: 89fe918ff14593305c94945857cc677850939a0de1b318030be940b6791abafd
+      data/train-00026-of-00043.parquet: ed5e49d70adcaa13363da38a042cd87648cbe50fae452f2e20e7d7a8c418662e
+      data/train-00027-of-00043.parquet: 9981bacbff1638bf7b939f5f1a516d76ddfeb03d52ec56bdfa7493271051fe91
+      data/train-00028-of-00043.parquet: d89428d4dc082687e30e1105ddc224dc5fc3973845e39a96d22382d3811b55ed
+      data/train-00029-of-00043.parquet: fd94d1d2701f0e2c0df958a78925fbbbdbd4f373b59bdbb40c859f0bac5d942f
+      data/train-00030-of-00043.parquet: da86877f3a68bcf6350e673602af4247b650b89bc4ee8ae045d693286bc96138
+      data/train-00031-of-00043.parquet: a8831b068704733d0845156c805b4e761ebccb4cd6e47c67265efcb52dc7afee
+      data/train-00032-of-00043.parquet: 30859adab633a0c21cbc161d2ebe73e6b0c92a76b94d546d961cf10d7441f534
+      data/train-00033-of-00043.parquet: 521cc0f1821b641dcbd3e0d443b09a8b63fa98aa8ee68e759a93353f5168efdf
+      data/train-00034-of-00043.parquet: 3fafaf78f5b04593cf003cec248c33ad8b0a00344f32952a5af60ead1cd3a930
+      data/train-00035-of-00043.parquet: 6fe62b36b9fd0efb47d3f500ad4d1d0fc0b73b5ad19b0c449d061ac7d8ffeb1d
+      data/train-00036-of-00043.parquet: 52e5dfbd1f848a66d6d8edc5363a18ee8daf62de5c8aa0939aa67a15482bd05e
+      data/train-00037-of-00043.parquet: 1a89e852496bd6aba568e9cc4968203f24004f6c715f2f9dc10d15fdb54d8cbf
+      data/train-00038-of-00043.parquet: 96c26842ed31c0b9b20c7a786f6ec88c49ee95aadea2ad339d75cd078666910e
+      data/train-00039-of-00043.parquet: e1e8d39f8e0a99c15093799109a7d53e5888a4aa61076b55a0d1a28623b800a7
+      data/train-00040-of-00043.parquet: 481b95ed46d34f6a9b08ecac39bc69e1d026af100de65828bebb081c8dd5c38d
+      data/train-00041-of-00043.parquet: 4d99f425ca6343216349e2a22e9b1fea29e6be81199ed5af010e4c281d87e621
+      data/train-00042-of-00043.parquet: fa7b4d1bf154e9b4156767def663cb2fb28af73641fcde90fcbf6d08813e0825
 notes:
 - The terms grant a non-commercial research licence for 12 months, after which the content must be deleted,
   and forbid making it available to third parties.
+- The `parquet` variant describes the files of a local copy (word crops in the layout of the DTR study), so the
+  scanner recognizes it; no copy is distributed.
