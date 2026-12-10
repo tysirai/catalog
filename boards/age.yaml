@@ -1,11 +1,11 @@
-# The age estimation board: the published age models on the official releases of FG-NET,
+# The facial age estimation board: the published age models on the official releases of FG-NET,
 # UTKFace and CACD (real age), ranked by the mean MAE over the three protocols (UTKFace is the
 # mean of its 5 splits), lowest first. APPA-REAL (apparent age) is shown, not averaged.
 # Only runs that read the official releases (variant `release` of the cards) make rows.
 # Built with: tysirai leaderboard build boards/age.yaml --out <folder>
 board: board/1
 name: age
-title: Age estimation
+title: Facial age estimation
 protocols:
   - {ref: age/fg-net@v1}
   - {ref: age/utkface@v1}
