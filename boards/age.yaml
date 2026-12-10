@@ -1,0 +1,25 @@
+# The facial age estimation board: the published age models on the official releases of FG-NET,
+# UTKFace and CACD (real age), ranked by the mean MAE over the three protocols (UTKFace is the
+# mean of its 5 splits), lowest first. APPA-REAL (apparent age) is shown, not averaged.
+# Only runs that read the official releases (variant `release` of the cards) make rows.
+# Built with: tysirai leaderboard build boards/age.yaml --out <folder>
+board: board/1
+name: age
+title: Facial age estimation
+protocols:
+  - {ref: age/fg-net@v1}
+  - {ref: age/utkface@v1}
+  - {ref: age/cacd@v1}
+  - {ref: age/appa-real@v1, average: false}
+primary:
+  metric: mae
+  aggregate: mean_over_protocols
+data_variant: release
+models:
+  - tysirai/MiVOLO-v2-Age@v1
+  # VLMs of the STR board, zero-shot, with the prompt age_integer_v1
+  - tysirai/Qwen3-VL-2B-Age@v1
+  - tysirai/Qwen3-VL-8B-Age@v1
+  - tysirai/Qwen2.5-VL-7B-Age@v1
+  - tysirai/LLaVA-NeXT-Mistral-7B-Age@v1
+  - tysirai/InternVL3-8B-Age@v1
