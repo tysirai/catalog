@@ -1,0 +1,38 @@
+# ISIC 2016: the official test set; per-image Dice (primary), IoU, pixel metrics, pooled Dice and IoU, HD95.
+protocol: protocol/2
+name: seg/isic2016
+version: v1
+title: ISIC 2016, official test set
+task: medical/segmentation/2d
+inputs:
+  images: image
+target: mask
+prediction: seg:mask
+preprocessing: the images as stored in the release, decoded as RGB, one at a time at their own size; resizing to
+  the input size of the model, normalization, thresholding and resizing the mask back to the size of the image are
+  part of the model, and its card states them
+metrics:
+- dice
+- iou
+- accuracy
+- precision
+- recall
+- specificity
+- pooled_dice
+- pooled_iou
+- hd95
+primary: dice
+groups:
+  test:
+    title: Test set
+datasets:
+- name: ISIC2016
+  dataset: tysirai/ISIC-2016-Seg@v1
+  split: test
+  group: test
+  benchmark: isic/isic2016-official@v1
+notes:
+- Every metric is computed at the size of the label mask, on the binary prediction and the binary label; Dice and
+  IoU are computed per image, then averaged.
+- Published values were computed at the input size of each model (224, 256 or 128 pixels) and on bootstrap resamples
+  of the test set, so they differ from these values.
