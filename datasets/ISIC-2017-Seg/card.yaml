@@ -1,0 +1,68 @@
+card: dataset-card/2
+name: tysirai/ISIC-2017-Seg
+version: v1
+title: ISIC 2017, skin lesion segmentation
+tasks:
+- medical/segmentation/2d
+lineage:
+  paper: Codella et al., ISIC 2017 challenge (ISBI 2017), arXiv:1710.05006
+  source: https://challenge.isic-archive.com/data/
+  images: dermoscopic images of the ISIC Archive
+license:
+  name: CC0-1.0
+  url: https://challenge.isic-archive.com/data/
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-10'
+acquire:
+  access: open
+  source: https://challenge.isic-archive.com/data/
+  instructions: Download https://isic-archive.s3.amazonaws.com/challenges/2017/ISIC-2017_Test_v2_Data.zip (5,826,753,548
+    bytes); https://isic-archive.s3.amazonaws.com/challenges/2017/ISIC-2017_Test_v2_Part1_GroundTruth.zip (19,120,388
+    bytes) and unzip both into one folder; the copy is that folder. The masks are found by the label reader seg.isic.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  mask:
+    level: sample
+    type: seg.mask
+    scheme: binary lesion mask, 255 lesion and 0 background, one 8-bit grayscale PNG per image at the size of the
+      image
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 2000
+    official: true
+  val:
+    size: 150
+    official: true
+  test:
+    size: 600
+    official: true
+variants:
+  release:
+    format: image-folder
+    labels: seg.isic
+    columns:
+      image: path
+      mask: mask
+    manifest:
+      path: manifests/release.tsv
+      sha256: 'ec9e5b28b5bb3351a505bdc3ae7532d0b4109c6d4153d30c635f907bee73954a'
+notes:
+- CC-0, stated per year on the ISIC challenge data page.
+- The test images are the v2 archive of the challenge (ISIC-2017_Test_v2_Data.zip).
+- The test archive also holds superpixel images (<image>_superpixels.png) and a metadata file; they are not files
+  of the variant.
+- 'The variant release holds the test split only: the official test images and their masks (files of no split in
+  the manifest).'

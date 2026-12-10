@@ -1,0 +1,16 @@
+# ISIC 2016: the official parts of the release.
+benchmark: benchmark/1
+name: isic/isic2016-official
+version: v1
+title: ISIC 2016, the official splits
+dataset: tysirai/ISIC-2016-Seg@v1
+defined_by: Gutman et al., ISIC 2016 lesion segmentation challenge (ISBI 2016), arXiv:1605.01397
+kind: official
+folds:
+- parts:
+    train:
+      official: train
+      size: 900
+    test:
+      official: test
+      size: 379

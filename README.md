@@ -6,6 +6,7 @@ models, kept outside the code and the package.
 | Folder | Content |
 |---|---|
 | `datasets/` | Dataset cards (`<name>/card.yaml`), with their splits files and manifests. No data. |
+| `benchmarks/<domain>/` | Benchmarks, `<name>-<version>.yaml`: named and cited splits of one dataset (official parts or files of sample ids), with their split files. |
 | `protocols/<pack>/` | Evaluation protocols, `<name>-<version>.yaml`, and their prefix graphs. |
 | `boards/` | Leaderboard specifications. |
 | `configs/<pack>/` | Graph configurations of the published models of the zoo. |

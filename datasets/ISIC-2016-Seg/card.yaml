@@ -1,0 +1,66 @@
+card: dataset-card/2
+name: tysirai/ISIC-2016-Seg
+version: v1
+title: ISIC 2016, skin lesion segmentation
+tasks:
+- medical/segmentation/2d
+lineage:
+  paper: Gutman et al., ISIC 2016 lesion segmentation challenge (ISBI 2016), arXiv:1605.01397
+  source: https://challenge.isic-archive.com/data/
+  images: dermoscopic images of the ISIC Archive
+license:
+  name: CC0-1.0
+  url: https://challenge.isic-archive.com/data/
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-10'
+acquire:
+  access: open
+  source: https://challenge.isic-archive.com/data/
+  instructions: Download https://isic-archive.s3.amazonaws.com/challenges/2016/ISBI2016_ISIC_Part1_Test_Data.zip
+    (242,932,767 bytes); https://isic-archive.s3.amazonaws.com/challenges/2016/ISBI2016_ISIC_Part1_Test_GroundTruth.zip
+    (2,376,407 bytes) and unzip both into one folder; the copy is that folder. The masks are found by the label
+    reader seg.isic.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  mask:
+    level: sample
+    type: seg.mask
+    scheme: binary lesion mask, 255 lesion and 0 background, one 8-bit grayscale PNG per image at the size of the
+      image
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 900
+    official: true
+  test:
+    size: 379
+    official: true
+variants:
+  release:
+    format: image-folder
+    labels: seg.isic
+    columns:
+      image: path
+      mask: mask
+    manifest:
+      path: manifests/release.tsv
+      sha256: 'e59de83d840c86865cddc3931489426ce6cfee459ca493617cea0b9b16ff0f3f'
+notes:
+- CC-0, stated per year on the ISIC challenge data page.
+- There is no official validation set; papers split the 900 training images themselves, which a benchmark of the
+  catalog records.
+- The masks are named <image>_Segmentation.png (capital S) in this release.
+- 'The variant release holds the test split only: the official test images and their masks (files of no split in
+  the manifest).'

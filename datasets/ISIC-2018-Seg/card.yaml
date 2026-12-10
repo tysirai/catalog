@@ -1,0 +1,67 @@
+card: dataset-card/2
+name: tysirai/ISIC-2018-Seg
+version: v1
+title: ISIC 2018, skin lesion segmentation
+tasks:
+- medical/segmentation/2d
+lineage:
+  paper: Codella et al., ISIC 2018 challenge, arXiv:1902.03368
+  source: https://challenge.isic-archive.com/data/
+  images: dermoscopic images of the ISIC Archive
+license:
+  name: CC0-1.0
+  url: https://challenge.isic-archive.com/data/
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-10'
+acquire:
+  access: open
+  source: https://challenge.isic-archive.com/data/
+  instructions: Download https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task1-2_Test_Input.zip (2,370,457,338
+    bytes); https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task1_Test_GroundTruth.zip (9,680,101
+    bytes) and unzip both into one folder; the copy is that folder. The masks are found by the label reader seg.isic.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  mask:
+    level: sample
+    type: seg.mask
+    scheme: binary lesion mask, 255 lesion and 0 background, one 8-bit grayscale PNG per image at the size of the
+      image
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 2594
+    official: true
+  val:
+    size: 100
+    official: true
+  test:
+    size: 1000
+    official: true
+variants:
+  release:
+    format: image-folder
+    labels: seg.isic
+    columns:
+      image: path
+      mask: mask
+    manifest:
+      path: manifests/release.tsv
+      sha256: 'ba56d640e009277a3b50bc4ae996a03951a0f63d57f14466a5eade47e4f48942'
+notes:
+- CC0 1.0, in the LICENSE.txt and ATTRIBUTION.txt of the test archives and on the ISIC challenge data page.
+- Task 1 (lesion boundary segmentation). The test images and masks carry CC0 1.0 in the LICENSE.txt and ATTRIBUTION.txt
+  of their archives; the training images of Task 1-2 were not checked here.
+- 'The variant release holds the test split only: the official test images and their masks (files of no split in
+  the manifest).'

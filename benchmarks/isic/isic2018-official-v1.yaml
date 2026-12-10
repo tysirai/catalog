@@ -1,0 +1,19 @@
+# ISIC 2018: the official parts of the release.
+benchmark: benchmark/1
+name: isic/isic2018-official
+version: v1
+title: ISIC 2018, the official splits
+dataset: tysirai/ISIC-2018-Seg@v1
+defined_by: Codella et al., ISIC 2018 challenge, arXiv:1902.03368
+kind: official
+folds:
+- parts:
+    train:
+      official: train
+      size: 2594
+    val:
+      official: val
+      size: 100
+    test:
+      official: test
+      size: 1000
