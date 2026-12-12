@@ -1,0 +1,107 @@
+{
+  "schema": "graph/1",
+  "task": "audio/speaker/embedding",
+  "inputs": {
+    "audio": "audio"
+  },
+  "nodes": {
+    "speaker": {
+      "type": "voice.ReDimNet@1",
+      "args": {
+        "config": {
+          "C": 16,
+          "F": 72,
+          "block_1d_type": "conv+att",
+          "block_2d_type": "convnext_like",
+          "emb_bn": false,
+          "embed_dim": 192,
+          "global_context_att": true,
+          "group_divisor": 4,
+          "hop_length": 240,
+          "out_channels": null,
+          "pooling_func": "ASTP",
+          "stages_setup": [
+            [
+              1,
+              2,
+              1,
+              [
+                [
+                  3,
+                  3
+                ]
+              ],
+              12
+            ],
+            [
+              2,
+              2,
+              1,
+              [
+                [
+                  3,
+                  3
+                ]
+              ],
+              12
+            ],
+            [
+              1,
+              3,
+              1,
+              [
+                [
+                  3,
+                  3
+                ]
+              ],
+              12
+            ],
+            [
+              3,
+              4,
+              1,
+              [
+                [
+                  3,
+                  3
+                ]
+              ],
+              8
+            ],
+            [
+              1,
+              4,
+              1,
+              [
+                [
+                  3,
+                  3
+                ]
+              ],
+              8
+            ],
+            [
+              2,
+              4,
+              1,
+              [
+                [
+                  3,
+                  3
+                ]
+              ],
+              4
+            ]
+          ]
+        }
+      },
+      "inputs": {
+        "audio": "audio"
+      }
+    }
+  },
+  "outputs": {
+    "embedding": "speaker:embedding"
+  }
+}

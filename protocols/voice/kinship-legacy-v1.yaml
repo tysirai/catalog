@@ -1,0 +1,36 @@
+# KinshipVoice, legacy protocol: parent-child trials of the test split with one negative per positive,
+# matched on relation type and child gender only, as in earlier kinship-from-voice work. Kept to show
+# the demographic shortcut: a metadata-only baseline reaches 0.122 EER on these trials (paper).
+protocol: protocol/2
+name: voice/kinship-legacy
+version: v1
+title: KinshipVoice, test split, legacy parent-child trials
+task: audio/kinship/verification
+inputs:
+  audio: clip
+target: pair_type
+prediction: embedding
+preprocessing: each clip whole, as stored (mono WAV, 16 kHz), decoded to float32 in [-1, 1); one clip at a time, without padding
+verification:
+  key: pair_id
+  clips:
+    parent: parent_audio
+    child: child_audio
+  scoring: cosine
+metrics: [eer_roc, eer, tar@far1, tar@far5, tar@far10]
+primary: eer_roc
+groups:
+  test:
+    title: Test set
+datasets:
+  - name: KinshipVoice
+    dataset: tysirai/KinshipVoice-Kinship@v1
+    split: test
+    group: test
+    trials:
+      file: trials/kinshipvoice-legacy-test-v1.csv
+      sha256: 262346601ba9f4eae6551bf1ab190615dd5ddcdb3054723d91ae2f39a11fe30e
+notes:
+  - 417 positive trials (one per parent-child pair) and 417 negative trials (draw 0 of the paper's code, protocol/negatives.csv.gz, seed 0); a pair that appears twice is counted twice.
+  - The primary metric is the EER over the ROC operating points (eer_roc), as the paper computes the legacy numbers; eer (every threshold, with its interval) is also given.
+  - Negatives match the positive only in relation type and child gender, so country and language differ more often than in positives; use voice/kinship-matched@v1 to compare models.

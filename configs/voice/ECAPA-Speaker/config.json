@@ -1,0 +1,19 @@
+{
+  "schema": "graph/1",
+  "task": "audio/speaker/embedding",
+  "inputs": {
+    "audio": "audio"
+  },
+  "nodes": {
+    "speaker": {
+      "type": "voice.ECAPA@1",
+      "args": {},
+      "inputs": {
+        "audio": "audio"
+      }
+    }
+  },
+  "outputs": {
+    "embedding": "speaker:embedding"
+  }
+}
