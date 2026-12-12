@@ -1,0 +1,38 @@
+# KinshipVoice, matched protocol (primary protocol of the paper): parent-child trials of the test
+# split whose negatives share the parent's ISO country and at least one ISO language, scored by the
+# cosine similarity of speaker embeddings. EER (primary), its bootstrap interval, TAR at FAR 1, 5
+# and 10%.
+protocol: protocol/2
+name: voice/kinship-matched
+version: v1
+title: KinshipVoice, test split, demographics-matched parent-child trials
+task: audio/kinship/verification
+inputs:
+  audio: clip
+target: pair_type
+prediction: embedding
+preprocessing: each clip whole, as stored (mono WAV, 16 kHz), decoded to float32 in [-1, 1); one clip at a time, without padding
+verification:
+  key: pair_id
+  clips:
+    parent: parent_audio
+    child: child_audio
+  scoring: cosine
+metrics: [eer, tar@far1, tar@far5, tar@far10]
+primary: eer
+groups:
+  test:
+    title: Test set
+datasets:
+  - name: KinshipVoice
+    dataset: tysirai/KinshipVoice-Kinship@v1
+    split: test
+    group: test
+    trials:
+      file: trials/kinshipvoice-matched-test-v1.csv
+      sha256: f8251dcc06225e23b141c3fa37d5677176afca8c65cfcad07c2c0fc4f66e7461
+notes:
+  - 315 positive trials (each genuine parent-child pair once) and 901 negative trials (up to 3 per positive, from other families of the split with the same relation type and child gender, and the parent's ISO country and a shared ISO language); the negatives are those of seed 0 of the paper's code (protocol/negatives.csv.gz).
+  - Positives whose own parent and child do not match in country and language, or that have no eligible negative, are excluded, as in the paper.
+  - The EER counts each positive once and pools the negatives; the interval is a percentile bootstrap (2,000 resamples, positives and negatives resampled independently, seed 0).
+  - The trials file names each clip as <pair_id>/parent or <pair_id>/child; pair_type is the relation of the positive pair.

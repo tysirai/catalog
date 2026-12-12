@@ -1,0 +1,155 @@
+card: dataset-card/2
+name: tysirai/KinshipVoice-Kinship
+version: v1
+title: KinshipVoice
+tasks:
+- audio/kinship/verification
+lineage:
+  paper: 'Bekhouche et al., "KinshipVoice: An In-the-Wild, Multilingual Audio Dataset and Family-Disjoint
+    Benchmark for Speaker Kinship Verification", under review, 2026'
+  source: https://huggingface.co/datasets/Bekhouche/KinshipVoice
+license:
+  name: KinshipVoice terms (annotations CC BY-NC 4.0; audio under a non-commercial data use agreement)
+  url: https://huggingface.co/datasets/Bekhouche/KinshipVoice/blob/main/LICENSE.md
+  redistribution: forbidden
+  commercial: forbidden
+  checked: '2026-12-12'
+acquire:
+  access: license_agreement
+  source: https://huggingface.co/datasets/Bekhouche/KinshipVoice
+  instructions: Request access on the Hugging Face page (gated, click-through data use agreement), then
+    download the parquet shards of `data/`.
+governance:
+  status: active
+  access: licensed
+  allowed_uses:
+  - research
+  - teaching
+  - no_redistribution
+  - no_commercial
+  - no_voice_cloning
+  personal_data:
+  - voice
+  - minors
+  - gender
+  - country
+  - language
+samples:
+  id: '{split}/{row}'
+  media:
+    parent_audio: audio
+    child_audio: audio
+layers:
+  pair_id:
+    level: pair
+    type: id.pair
+    scheme: pseudonymous code of the pair (P0001), unique over the splits; the trials of the protocols
+      name a clip as <pair_id>/parent or <pair_id>/child
+  family_id:
+    level: pair
+    type: id.family
+    scheme: pseudonymous code of the family; the splits are family-disjoint
+  pair_type:
+    level: pair
+    type: kinship.relation
+    scheme: 'relation of the two speakers: Father-Son, Father-Daughter, Mother-Son, Mother-Daughter, Brother-Brother,
+      Sister-Sister or Brother-Sister'
+  annotator:
+    level: pair
+    type: id.annotator
+    scheme: pseudonymous code of the annotator who collected the pair
+  parent_speaker:
+    level: pair
+    type: id.speaker
+    scheme: pseudonymous code of the speaker of the first clip (the parent, or the first sibling)
+  child_speaker:
+    level: pair
+    type: id.speaker
+    scheme: pseudonymous code of the speaker of the second clip (the child, or the second sibling)
+  parent_gender:
+    level: pair
+    type: speaker.gender
+    scheme: gender of the first speaker as the annotator recorded it (M or F)
+  child_gender:
+    level: pair
+    type: speaker.gender
+    scheme: gender of the second speaker as the annotator recorded it (M or F)
+  parent_country:
+    level: pair
+    type: speaker.country
+    scheme: country of the first speaker as the annotator recorded it (free text)
+    sensitive: true
+  child_country:
+    level: pair
+    type: speaker.country
+    scheme: country of the second speaker as the annotator recorded it (free text)
+    sensitive: true
+  parent_language:
+    level: pair
+    type: speaker.language
+    scheme: language spoken in the first clip as the annotator recorded it (free text)
+  child_language:
+    level: pair
+    type: speaker.language
+    scheme: language spoken in the second clip as the annotator recorded it (free text)
+splits:
+  train:
+    size: 2037
+    official: true
+  validation:
+    size: 437
+    official: true
+  test:
+    size: 422
+    official: true
+variants:
+  parquet:
+    format: parquet
+    columns:
+      pair_id: pair_id
+      family_id: family_id
+      pair_type: pair_type
+      annotator: annotator
+      parent_speaker: parent_speaker
+      child_speaker: child_speaker
+      parent_gender: parent_gender
+      child_gender: child_gender
+      parent_country: parent_country
+      child_country: child_country
+      parent_language: parent_language
+      child_language: child_language
+      parent_audio: parent_audio
+      child_audio: child_audio
+    splits:
+      train:
+      - data/train-00000-of-00006.parquet
+      - data/train-00001-of-00006.parquet
+      - data/train-00002-of-00006.parquet
+      - data/train-00003-of-00006.parquet
+      - data/train-00004-of-00006.parquet
+      - data/train-00005-of-00006.parquet
+      validation:
+      - data/validation-00000-of-00002.parquet
+      - data/validation-00001-of-00002.parquet
+      test:
+      - data/test-00000-of-00002.parquet
+      - data/test-00001-of-00002.parquet
+    files:
+      data/train-00000-of-00006.parquet: 77c5d1994cf80c49ce7ef7af900d808f72dc655f22d857b3228a0c77805168f0
+      data/train-00001-of-00006.parquet: 7ddab9959cb60f2c9cd9eb19b3a85ef4a0a91a1f6661b806fb7ec40f5ceb8ed2
+      data/train-00002-of-00006.parquet: 8387ad27652ec3319e28a5e0735c7a77b64d7e7cb7f8d857f00748ab5da30f6b
+      data/train-00003-of-00006.parquet: 4cdbf2ff3bcdcc3b5bbdff266f95f30b854de6d803237176b142dfef1e512772
+      data/train-00004-of-00006.parquet: cc3d1c34a74fd004a6a20c33a29cc53570f54097bbf351ab02e37e765a7e5bb1
+      data/train-00005-of-00006.parquet: 05bd256bb0802a6928db83c5c0c97d907fe5c400d804c8cf275f42b557177716
+      data/validation-00000-of-00002.parquet: 96ca83b39a53d09b7032d2cdb7d614e66b099b16e06ccdfc88eae8e06522be5c
+      data/validation-00001-of-00002.parquet: 3d7480901ea369705f34baaf3eee87056408cc07c69e746fd323e9a24037e15a
+      data/test-00000-of-00002.parquet: 9530cb29f33f2e65c86b58beee3e74975c513f65f780ab874cbb7a486d820aad
+      data/test-00001-of-00002.parquet: cd9fc629d0e037b21e078cb863b5de206ad68ded58f5a99730ff2203ad3c9b64
+notes:
+- One sample is one pair of clips (mono WAV, 16 kHz) of public figures recorded on YouTube; some speakers
+  were minors at the time of recording. The audio stays with its owners and is not redistributed.
+- The files of the parquet variant are those of the Hugging Face dataset repository Bekhouche/KinshipVoice
+  (gated, automatic approval) at revision a4255a5f65e4de5bb00bbb40be9423e1343852e6.
+- 'The trials of the protocols are in catalog/protocols/voice/trials: the matched protocol of the paper
+  (negatives share the parent''s ISO country and a language) and the legacy one (relation type and child
+  gender only).'
