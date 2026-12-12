@@ -104,9 +104,6 @@ splits:
     official: true
 variants:
   parquet:
-    host: huggingface
-    repo: Bekhouche/KinshipVoice
-    revision: a4255a5f65e4de5bb00bbb40be9423e1343852e6
     format: parquet
     columns:
       pair_id: pair_id
@@ -151,8 +148,8 @@ variants:
 notes:
 - One sample is one pair of clips (mono WAV, 16 kHz) of public figures recorded on YouTube; some speakers
   were minors at the time of recording. The audio stays with its owners and is not redistributed.
-- The parquet variant is the Hugging Face dataset repository at the revision of the card (gated, automatic
-  approval).
+- The files of the parquet variant are those of the Hugging Face dataset repository Bekhouche/KinshipVoice
+  (gated, automatic approval) at revision a4255a5f65e4de5bb00bbb40be9423e1343852e6.
 - 'The trials of the protocols are in catalog/protocols/voice/trials: the matched protocol of the paper
   (negatives share the parent''s ISO country and a language) and the legacy one (relation type and child
   gender only).'
