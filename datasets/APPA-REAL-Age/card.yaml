@@ -42,13 +42,15 @@ layers:
   apparent:
     level: sample
     type: age.apparent
-    scheme: mean of the apparent age votes, about 38 votes per image, in gt_avg_<split>.csv
+    scheme: mean of the apparent age votes (about 38 per image), rounded to a year, from the split file
+      of Paplham and Franc (CLAP2016.json); gt_avg_<split>.csv of the release has the exact mean
     coverage: 1.0
     sensitive: false
   apparent_std:
     level: sample
     type: age.apparent_std
-    scheme: standard deviation of the apparent age votes, in gt_avg_<split>.csv
+    scheme: population standard deviation of the apparent age votes, from the split file of Paplham
+      and Franc (CLAP2016.json); gt_avg_<split>.csv of the release has the sample standard deviation
     coverage: 1.0
     sensitive: false
   gender:
