@@ -51,6 +51,36 @@ layers:
     scheme: standard deviation of the apparent age votes, in gt_avg_<split>.csv
     coverage: 1.0
     sensitive: false
+  gender:
+    level: sample
+    type: face.gender
+    scheme: male or female, column gender of allcategories_<split>.csv (extended annotations)
+    coverage: 1.0
+    sensitive: false
+  race:
+    level: sample
+    type: face.ethnicity
+    scheme: caucasian, asian or afroamerican, column race of allcategories_<split>.csv
+    coverage: 1.0
+    sensitive: true
+  makeup:
+    level: sample
+    type: face.makeup
+    scheme: makeup, nomakeup, verysubtle or notclear, column makeup of allcategories_<split>.csv
+    coverage: 1.0
+    sensitive: false
+  time:
+    level: sample
+    type: image.period
+    scheme: modernphoto or oldphoto, column time of allcategories_<split>.csv
+    coverage: 1.0
+    sensitive: false
+  happiness:
+    level: sample
+    type: face.expression
+    scheme: happy, slightlyhappy, neutral or other, column happiness of allcategories_<split>.csv
+    coverage: 1.0
+    sensitive: false
 splits:
   train:
     size: 4113
@@ -66,4 +96,10 @@ notes:
 - The page asks to cite also Clapes et al., CVPR Workshops 2018, https://doi.org/10.1109/CVPRW.2018.00314.
 - Each image X.jpg comes with X.jpg_face.jpg, a cropped and rotated face with a margin of 40%; the age
   protocols use the original image.
-- The ChaLearn site marks the page as deprecated; the column names of the CSV files were not checked.
+- The ChaLearn site marks the page as deprecated.
+- The columns of the CSV files were checked on an official copy on 2026-12-13. gt_avg_<split>.csv has
+  file_name, num_ratings, apparent_age_avg, apparent_age_std and real_age; allcategories_<split>.csv
+  has file, gender, race, makeup, time and happiness, for all 7,591 images.
+- The apparent age and its standard deviation are read from the split file of Paplham and Franc,
+  which rounds the mean to a year and gives the population standard deviation; gt_avg_<split>.csv
+  has the exact mean and the sample standard deviation.
