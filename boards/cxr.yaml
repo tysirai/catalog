@@ -1,0 +1,24 @@
+# The chest X-ray board: the published multi-label chest X-ray models on the official test
+# split of NIH ChestX-ray14 (cxr/nih14@v1, 25,596 images), ranked by the mean AUROC over the
+# 14 findings, highest first. Only runs that read the official release (variant `release` of
+# the card) make rows.
+# CheXNet and TorchXRayVision ResNet50 were trained on random splits of NIH ChestX-ray14, not
+# the official one, so images of the official test split are likely in their training data;
+# their cards say so. BiomedCLIP and CheXzero are zero-shot (no NIH training).
+# Built with: tysirai leaderboard build boards/cxr.yaml --out <folder>
+board: board/1
+name: cxr
+title: Chest X-ray classification
+protocol: cxr/nih14@v1
+primary:
+  metric: auroc_mean
+  aggregate: mean_over_datasets
+data_variant: release
+models:
+  - tysirai/XRV-DenseNet121-NIH-CXR@v1
+  - tysirai/XRV-DenseNet121-All-CXR@v1
+  - tysirai/XRV-ResNet50-512-All-CXR@v1
+  - tysirai/CheXNet-DenseNet121-CXR@v1
+  # zero-shot, scored by prompts
+  - tysirai/BiomedCLIP-ZeroShot-CXR@v1
+  - tysirai/CheXzero-Ensemble-CXR@v1
