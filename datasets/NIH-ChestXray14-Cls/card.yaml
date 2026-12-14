@@ -21,7 +21,8 @@ acquire:
   source: https://nihcc.app.box.com/v/ChestXray-NIHCC
   instructions: From the Box folder, download images/images_001.tar.gz to images_012.tar.gz (42 GB in all),
     Data_Entry_2017_v2020.csv (9,003,496 bytes), train_val_list.txt and test_list.txt, and unpack the archives into
-    one folder with the three files.
+    one folder with the three files; the copy is that folder (images/ and the three files). The labels are read by
+    the label reader cxr.nih14.
 governance:
   status: active
   access: public
@@ -51,7 +52,16 @@ splits:
     size: 25596
     official: true
     note: test_list.txt, released on 2017-12-14 (SHA-256 38ca5ef7f756092946f57c1a59faca882ed589a1ab1f72590b45dc06c6d5e1cc).
-variants: {}
+variants:
+  release:
+    format: image-folder
+    labels: cxr.nih14
+    columns:
+      image: path
+      findings: findings
+    manifest:
+      path: manifests/release.tsv
+      sha256: dbc9d961bd20a01dcae9b72e9910c9689231f4af67be28eb6ecdaa1ea9f58bb1
 notes:
 - 'Terms, from FAQ_CHESTXRAY.pdf (Q04): the use of the dataset is unrestricted, but users link the original download
   site, acknowledge the NIH Clinical Center and cite the CVPR 2017 paper. Redistribution and commercial use are not
@@ -67,5 +77,5 @@ notes:
 - 'Since 2026-10-09 the maintainers list pixel-identical images (LOG_CHESTXRAY.pdf). Four pairs cross the official
   split: test images 00005681_024, 00017214_007 (twice) and 00028328_000 equal training images 00027864_003,
   00012388_000, 00012388_001 and 00027864_000.'
-- A variant (the files of a local copy and their checksums) is added when a copy is checked; until then the card
-  describes the data only.
+- 'The variant release is the official release: the 12 archives checked against the MD5 of FAQ_CHESTXRAY.pdf
+  (Q07), unpacked, with the label file and the two list files (files of no split in the manifest).'
