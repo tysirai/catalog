@@ -1,0 +1,63 @@
+# The VLMs of the chest X-ray board (tysirai#318): general vision-language models used
+# zero-shot through vlm.YesNoScore@1. Each image is asked one question per finding of
+# cxr/nih14@v1 with the prompt cxr_yesno_v1 (tysirai.packs.cxr.vlm.CXR_YESNO_V1); the score of a
+# finding is the probability of "yes" against "no" at the first answer token. The weights stay
+# in their own repositories at a pinned commit. One folder per entry,
+# configs/cxr/<name>/config.json, written by scripts/cxr_vlms.py.
+#
+# Fields:
+#   repository       repository of the weights on Hugging Face
+#   revision         pinned commit
+#   license          license of the weights, from the repository card
+#   paper            reference (as on the STR board for the same family)
+#   version          published version (default v1)
+#
+# Checked on 2026-12-14: commits and licenses with the Hugging Face API.
+
+schema: cxr-vlms/1
+defaults:
+  prompt_name: cxr_yesno_v1
+  image_size: 448  # each image resized to 448 x 448 before the processor
+  dtype: bfloat16
+  max_batch: 112  # conversations at once: 8 images x 14 questions
+models:
+  Qwen3-VL-2B-CXR:
+    repository: Qwen/Qwen3-VL-2B-Instruct
+    revision: 89644892e4d85e24eaac8bacfd4f463576704203
+    license: Apache-2.0
+    paper: "Bai et al., Qwen3-VL Technical Report, arXiv:2511.21631, 2025"
+  Qwen3-VL-8B-CXR:
+    repository: Qwen/Qwen3-VL-8B-Instruct
+    revision: 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b
+    license: Apache-2.0
+    paper: "Bai et al., Qwen3-VL Technical Report, arXiv:2511.21631, 2025"
+  Qwen3-VL-32B-CXR:
+    repository: Qwen/Qwen3-VL-32B-Instruct
+    revision: 0cfaf48183f594c314753d30a4c4974bc75f3ccb
+    license: Apache-2.0
+    paper: "Bai et al., Qwen3-VL Technical Report, arXiv:2511.21631, 2025"
+  Qwen3-VL-30B-A3B-CXR:
+    repository: Qwen/Qwen3-VL-30B-A3B-Instruct
+    revision: 9c4b90e1e4ba969fd3b5378b57d966d725f1b86c
+    license: Apache-2.0
+    paper: "Bai et al., Qwen3-VL Technical Report, arXiv:2511.21631, 2025"
+  Qwen2.5-VL-7B-CXR:
+    repository: Qwen/Qwen2.5-VL-7B-Instruct
+    revision: cc594898137f460bfe9f0759e9844b3ce807cfb5
+    license: Apache-2.0
+    paper: "Bai et al., Qwen2.5-VL Technical Report, arXiv:2502.13923, 2025"
+  Qwen2.5-VL-32B-CXR:
+    repository: Qwen/Qwen2.5-VL-32B-Instruct
+    revision: 7cfb30d71a1f4f49a57592323337a4a4727301da
+    license: Apache-2.0
+    paper: "Bai et al., Qwen2.5-VL Technical Report, arXiv:2502.13923, 2025"
+  LLaVA-NeXT-Mistral-7B-CXR:
+    repository: llava-hf/llava-v1.6-mistral-7b-hf
+    revision: 2424fdd47412fccc66d91719126b420e9fbd7065
+    license: Apache-2.0
+    paper: "Liu et al., LLaVA-NeXT: Improved Reasoning, OCR, and World Knowledge, blog post, 2024, https://llava-vl.github.io/blog/2024-01-30-llava-next/"
+  InternVL3-8B-CXR:
+    repository: OpenGVLab/InternVL3-8B-hf
+    revision: 259a3b64a14623c0ec91a045cb43f7c5af5fa6af
+    license: other (Qwen license)
+    paper: "Zhu et al., InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models, arXiv:2504.10479, 2025"
