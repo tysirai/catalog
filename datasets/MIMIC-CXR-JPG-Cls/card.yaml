@@ -1,0 +1,54 @@
+card: dataset-card/2
+name: tysirai/MIMIC-CXR-JPG-Cls
+version: v1
+title: MIMIC-CXR-JPG 2.1.0
+tasks:
+- medical/classification/multilabel
+lineage:
+  paper: '[CITATION NEEDED]'
+  source: https://physionet.org/content/mimic-cxr-jpg/2.1.0/
+  images: JPG chest radiographs derived from MIMIC-CXR
+license:
+  name: PhysioNet Credentialed Health Data License 1.5.0
+  url: https://physionet.org/content/mimic-cxr-jpg/2.1.0/
+  redistribution: forbidden
+  commercial: unstated
+  checked: '2026-12-14'
+acquire:
+  access: credentialed
+  source: https://physionet.org/content/mimic-cxr-jpg/2.1.0/
+  instructions: Become a credentialed PhysioNet user, complete the CITI course Data or Specimens Only Research, sign
+    the PhysioNet Credentialed Health Data Use Agreement 1.5.0, then download the files of the project.
+governance:
+  status: active
+  access: credentialed
+  allowed_uses:
+  - research
+  - no_redistribution
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  findings:
+    level: sample
+    type: multilabel.labels
+    scheme: 14 labels per study from the CheXpert labeler (mimic-cxr-2.0.0-chexpert.csv.gz) or the NegBio labeler
+      (mimic-cxr-2.0.0-negbio.csv.gz); 1.0 positive, 0.0 negative, -1.0 uncertain, blank not mentioned
+    coverage: 1.0
+    sensitive: true
+splits:
+  all:
+    size: 377110
+    official: false
+    note: All JPG images of version 2.1.0; the official split (mimic-cxr-2.0.0-split.csv.gz, parts train, validate
+      and test) is added with its sizes when a copy is checked.
+variants: {}
+notes:
+- 'Version 2.1.0, published 2024-03-12. Labels are per study: 2,414 studies have no CheXpert label, and every study
+  has a NegBio label (PhysioNet page).'
+- 'mimic-cxr-2.1.0-test-set-labeled.csv holds radiologist labels of the test set (PhysioNet page).'
+- 'Terms (license and data use agreement 1.5.0, items 3 and 6): no sharing of access to the data with anyone
+  else, and use for lawful scientific research only. Commercial use is not named. No image is copied to the Hub. Models trained on it are linked, not copied.'
