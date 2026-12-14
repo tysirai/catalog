@@ -51,6 +51,8 @@ notes:
   could not be labelled (no findings or impression section) and have no row, so the label files hold a strict subset
   of the studies. In the CheXpert file, 2,414 studies have a row with no label value; every study in the NegBio file
   has a label (PhysioNet page).'
+- 'The coverage of findings stays 1.0 until a copy is checked: the images of the 8 unlabelled studies have no value,
+  and their number is not on the PhysioNet page. The exact coverage is set from the files with the first variant.'
 - 'mimic-cxr-2.1.0-test-set-labeled.csv holds radiologist labels of the test set (PhysioNet page).'
 - 'Terms (license and data use agreement 1.5.0, items 3 and 6): no sharing of access to the data with anyone
   else, and use for lawful scientific research only. Commercial use is not named. No image is copied to the Hub. Models trained on it are linked, not copied.'
