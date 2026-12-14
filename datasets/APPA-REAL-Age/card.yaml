@@ -19,7 +19,8 @@ acquire:
   access: open
   source: https://data.chalearnlap.cvc.uab.cat/AppaRealAge/appa-real-release.zip
   instructions: Download appa-real-release.zip (885,442,010 bytes); the extended annotations are a separate
-    archive.
+    archive. The apparent and apparent_std layers read CLAP2016.json, at the root of
+    github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases at commit 9be639bc.
 governance:
   status: active
   access: public
@@ -42,13 +43,45 @@ layers:
   apparent:
     level: sample
     type: age.apparent
-    scheme: mean of the apparent age votes, about 38 votes per image, in gt_avg_<split>.csv
+    scheme: mean of the apparent age votes (about 38 per image), rounded to a year, from the split file
+      of Paplham and Franc (CLAP2016.json); gt_avg_<split>.csv of the release has the exact mean
     coverage: 1.0
     sensitive: false
   apparent_std:
     level: sample
     type: age.apparent_std
-    scheme: standard deviation of the apparent age votes, in gt_avg_<split>.csv
+    scheme: population standard deviation of the apparent age votes, from the split file of Paplham
+      and Franc (CLAP2016.json); gt_avg_<split>.csv of the release has the sample standard deviation
+    coverage: 1.0
+    sensitive: false
+  gender:
+    level: sample
+    type: face.gender
+    scheme: male or female, column gender of allcategories_<split>.csv (extended annotations)
+    coverage: 1.0
+    sensitive: false
+  race:
+    level: sample
+    type: face.ethnicity
+    scheme: caucasian, asian or afroamerican, column race of allcategories_<split>.csv
+    coverage: 1.0
+    sensitive: true
+  makeup:
+    level: sample
+    type: face.makeup
+    scheme: makeup, nomakeup, verysubtle or notclear, column makeup of allcategories_<split>.csv
+    coverage: 1.0
+    sensitive: false
+  time:
+    level: sample
+    type: image.period
+    scheme: modernphoto or oldphoto, column time of allcategories_<split>.csv
+    coverage: 1.0
+    sensitive: false
+  happiness:
+    level: sample
+    type: face.expression
+    scheme: happy, slightlyhappy, neutral or other, column happiness of allcategories_<split>.csv
     coverage: 1.0
     sensitive: false
 splits:
@@ -66,4 +99,10 @@ notes:
 - The page asks to cite also Clapes et al., CVPR Workshops 2018, https://doi.org/10.1109/CVPRW.2018.00314.
 - Each image X.jpg comes with X.jpg_face.jpg, a cropped and rotated face with a margin of 40%; the age
   protocols use the original image.
-- The ChaLearn site marks the page as deprecated; the column names of the CSV files were not checked.
+- The ChaLearn site marks the page as deprecated.
+- The columns of the CSV files were checked on an official copy on 2026-12-13. gt_avg_<split>.csv has
+  file_name, num_ratings, apparent_age_avg, apparent_age_std and real_age; allcategories_<split>.csv
+  has file, gender, race, makeup, time and happiness, for all 7,591 images.
+- The apparent age and its standard deviation are read from the split file of Paplham and Franc,
+  which rounds the mean to a year and gives the population standard deviation; gt_avg_<split>.csv
+  has the exact mean and the sample standard deviation.
