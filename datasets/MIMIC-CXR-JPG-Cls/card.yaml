@@ -47,8 +47,10 @@ splits:
       and test) is added with its sizes when a copy is checked.
 variants: {}
 notes:
-- 'Version 2.1.0, published 2024-03-12. Labels are per study: 2,414 studies have no CheXpert label, and every study
-  has a NegBio label (PhysioNet page).'
+- 'Version 2.1.0, published 2024-03-12. Labels are per study: 227,827 studies have a row in the label files; 8 studies
+  could not be labelled (no findings or impression section) and have no row, so the label files hold a strict subset
+  of the studies. In the CheXpert file, 2,414 studies have a row with no label value; every study in the NegBio file
+  has a label (PhysioNet page).'
 - 'mimic-cxr-2.1.0-test-set-labeled.csv holds radiologist labels of the test set (PhysioNet page).'
 - 'Terms (license and data use agreement 1.5.0, items 3 and 6): no sharing of access to the data with anyone
   else, and use for lawful scientific research only. Commercial use is not named. No image is copied to the Hub. Models trained on it are linked, not copied.'

@@ -54,7 +54,7 @@ datasets:
   benchmark: cxr/nih14-official@v1
 notes:
 - The scores are compared at the AUROC level, so a model may give probabilities or logits.
-- Four test images equal training images pixel for pixel (see the card); they are kept, so the split is the
-  official one, and a model trained on train_val has seen them.
+- Three test images form four pixel-identical pairs with training images (see the card); they are kept, so the
+  split is the official one, and a model trained on train_val has seen them.
 - A model trained on a random split of all images (as several CheXNet reimplementations) has seen test images; its
   board row is flagged.
