@@ -1,0 +1,58 @@
+card: dataset-card/2
+name: tysirai/VinDr-CXR-Cls
+version: v1
+title: VinDr-CXR 1.0.0
+tasks:
+- medical/classification/multilabel
+lineage:
+  paper: '[CITATION NEEDED]'
+  source: https://physionet.org/content/vindr-cxr/1.0.0/
+  images: chest radiographs in DICOM format
+license:
+  name: PhysioNet Credentialed Health Data License 1.5.0
+  url: https://physionet.org/content/vindr-cxr/1.0.0/
+  redistribution: forbidden
+  commercial: unstated
+  checked: '2026-12-14'
+acquire:
+  access: credentialed
+  source: https://physionet.org/content/vindr-cxr/1.0.0/
+  instructions: Become a credentialed PhysioNet user, complete the CITI course Data or Specimens Only Research, sign
+    the PhysioNet Credentialed Health Data Use Agreement 1.5.0, then download the files of the project.
+governance:
+  status: active
+  access: credentialed
+  allowed_uses:
+  - research
+  - no_redistribution
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  findings:
+    level: sample
+    type: multilabel.labels
+    scheme: 6 global labels (Lung tumor, Pneumonia, Tuberculosis, Other diseases, COPD, No finding), from
+      image_labels_train.csv and image_labels_test.csv
+    coverage: 1.0
+    sensitive: true
+splits:
+  train:
+    size: 15000
+    official: true
+    note: Each image labelled by 3 radiologists.
+  test:
+    size: 3000
+    official: true
+    note: Labelled by the consensus of 5 radiologists.
+variants: {}
+notes:
+- 'Version 1.0.0, published 2021-06-22. Besides the 6 global labels, 22 local labels are boxes around the
+  abnormalities (annotations_train.csv, annotations_test.csv); they are not a layer of this card.'
+- 'Train: 10,606 normal and 4,394 abnormal; test: 2,052 normal and 948 abnormal (PhysioNet page).'
+- How the 3 labels of a training image are merged is a choice of each protocol.
+- 'Terms (license and data use agreement 1.5.0, items 3 and 6): no sharing of access to the data with anyone
+  else, and use for lawful scientific research only. Commercial use is not named. No image is copied to the Hub.'

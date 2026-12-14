@@ -1,0 +1,81 @@
+card: dataset-card/2
+name: tysirai/NIH-ChestXray14-Cls
+version: v1
+title: NIH ChestX-ray14
+tasks:
+- medical/classification/multilabel
+lineage:
+  paper: 'Wang, Peng, Lu, Lu, Bagheri and Summers, "ChestX-ray8: Hospital-scale Chest X-ray Database and Benchmarks
+    on Weakly-Supervised Classification and Localization of Common Thorax Diseases", IEEE CVPR 2017, pp. 3462-3471'
+  source: https://nihcc.app.box.com/v/ChestXray-NIHCC
+  images: frontal-view chest X-ray PNG images at 1024 x 1024, of the NIH Clinical Center
+license:
+  name: NIH Clinical Center terms (use unrestricted, with a link to the download site, an acknowledgement and a
+    citation)
+  url: https://nihcc.app.box.com/v/ChestXray-NIHCC
+  redistribution: unstated
+  commercial: unstated
+  checked: '2026-12-14'
+acquire:
+  access: open
+  source: https://nihcc.app.box.com/v/ChestXray-NIHCC
+  instructions: From the Box folder, download images/images_001.tar.gz to images_012.tar.gz (42 GB in all),
+    Data_Entry_2017_v2020.csv (9,003,496 bytes), train_val_list.txt and test_list.txt, and unpack the archives into
+    one folder with the three files; the copy is that folder (images/ and the three files). The labels are read by
+    the label reader cxr.nih14.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  findings:
+    level: sample
+    type: multilabel.labels
+    scheme: 14 findings mined from the radiology reports by NLP, in the order Atelectasis, Cardiomegaly, Effusion,
+      Infiltration, Mass, Nodule, Pneumonia, Pneumothorax, Consolidation, Edema, Emphysema, Fibrosis,
+      Pleural_Thickening, Hernia; 1 found, 0 not found; an image labelled No Finding has 0 for all 14
+    coverage: 1.0
+    sensitive: true
+splits:
+  train_val:
+    size: 86524
+    official: true
+    note: train_val_list.txt, released on 2017-12-14 (SHA-256 61fbe896321c1c1c8b75f3e4f3a08e4fef6486d95ef8a667c31d4d60dca6cb81).
+  test:
+    size: 25596
+    official: true
+    note: test_list.txt, released on 2017-12-14 (SHA-256 38ca5ef7f756092946f57c1a59faca882ed589a1ab1f72590b45dc06c6d5e1cc).
+variants:
+  release:
+    format: image-folder
+    labels: cxr.nih14
+    columns:
+      image: path
+      findings: findings
+    manifest:
+      path: manifests/release.tsv
+      sha256: dbc9d961bd20a01dcae9b72e9910c9689231f4af67be28eb6ecdaa1ea9f58bb1
+notes:
+- 'Terms, from FAQ_CHESTXRAY.pdf (Q04): the use of the dataset is unrestricted, but users link the original download
+  site, acknowledge the NIH Clinical Center and cite the CVPR 2017 paper. Redistribution and commercial use are not
+  named; no image is copied to the Hub.'
+- '112,120 images of 30,805 patients (rows and patient ids of Data_Entry_2017_v2020.csv, SHA-256
+  c69a6daca3549af707ca9cacbdf9f9a7b6a9188e8c61157df653520bb72d8eb1).'
+- 'The split is patient-wise (README_CHESTXRAY.pdf): 28,008 patients in train_val and 2,797 in test, none in both,
+  checked on the list files on 2026-12-14.'
+- 'Labels are mined from the reports by NLP, with an estimated accuracy above 90% (README). No Finding is not the
+  same as normal: such an image may show other findings, or uncertain ones of the 14 (FAQ, Q08).'
+- 'The label file was corrected on 2017-11-22 (188 entries) and on 2020-04-14 (follow-up numbers and ages); this
+  card follows Data_Entry_2017_v2020.csv (LOG_CHESTXRAY.pdf).'
+- 'Since 2026-10-09 the maintainers list pixel-identical images (LOG_CHESTXRAY.pdf). Four pairs cross the official
+  split: test images 00005681_024, 00017214_007 (twice) and 00028328_000 equal training images 00027864_003,
+  00012388_000, 00012388_001 and 00027864_000.'
+- 'The variant release is the official release: the 12 archives checked against the MD5 of FAQ_CHESTXRAY.pdf
+  (Q07), unpacked, with the label file and the two list files (files of no split in the manifest).'

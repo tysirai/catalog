@@ -1,0 +1,60 @@
+card: dataset-card/2
+name: tysirai/CheXpert-Cls
+version: v1
+title: CheXpert
+tasks:
+- medical/classification/multilabel
+lineage:
+  paper: 'Irvin et al., "CheXpert: A Large Chest Radiograph Dataset with Uncertainty Labels and Expert Comparison",
+    AAAI 2019, arXiv:1901.07031'
+  source: https://stanfordmlgroup.github.io/competitions/chexpert/
+  images: chest radiographs of Stanford Health Care, October 2002 to July 2017, inpatient and outpatient
+license:
+  name: Stanford University Dataset Research Use Agreement
+  url: https://stanfordaimi.azurewebsites.net/datasets/8cbd9ed4-2eb9-4565-affc-111cf4f7ebe2
+  redistribution: unstated
+  commercial: forbidden
+  checked: '2026-12-14'
+acquire:
+  access: license_agreement
+  source: https://aimi.stanford.edu/datasets/chexpert-chest-x-rays
+  instructions: Log in to the Stanford AIMI shared datasets site, accept the research use agreement and download
+    CheXpert-v1.0.zip (471.12 GB).
+governance:
+  status: active
+  access: licensed
+  allowed_uses:
+  - research
+  - no_commercial
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  findings:
+    level: sample
+    type: multilabel.labels
+    scheme: 14 observations (No Finding, Enlarged Cardiomediastinum, Cardiomegaly, Lung Opacity, Lung Lesion, Edema,
+      Consolidation, Pneumonia, Atelectasis, Pneumothorax, Pleural Effusion, Pleural Other, Fracture, Support Devices);
+      1 positive, 0 negative, -1 uncertain, blank not mentioned
+    coverage: 1.0
+    sensitive: true
+splits:
+  all:
+    size: 224316
+    official: false
+    note: All radiographs of the release (224,316 of 65,240 patients); the sizes of its train, valid and test parts
+      are not checked here.
+variants: {}
+notes:
+- 'Terms: the free license is restricted to non-commercial purposes; companies can apply for a paid commercial
+  license (Stanford AIMI, Commercial Use of AIMI Datasets). The agreement itself was not read for this card, so
+  redistribution is marked unstated; no image is copied to the Hub.'
+- 'The train labels are extracted from the reports by automated labelers (CheXpert, CheXbert, VisualCheXbert); the
+  validation and test labels come from board-certified radiologists (Stanford AIMI page).'
+- 'Uncertain labels (-1) need a stated policy in each protocol: ignored, or counted as 0 or 1.'
+- The observation names are those of the paper; the spellings of the CSV columns are checked when a variant is
+  added.
+- 'Cite with the DOI https://doi.org/10.71718/y7pj-4v93 (Stanford AIMI page).'

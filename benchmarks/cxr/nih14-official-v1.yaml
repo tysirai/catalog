@@ -1,0 +1,18 @@
+# NIH ChestX-ray14: the official patient-wise split of the list files.
+benchmark: benchmark/1
+name: cxr/nih14-official
+version: v1
+title: NIH ChestX-ray14, the official split
+dataset: tysirai/NIH-ChestXray14-Cls@v1
+defined_by: Wang et al., CVPR 2017; the list files train_val_list.txt and test_list.txt, released on 2017-12-14
+kind: official
+folds:
+- parts:
+    train:
+      official: train_val
+      size: 86524
+    test:
+      official: test
+      size: 25596
+notes:
+- The official split has no validation part; a recipe takes its validation images from train_val, by patient.
