@@ -15,10 +15,10 @@ primary:
   aggregate: mean_over_datasets
 data_variant: release
 models:
-  - tysirai/XRV-DenseNet121-NIH-CXR@v1
-  - tysirai/XRV-DenseNet121-All-CXR@v1
-  - tysirai/XRV-ResNet50-512-All-CXR@v1
+  - tysirai/XRV-DenseNet121-NIH-CXR@v2
+  - tysirai/XRV-DenseNet121-All-CXR@v2
+  - tysirai/XRV-ResNet50-512-All-CXR@v2
   - tysirai/CheXNet-DenseNet121-CXR@v1
   # zero-shot, scored by prompts
-  - tysirai/BiomedCLIP-ZeroShot-CXR@v1
+  - tysirai/BiomedCLIP-ZeroShot-CXR@v2
   - tysirai/CheXzero-Ensemble-CXR@v1
