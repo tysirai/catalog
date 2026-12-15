@@ -1,0 +1,95 @@
+card: dataset-card/2
+name: tysirai/SLAKE-VQA
+version: v1
+title: SLAKE
+tasks:
+- medical/vqa
+lineage:
+  paper: 'Liu, Zhan, Xu, Ma, Yang and Wu, "SLAKE: A Semantically-Labeled Knowledge-Enhanced Dataset for Medical Visual
+    Question Answering", IEEE ISBI 2021, https://arxiv.org/abs/2102.09542'
+  source: https://www.med-vqa.com/slake/
+  images: CT, MRI and X-ray images, from the Medical Segmentation Decathlon, NIH ChestX-ray8 and CHAOS, with questions
+    and answers in English and Chinese
+license:
+  name: CC BY 4.0, as tagged on the Hugging Face copy; the official page states no license
+  url: https://huggingface.co/datasets/BoKelvin/SLAKE
+  redistribution: unstated
+  commercial: unstated
+  checked: '2026-12-15'
+acquire:
+  access: open
+  source: https://huggingface.co/datasets/BoKelvin/SLAKE
+  instructions: Download train.json, validation.json, test.json and imgs.zip at revision
+    a9083ce6c34ac3ffb17671a605962924d8a8f9e9, and unpack the folder imgs/ of imgs.zip next to the JSON files; the copy
+    is that folder. The rows are read by the records reader medvqa.slake.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - no_redistribution
+  personal_data:
+  - health
+samples:
+  id: '{split}/{row}'
+  media:
+    image: image
+    question: text
+layers:
+  answer:
+    level: sample
+    type: text.answer
+    scheme: the answer to the question, as written in the release
+    coverage: 1.0
+    sensitive: false
+  answer_type:
+    level: sample
+    type: text.labels
+    scheme: OPEN or CLOSED, the answer type of the release
+    coverage: 1.0
+    sensitive: false
+  content_type:
+    level: sample
+    type: text.labels
+    scheme: what the question asks about (Modality, Position, Organ, Abnormality, ...), as in the release
+    coverage: 1.0
+    sensitive: false
+  qid:
+    level: sample
+    type: id
+    scheme: the question id of the release
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 4919
+    official: true
+    note: the English questions of train.json, 450 images.
+  validation:
+    size: 1053
+    official: true
+    note: the English questions of validation.json, 96 images.
+  test:
+    size: 1061
+    official: true
+    note: the English questions of test.json, 96 images; 416 closed and 645 open.
+variants:
+  release:
+    format: records
+    labels: medvqa.slake
+    columns:
+      image: image
+      question: question
+      answer: answer
+      answer_type: answer_type
+      content_type: content_type
+      qid: qid
+    manifest:
+      path: manifests/release.tsv
+      sha256: d1eee2386be11458b4d7ca2ec9aa0d596185a10836a42acf7bcb8e835a33a27f
+notes:
+- The card keeps the English questions only (q_lang en); the Chinese questions of the release are not samples.
+- No image is shared between the three splits (checked on 2026-12-15).
+- Some images come from NIH ChestX-ray8, so a model trained on NIH ChestX-ray14 may have seen them.
+- The manifest lists each split file and the images its English questions name (imgs/<img_name>, for example imgs/xmlab102/source.jpg); the
+  masks, detection boxes and the knowledge graph of the release are not used.

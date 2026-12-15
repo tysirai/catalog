@@ -1,0 +1,40 @@
+# SLAKE: the English questions of the official test split; exact match over all, closed and open questions, and token
+# recall, with the answer type of the release.
+protocol: protocol/2
+name: medvqa/slake
+version: v1
+title: SLAKE (English), official test split
+task: medical/vqa
+inputs:
+  images: image
+  questions: question
+target: answer
+prediction: text:answers
+preprocessing: the images as stored, decoded as RGB, one at a time, with the question as written; the prompt
+  around the question, resizing and normalization are part of the model, and its card states them
+metrics:
+- exact_match
+- exact_match_closed
+- exact_match_open
+- token_recall
+- token_recall_closed
+- token_recall_open
+primary: exact_match
+vqa:
+  kind: answer_type
+  values:
+    CLOSED: closed
+    OPEN: open
+groups:
+  test:
+    title: Test set
+datasets:
+- name: SLAKE
+  dataset: tysirai/SLAKE-VQA@v1
+  split: test
+  group: test
+notes:
+- Answers and labels are compared in lower case, with spaces collapsed and punctuation at both ends removed.
+- Closed and open questions follow the answer type of the release (416 closed, 645 open).
+- Free-text answers of general VLMs are often longer than the short labels, so exact match on open questions is
+  low; token recall gives partial credit.
