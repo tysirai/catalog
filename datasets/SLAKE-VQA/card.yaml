@@ -91,5 +91,5 @@ notes:
 - The card keeps the English questions only (q_lang en); the Chinese questions of the release are not samples.
 - No image is shared between the three splits (checked on 2026-12-15).
 - Some images come from NIH ChestX-ray8, so a model trained on NIH ChestX-ray14 may have seen them.
-- The manifest lists each split file and the images its English questions name (imgs/<img_name>/source.jpg); the
+- The manifest lists each split file and the images its English questions name (imgs/<img_name>, for example imgs/xmlab102/source.jpg); the
   masks, detection boxes and the knowledge graph of the release are not used.
