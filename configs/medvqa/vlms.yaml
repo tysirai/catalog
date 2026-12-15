@@ -1,0 +1,50 @@
+# The VLMs of the medical VQA protocols (medvqa/vqa-rad@v1, medvqa/slake@v1): general
+# vision-language models used zero-shot. Each image is asked its question, followed by the
+# instruction medvqa_short_v1 ("Answer with one word or a short phrase.",
+# tysirai.packs.medvqa.MEDVQA_SHORT_V1), through vlm.QuestionPrompt@1, vlm.External@1 (greedy
+# decoding) and medvqa.AnswerParser@1 (first non-empty line). The weights stay in their own
+# repositories at a pinned commit. One folder per entry, configs/medvqa/<name>/config.json,
+# written by scripts/medvqa_vlms.py.
+#
+# Fields:
+#   repository       repository of the weights on Hugging Face
+#   revision         pinned commit (the same as on the STR and chest X-ray boards)
+#   license          license of the weights, from the repository card
+#   paper            reference (as on the STR board for the same family)
+#   max_batch        most conversations generated at once (vlm.External@1); 2 for the 7B and
+#                    8B models, which fit a 24 GB GPU with the largest images of VQA-RAD
+#   version          published version (default v1)
+
+schema: medvqa-vlms/1
+defaults:
+  prompt_name: medvqa_short_v1
+  max_new_tokens: 32
+  dtype: bfloat16
+  max_batch: 2
+models:
+  Qwen3-VL-2B-MedVQA:
+    repository: Qwen/Qwen3-VL-2B-Instruct
+    revision: 89644892e4d85e24eaac8bacfd4f463576704203
+    license: Apache-2.0
+    paper: "Bai et al., Qwen3-VL Technical Report, arXiv:2511.21631, 2025"
+    max_batch: 8
+  Qwen3-VL-8B-MedVQA:
+    repository: Qwen/Qwen3-VL-8B-Instruct
+    revision: 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b
+    license: Apache-2.0
+    paper: "Bai et al., Qwen3-VL Technical Report, arXiv:2511.21631, 2025"
+  Qwen2.5-VL-7B-MedVQA:
+    repository: Qwen/Qwen2.5-VL-7B-Instruct
+    revision: cc594898137f460bfe9f0759e9844b3ce807cfb5
+    license: Apache-2.0
+    paper: "Bai et al., Qwen2.5-VL Technical Report, arXiv:2502.13923, 2025"
+  InternVL3-8B-MedVQA:
+    repository: OpenGVLab/InternVL3-8B-hf
+    revision: 259a3b64a14623c0ec91a045cb43f7c5af5fa6af
+    license: other (Qwen license)
+    paper: "Zhu et al., InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models, arXiv:2504.10479, 2025"
+  LLaVA-NeXT-Mistral-7B-MedVQA:
+    repository: llava-hf/llava-v1.6-mistral-7b-hf
+    revision: 2424fdd47412fccc66d91719126b420e9fbd7065
+    license: Apache-2.0
+    paper: "Liu et al., LLaVA-NeXT: Improved Reasoning, OCR, and World Knowledge, blog post, 2024, https://llava-vl.github.io/blog/2024-01-30-llava-next/"
