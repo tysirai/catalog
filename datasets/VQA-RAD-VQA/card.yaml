@@ -1,0 +1,69 @@
+card: dataset-card/2
+name: tysirai/VQA-RAD-VQA
+version: v1
+title: VQA-RAD
+tasks:
+- medical/vqa
+lineage:
+  paper: 'Lau, Gayen, Ben Abacha and Demner-Fushman, "A dataset of clinically generated visual questions and answers
+    about radiology images", Scientific Data 5, 180251 (2018), https://doi.org/10.1038/sdata.2018.251'
+  source: https://osf.io/89kps/
+  images: radiology images (CT, MRI, X-ray) from MedPix, with questions and answers written by clinicians
+license:
+  name: CC0 1.0
+  url: https://osf.io/89kps/
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-15'
+acquire:
+  access: open
+  source: https://huggingface.co/datasets/flaviagiammarino/vqa-rad
+  instructions: Download the two parquet files of `data/` of the mirror at revision
+    bcf91e7654fb9d51c8ab6a5b82cacf3fafd2fae9; the official release is on OSF (https://osf.io/89kps/).
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{split}/{row}'
+  media:
+    image: image
+    question: text
+layers:
+  answer:
+    level: sample
+    type: text.answer
+    scheme: the answer of the clinicians to the question, in lower case as in the mirror
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 1793
+    official: true
+    note: the official training set, without 4 repeated image-question-answer triplets that the mirror removed.
+  test:
+    size: 451
+    official: true
+variants:
+  parquet:
+    format: parquet
+    columns:
+      image: image
+      question: question
+      answer: answer
+    splits:
+      train:
+      - data/train-00000-of-00001-eb8844602202be60.parquet
+      test:
+      - data/test-00000-of-00001-e5bc3d208bb4deeb.parquet
+    files:
+      data/train-00000-of-00001-eb8844602202be60.parquet: b07c3441467b99060e5ec412ddd05be06f86f01f23bfa3debfbbcab47874a06e
+      data/test-00000-of-00001-e5bc3d208bb4deeb.parquet: eb520bdab1116dd4f420120da19049d2315389fa126d031f65ec42e153264ea7
+notes:
+- The mirror keeps the image, the question and the answer, without the question type and the answer type of the
+  original release; the protocols take a question as closed when its answer is yes or no (251 of the 451 test
+  questions), which differs from the answer type of the original release.
+- The same image can be asked several questions, so a sample is one question, not one image.
