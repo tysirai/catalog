@@ -1,0 +1,35 @@
+# VQA-RAD: the official test split; exact match over all, closed and open questions, and token recall.
+protocol: protocol/2
+name: medvqa/vqa-rad
+version: v1
+title: VQA-RAD, official test split
+task: medical/vqa
+inputs:
+  images: image
+  questions: question
+target: answer
+prediction: text:answers
+preprocessing: the images as stored, decoded as RGB, one at a time, with the question as written; the prompt
+  around the question, resizing and normalization are part of the model, and its card states them
+metrics:
+- exact_match
+- exact_match_closed
+- exact_match_open
+- token_recall
+- token_recall_closed
+- token_recall_open
+primary: exact_match
+vqa: {}
+groups:
+  test:
+    title: Test set
+datasets:
+- name: VQA-RAD
+  dataset: tysirai/VQA-RAD-VQA@v1
+  split: test
+  group: test
+notes:
+- Answers and labels are compared in lower case, with spaces collapsed and punctuation at both ends removed.
+- A question is closed when its answer is yes or no; the mirror has no answer type (see the card).
+- Free-text answers of general VLMs are often longer than the short labels, so exact match on open questions is
+  low; token recall gives partial credit.

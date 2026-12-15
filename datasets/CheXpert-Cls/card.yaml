@@ -25,6 +25,7 @@ governance:
   access: licensed
   allowed_uses:
   - research
+  - no_redistribution
   - no_commercial
   personal_data:
   - health

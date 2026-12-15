@@ -28,6 +28,7 @@ governance:
   access: public
   allowed_uses:
   - research
+  - no_redistribution
   personal_data:
   - health
 samples:
