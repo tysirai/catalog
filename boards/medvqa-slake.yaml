@@ -1,0 +1,19 @@
+# The SLAKE board: the published medical VQA models on medvqa/slake@v1, the English test questions of SLAKE (1061 questions: 416 closed, 645 open),
+# ranked by exact match after normalization of case, spaces and end punctuation. The closed and
+# open parts are reported as exact_match_closed and exact_match_open.
+# The five VLMs are zero-shot, with the prompt medvqa_short_v1; their weights stay in their own
+# repositories.
+# Built with: tysirai leaderboard build boards/medvqa-slake.yaml --out <folder>
+board: board/1
+name: medvqa-slake
+title: Medical VQA, SLAKE
+protocol: medvqa/slake@v1
+primary:
+  metric: exact_match
+  aggregate: mean_over_datasets
+models:
+  - tysirai/Qwen3-VL-2B-MedVQA@v1
+  - tysirai/Qwen3-VL-8B-MedVQA@v1
+  - tysirai/Qwen2.5-VL-7B-MedVQA@v1
+  - tysirai/InternVL3-8B-MedVQA@v1
+  - tysirai/LLaVA-NeXT-Mistral-7B-MedVQA@v1
