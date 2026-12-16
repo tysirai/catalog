@@ -1,0 +1,44 @@
+{
+  "schema": "graph/1",
+  "task": "medical/vqa",
+  "inputs": {
+    "images": "image",
+    "questions": "text"
+  },
+  "nodes": {
+    "prompt": {
+      "type": "vlm.QuestionPrompt@1",
+      "args": {
+        "text": "Answer with one word or a short phrase."
+      },
+      "inputs": {
+        "images": "images",
+        "questions": "questions"
+      }
+    },
+    "generate": {
+      "type": "vlm.External@1",
+      "args": {
+        "model": "OpenGVLab/InternVL3-38B-hf",
+        "revision": "b2a05c0c325235f7530d8274c313a1d01082e069",
+        "max_new_tokens": 32,
+        "dtype": "bfloat16",
+        "input_mode": "chat",
+        "max_batch": 8
+      },
+      "inputs": {
+        "chat": "prompt:chat"
+      }
+    },
+    "parse": {
+      "type": "medvqa.AnswerParser@1",
+      "inputs": {
+        "text": "generate:text"
+      }
+    }
+  },
+  "outputs": {
+    "text:answers": "parse:answers",
+    "text:clean": "parse:clean"
+  }
+}
