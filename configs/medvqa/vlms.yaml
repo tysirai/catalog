@@ -12,7 +12,8 @@
 #   license          license of the weights, from the repository card
 #   paper            reference (as on the STR board for the same family)
 #   max_batch        most conversations generated at once (vlm.External@1); 2 for the 7B and
-#                    8B models, which fit a 24 GB GPU with the largest images of VQA-RAD
+#                    8B models, which fit a 24 GB GPU with the largest images of VQA-RAD; 8
+#                    (4 for the 72B model) for the larger models, run on a 192 GB GPU
 #   version          published version (default v1)
 
 schema: medvqa-vlms/1
@@ -48,3 +49,34 @@ models:
     revision: 2424fdd47412fccc66d91719126b420e9fbd7065
     license: Apache-2.0
     paper: "Liu et al., LLaVA-NeXT: Improved Reasoning, OCR, and World Knowledge, blog post, 2024, https://llava-vl.github.io/blog/2024-01-30-llava-next/"
+  # larger VLMs, run on one AMD Instinct MI300X (192 GB)
+  Qwen3-VL-32B-MedVQA:
+    repository: Qwen/Qwen3-VL-32B-Instruct
+    revision: 0cfaf48183f594c314753d30a4c4974bc75f3ccb
+    license: Apache-2.0
+    paper: "Bai et al., Qwen3-VL Technical Report, arXiv:2511.21631, 2025"
+    max_batch: 8
+  Qwen3-VL-30B-A3B-MedVQA:
+    repository: Qwen/Qwen3-VL-30B-A3B-Instruct
+    revision: 9c4b90e1e4ba969fd3b5378b57d966d725f1b86c
+    license: Apache-2.0
+    paper: "Bai et al., Qwen3-VL Technical Report, arXiv:2511.21631, 2025"
+    max_batch: 8
+  Qwen2.5-VL-32B-MedVQA:
+    repository: Qwen/Qwen2.5-VL-32B-Instruct
+    revision: 7cfb30d71a1f4f49a57592323337a4a4727301da
+    license: Apache-2.0
+    paper: "Bai et al., Qwen2.5-VL Technical Report, arXiv:2502.13923, 2025"
+    max_batch: 8
+  InternVL3-38B-MedVQA:
+    repository: OpenGVLab/InternVL3-38B-hf
+    revision: b2a05c0c325235f7530d8274c313a1d01082e069
+    license: other (Qwen license)
+    paper: "Zhu et al., InternVL3: Exploring Advanced Training and Test-Time Recipes for Open-Source Multimodal Models, arXiv:2504.10479, 2025"
+    max_batch: 8
+  Qwen2.5-VL-72B-MedVQA:
+    repository: Qwen/Qwen2.5-VL-72B-Instruct
+    revision: 89c86200743eec961a297729e7990e8f2ddbc4c5
+    license: other (Qwen license)
+    paper: "Bai et al., Qwen2.5-VL Technical Report, arXiv:2502.13923, 2025"
+    max_batch: 4
