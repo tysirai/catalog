@@ -1,0 +1,41 @@
+{
+  "schema": "graph/1",
+  "task": "medical/classification/multilabel",
+  "inputs": {
+    "images": "image"
+  },
+  "nodes": {
+    "score": {
+      "type": "vlm.YesNoScore@1",
+      "args": {
+        "model": "Qwen/Qwen2.5-VL-72B-Instruct",
+        "revision": "89c86200743eec961a297729e7990e8f2ddbc4c5",
+        "questions": [
+          "Does this chest X-ray show atelectasis? Answer with yes or no.",
+          "Does this chest X-ray show cardiomegaly? Answer with yes or no.",
+          "Does this chest X-ray show effusion? Answer with yes or no.",
+          "Does this chest X-ray show infiltration? Answer with yes or no.",
+          "Does this chest X-ray show mass? Answer with yes or no.",
+          "Does this chest X-ray show nodule? Answer with yes or no.",
+          "Does this chest X-ray show pneumonia? Answer with yes or no.",
+          "Does this chest X-ray show pneumothorax? Answer with yes or no.",
+          "Does this chest X-ray show consolidation? Answer with yes or no.",
+          "Does this chest X-ray show edema? Answer with yes or no.",
+          "Does this chest X-ray show emphysema? Answer with yes or no.",
+          "Does this chest X-ray show fibrosis? Answer with yes or no.",
+          "Does this chest X-ray show pleural thickening? Answer with yes or no.",
+          "Does this chest X-ray show hernia? Answer with yes or no."
+        ],
+        "dtype": "bfloat16",
+        "image_size": 448,
+        "max_batch": 112
+      },
+      "inputs": {
+        "images": "images"
+      }
+    }
+  },
+  "outputs": {
+    "multilabel:probs": "score:probs"
+  }
+}
