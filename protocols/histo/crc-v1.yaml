@@ -1,0 +1,40 @@
+# NCT-CRC-HE: CRC-VAL-HE-7K, the official test set; balanced accuracy over the 9 tissue classes (primary).
+protocol: protocol/2
+name: histo/crc
+version: v1
+title: CRC-VAL-HE-7K, nine colorectal tissue classes
+task: medical/classification/multiclass
+inputs:
+  images: image
+target: tissue
+prediction: cls:probs
+preprocessing: the TIFF patches as stored, decoded as RGB at 224 x 224; resizing, normalization and stain handling
+  are part of the model, and its card states them
+metrics:
+- balanced_accuracy
+- accuracy
+- f1_macro
+primary: balanced_accuracy
+multiclass:
+  classes:
+  - ADI
+  - BACK
+  - DEB
+  - LYM
+  - MUC
+  - MUS
+  - NORM
+  - STR
+  - TUM
+groups:
+  test:
+    title: Test set
+datasets:
+- name: CRC-VAL-HE-7K
+  dataset: tysirai/NCT-CRC-HE-Cls@v1
+  split: test
+  group: test
+notes:
+- The classes are only roughly balanced (339 DEB to 1,338 ADI patches), so the ranking metric is balanced accuracy, as
+  the Zenodo record advises against accuracy alone.
+- The training split NCT-CRC-HE-100K is color-normalized (Macenko); its patients are not in the test set.

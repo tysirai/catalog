@@ -1,0 +1,74 @@
+card: dataset-card/2
+name: tysirai/NCT-CRC-HE-Cls
+version: v1
+title: NCT-CRC-HE-100K and CRC-VAL-HE-7K, colorectal tissue classes
+tasks:
+- medical/classification/multiclass
+lineage:
+  paper: 'Kather, Krisam, Charoentong et al., "Predicting survival from colorectal cancer histology slides using deep
+    learning: A retrospective multicenter study", PLOS Medicine 16(1): e1002730, 2019,
+    https://doi.org/10.1371/journal.pmed.1002730'
+  source: https://zenodo.org/records/1214456
+  images: 224 x 224 px patches at 0.5 microns per pixel of H&E-stained slides of human colorectal cancer and normal
+    tissue
+license:
+  name: CC-BY-4.0
+  url: https://zenodo.org/records/1214456
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-17'
+acquire:
+  access: open
+  source: https://zenodo.org/records/1214456
+  instructions: Download NCT-CRC-HE-100K.zip (11,690,284,003 bytes) and CRC-VAL-HE-7K.zip (800,276,929 bytes) of the
+    Zenodo record and unzip both into one folder; the copy is that folder (NCT-CRC-HE-100K/ and CRC-VAL-HE-7K/). The
+    labels are read from the class folders by the label reader histo.nct_crc.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  tissue:
+    level: sample
+    type: cls.label
+    scheme: 9 tissue classes, the class folder of the patch, numbered in the order ADI (adipose) 0, BACK (background)
+      1, DEB (debris) 2, LYM (lymphocytes) 3, MUC (mucus) 4, MUS (smooth muscle) 5, NORM (normal colon mucosa) 6, STR
+      (cancer-associated stroma) 7, TUM (colorectal adenocarcinoma epithelium) 8
+    coverage: 1.0
+    sensitive: true
+splits:
+  train:
+    size: 100000
+    official: true
+    note: NCT-CRC-HE-100K, 100,000 patches of 86 slides.
+  test:
+    size: 7180
+    official: true
+    note: CRC-VAL-HE-7K, 7,180 patches of 50 patients, none of them in NCT-CRC-HE-100K (Zenodo record).
+variants:
+  release:
+    format: image-folder
+    labels: histo.nct_crc
+    columns:
+      image: path
+      tissue: tissue
+    manifest:
+      path: manifests/release.tsv
+      sha256: ccf66b54fc42ec25682ea1f672b236f102300a4eb94f578498eab0fc48627ffd
+notes:
+- 'The variant release is the official release: the two archives checked against the MD5 of the Zenodo record,
+  unpacked. The 100,000 patches of NCT-CRC-HE-100K are color-normalized with the method of Macenko (Zenodo record);
+  NCT-CRC-HE-100K-NONORM, the same slides without normalization, is not used.'
+- 'Patches per class, train / test: ADI 10,407 / 1,338; BACK 10,566 / 847; DEB 11,512 / 339; LYM 11,557 / 634; MUC
+  8,896 / 1,035; MUS 13,536 / 592; NORM 8,763 / 741; STR 10,446 / 421; TUM 14,317 / 1,233.'
+- 'The classes are only roughly balanced, and the record advises against evaluating on accuracy alone; the protocol
+  ranks by balanced accuracy.'
+- 'Slides from the NCT Biobank (Heidelberg) and the UMM pathology archive (Mannheim), anonymized, with the ethics
+  approvals given in the Zenodo record.'
