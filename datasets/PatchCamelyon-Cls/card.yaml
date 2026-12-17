@@ -1,0 +1,113 @@
+card: dataset-card/2
+name: tysirai/PatchCamelyon-Cls
+version: v1
+title: PatchCamelyon (PCam), metastasis in lymph node patches
+tasks:
+- medical/classification/multiclass
+lineage:
+  paper: Veeling, Linmans, Winkens, Cohen and Welling, "Rotation Equivariant CNNs for Digital Pathology", MICCAI
+    2018, pp. 210-218, https://doi.org/10.1007/978-3-030-00934-2_24
+  source: https://github.com/basveeling/pcam
+  images: 96 x 96 px color patches of H&E-stained whole-slide images of lymph node sections (CAMELYON16)
+license:
+  name: CC0-1.0
+  url: https://github.com/basveeling/pcam
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-17'
+acquire:
+  access: open
+  source: https://huggingface.co/datasets/tysirai/PatchCamelyon
+  instructions: Download the dataset tysirai/PatchCamelyon at revision edd85b32d5fca0c6b88663a95ec8b2dd6c1a6e46
+    (hf download tysirai/PatchCamelyon --repo-type dataset --revision edd85b32d5fca0c6b88663a95ec8b2dd6c1a6e46
+    --local-dir PatchCamelyon, 7.6 GB); the copy is that folder.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{split}/{row}'
+  media:
+    image: image
+layers:
+  label:
+    level: sample
+    type: cls.label
+    scheme: 1 (tumor) when the center 32 x 32 px region of the patch holds at least one pixel of tumor tissue, else
+      0 (no_tumor)
+    coverage: 1.0
+    sensitive: true
+splits:
+  train:
+    size: 262144
+    official: true
+  valid:
+    size: 32768
+    official: true
+  test:
+    size: 32768
+    official: true
+variants:
+  hub:
+    host: huggingface
+    repo: tysirai/PatchCamelyon
+    revision: edd85b32d5fca0c6b88663a95ec8b2dd6c1a6e46
+    format: parquet
+    columns:
+      image: image
+      label: label
+    splits:
+      train:
+      - data/train-00000-of-00014.parquet
+      - data/train-00001-of-00014.parquet
+      - data/train-00002-of-00014.parquet
+      - data/train-00003-of-00014.parquet
+      - data/train-00004-of-00014.parquet
+      - data/train-00005-of-00014.parquet
+      - data/train-00006-of-00014.parquet
+      - data/train-00007-of-00014.parquet
+      - data/train-00008-of-00014.parquet
+      - data/train-00009-of-00014.parquet
+      - data/train-00010-of-00014.parquet
+      - data/train-00011-of-00014.parquet
+      - data/train-00012-of-00014.parquet
+      - data/train-00013-of-00014.parquet
+      valid:
+      - data/valid-00000-of-00002.parquet
+      - data/valid-00001-of-00002.parquet
+      test:
+      - data/test-00000-of-00002.parquet
+      - data/test-00001-of-00002.parquet
+    files:
+      data/test-00000-of-00002.parquet: 1fc499b58653da306fb869f5d2e5d3b26df2145788c93fa59b7264a2b7069094
+      data/test-00001-of-00002.parquet: cc038abd16a414856e00427dec76e75466ed4261f4311f4e4cf756264597bdbd
+      data/train-00000-of-00014.parquet: 83fcee26c1a2bfc987141ca725acd1b818c2ff60e1845c238e02dd6a89563597
+      data/train-00001-of-00014.parquet: 376bcb4bff717c4d8edaeaab424a6abffa6ddc05d2bb1565fb804d60abdfe1a3
+      data/train-00002-of-00014.parquet: b7c1769a8f15bbffbe3b852a5062fd2e275edd31c6107cf2e2c2459f6f97ddde
+      data/train-00003-of-00014.parquet: 6041fe13cf9d4b0f9c3a757a3cfa2aade53bb486c9702c7032e2a74f3eff204a
+      data/train-00004-of-00014.parquet: db6b58f2158295fbf9b55089f78386cac95ae1634ccd6e107e1383286ecbd5d4
+      data/train-00005-of-00014.parquet: 5554bb7659b71342c3fd0d3be20212e035c0086419ceb81deec61e6f0396ea2f
+      data/train-00006-of-00014.parquet: 2dcdc58d4620cbdc2dd03d8e5b739cb6c8923e47d9f7a371ec22c0006de97651
+      data/train-00007-of-00014.parquet: 9ab44a35b0dd5141d2ed493664822c18f90ebe62409a87c9e03df6cdf9b1e365
+      data/train-00008-of-00014.parquet: 73775b8bf062e2485a1f4250c21763602dce7b4982c4e52a25518ccb994d34c2
+      data/train-00009-of-00014.parquet: f315995b96bab9103bf82e80bb7ff88ba2846a394a486bc31810f9ef00dd41db
+      data/train-00010-of-00014.parquet: c89dcb628f2a9b1568976cfc782a0b0393e83b875c96742f979dad8bb5621262
+      data/train-00011-of-00014.parquet: 4c74f4ed133ea7cb5b6f32e764dab4942674fadab80ead375597b4772d5409c1
+      data/train-00012-of-00014.parquet: 534c6630329d6c5f3ab194068e550ecde4217b499fa7c48ffc2d4960143bead1
+      data/train-00013-of-00014.parquet: 15514a4c6efc613a73c4e86cd8998e997de3447a5db657269b8eba93d7af96d5
+      data/valid-00000-of-00002.parquet: 89bce69c8965d76a95baa57abe1f118cb2ab88003e1ac80327665f37019acfbd
+      data/valid-00001-of-00002.parquet: 0091bcd47b0870ca8f090c6d1378c369ef30255b7e7a1105d360f8b882fd0d9f
+notes:
+- 'The variant hub is the official release (Zenodo record 2546921, the nine files checked against its MD5),
+  converted to parquet by TysirAI: each patch written as a lossless PNG, then every patch and label read back and
+  compared with the original arrays, with no difference. Nothing else is changed (no resizing, no stain
+  normalization).'
+- 'License: the PCam repository releases the data under CC0 1.0; the Zenodo record is labelled MIT, the license of
+  the code of the paper.'
+- 'The PCam repository states that no slide is in two splits. The patches are from CAMELYON16; cite also Ehteshami
+  Bejnordi et al., JAMA 2017, 318(22):2199-2210.'
+- 'The hub copy also holds the columns of the metadata CSV of each split (wsi, coord_y, coord_x, tumor_patch,
+  center_tumor_patch); the card does not use them.'
