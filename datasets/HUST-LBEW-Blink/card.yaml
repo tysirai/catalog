@@ -49,7 +49,7 @@ layers:
   eye:
     level: sample
     type: eye.side
-    scheme: zuo (left) or you (right); one row of train_10 has another value
+    scheme: zuo (left) or you (right), except one row of train_10 (training/unblink/17/10/10, eye 10)
 splits:
   train:
     size: 861
@@ -96,4 +96,8 @@ notes:
 - The validation split of the BlinkVideoMAE paper is drawn from train and train_10 by
   scripts/blink_validation_split.py --draw paper --fraction 0.15 --seed 0 (tysirai/tysirai#375); the files ship
   in the blink pack.
+- 'train_10 has 857 rows, of which 856 are eye clips (419 left, 437 right): the row training/unblink/17/10/10 has
+  eye 10, a path one level deeper than the others. The loader of the BlinkVideoMAE paper skips it, so the paper
+  reports 856 clips, and the split files of the blink pack cover these 856. train, test and test_10 have only zuo
+  and you.'
 - No movie or subject identity is given, only a shot index, so whether the splits are subject-disjoint is unknown.
