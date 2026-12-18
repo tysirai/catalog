@@ -1,0 +1,79 @@
+card: dataset-card/2
+name: tysirai/Epan-EyeBlink2-Blink
+version: v1
+title: Epan-EyeBlink2, eye clips for blink detection (evaluation only)
+tasks:
+- video/blink/classification
+lineage:
+  paper: 'S. E. Bekhouche, I. Kajo, Y. Ruichek and F. Dornaika, "Spatiotemporal CNN with Pyramid Bottleneck Blocks:
+    Application to eye blinking detection", Neural Networks, 152:150-159, 2022, https://doi.org/10.1016/j.neunet.2022.04.010'
+  source: https://huggingface.co/datasets/Bekhouche/Epan-EyeBlink2
+  images: eye clips, 32 x 32 px RGB, 13 frames (test) or 10 frames (test_10)
+license:
+  name: CC-BY-NC-4.0
+  url: https://creativecommons.org/licenses/by-nc/4.0/
+  redistribution: allowed
+  commercial: forbidden
+  checked: '2026-12-18'
+acquire:
+  access: open
+  source: https://huggingface.co/datasets/Bekhouche/Epan-EyeBlink2
+  instructions: Download the dataset at revision 4893f79970eee6a90d586bcf23eeba404b9f804b (hf download
+    Bekhouche/Epan-EyeBlink2 --repo-type dataset --revision 4893f79970eee6a90d586bcf23eeba404b9f804b --local-dir
+    Epan-EyeBlink2, 0.7 MB); the copy is that folder.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - teaching
+  - no_commercial
+  personal_data:
+  - faces
+samples:
+  id: '{split}/{row}'
+  media:
+    video: video
+layers:
+  path:
+    level: sample
+    type: id.clip
+    scheme: clip identifier of the pack
+  label:
+    level: sample
+    type: cls.label
+    scheme: 1 (blink) or 0 (non-blink)
+  eye:
+    level: sample
+    type: eye.side
+    scheme: zuo (left) or you (right)
+splits:
+  test:
+    size: 138
+    official: true
+  test_10:
+    size: 152
+    official: true
+variants:
+  hub:
+    host: huggingface
+    repo: Bekhouche/Epan-EyeBlink2
+    revision: 4893f79970eee6a90d586bcf23eeba404b9f804b
+    format: parquet
+    columns:
+      path: path
+      video: video
+      label: label
+      eye: eye
+    splits:
+      test:
+      - data/test-00000-of-00001.parquet
+      test_10:
+      - data/test_10-00000-of-00001.parquet
+    files:
+      data/test-00000-of-00001.parquet: a5eb3cae473263f311679abbb5cb09486c9ae2c6cd771c2ebca367af80e35a4b
+      data/test_10-00000-of-00001.parquet: 7fa5b366ca4a3aef5a7dcf746c0a2d027ca4bc7a749a86d12e40f9dcc38d519d
+notes:
+- An evaluation set with no training split. The parquet files are unchanged since revision
+  d505f6a51bbc28737642f37fd9a894c6621e536f; later revisions only changed the README (citation, license).
+- The clips show the eye regions of people; they must not be used to identify anyone.

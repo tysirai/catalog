@@ -1,0 +1,35 @@
+# HUST-LBEW, 13-frame clips: F1 of the blink class (primary), with accuracy, precision, recall and specificity,
+# also per eye.
+protocol: protocol/2
+name: blink/hust-lbew-13
+version: v1
+title: HUST-LBEW, test set, 13-frame clips
+task: video/blink/classification
+prediction: cls:label
+metrics:
+- f1
+- accuracy
+- precision
+- recall
+- specificity
+primary: f1
+binary:
+  by: eye
+  values:
+    zuo: left
+    you: right
+inputs:
+  clips: video
+target: label
+preprocessing: the clips as stored, 13 frames of 32 x 32 RGB; frame sampling, resizing and normalization are part of
+  the model, and its card states them
+groups:
+  test:
+    title: Test set, 13 frames
+datasets:
+- name: HUST-LBEW
+  dataset: tysirai/HUST-LBEW-Blink@v1
+  split: test
+  group: test
+notes:
+- The positive class is blink (1). The metrics are also given per eye (left, right).

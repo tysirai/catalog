@@ -1,0 +1,29 @@
+# Epan-EyeBlink2, 10-frame clips: ROC AUC of the blink probability.
+protocol: protocol/2
+name: blink/epan-eyeblink2-10-auc
+version: v1
+title: Epan-EyeBlink2, test set, 10-frame clips, ROC AUC
+task: video/blink/classification
+prediction: cls:probs
+metrics:
+- auroc
+primary: auroc
+multiclass:
+  classes:
+  - non_blink
+  - blink
+inputs:
+  clips: video
+target: label
+preprocessing: the clips as stored, 10 frames of 32 x 32 RGB; frame sampling, resizing and normalization are part of
+  the model, and its card states them
+groups:
+  test:
+    title: Test set, 10 frames
+datasets:
+- name: Epan-EyeBlink2
+  dataset: tysirai/Epan-EyeBlink2-Blink@v1
+  split: test_10
+  group: test
+notes:
+- The model gives the probabilities of non_blink and blink; auroc is the AUROC of the probability of blink.
