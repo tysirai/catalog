@@ -1,0 +1,103 @@
+card: dataset-card/2
+name: tysirai/HUST-LBEW-Blink
+version: v1
+title: HUST-LBEW, eye clips of HUST-LEBW for blink detection
+tasks:
+- video/blink/classification
+lineage:
+  paper: 'G. Hu et al., "Towards Real-Time Eyeblink Detection in the Wild: Dataset, Theory and Practices", IEEE
+    Transactions on Information Forensics and Security, 15:2194-2208, 2020, https://doi.org/10.1109/TIFS.2019.2959978'
+  source: https://thorhu.github.io/Eyeblink-in-the-wild/
+  images: eye clips cropped from the HUST-LEBW videos, 32 x 32 px RGB, 13 frames (train, test) or 10 frames (train_10,
+    test_10); the left and right eyes of a shot are separate clips
+license:
+  name: HUST-LEBW terms (research only; no release or redistribution without the authors' permission)
+  url: https://thorhu.github.io/Eyeblink-in-the-wild/
+  redistribution: forbidden
+  commercial: forbidden
+  checked: '2026-12-18'
+acquire:
+  access: license_agreement
+  source: https://huggingface.co/datasets/Bekhouche/HUST-LBEW
+  instructions: Request access on the Hugging Face page (gated, automatic approval; you accept the research-only terms
+    of HUST-LEBW), then download the dataset at revision 96b8bb0136d40be65b5c4c24a5a18eb92d038ff5 (hf download
+    Bekhouche/HUST-LBEW --repo-type dataset --revision 96b8bb0136d40be65b5c4c24a5a18eb92d038ff5 --local-dir HUST-LBEW,
+    5 MB); the copy is that folder.
+governance:
+  status: active
+  access: licensed
+  allowed_uses:
+  - research
+  - no_redistribution
+  - no_commercial
+  personal_data:
+  - faces
+samples:
+  id: '{split}/{row}'
+  media:
+    video: video
+layers:
+  path:
+    level: sample
+    type: id.clip
+    scheme: 'clip identifier <split>/<class>/<index>/<span>/<eye>, for example training/blink/114/13/you; a shot is
+      <class>/<index>, and both eyes and both spans of a shot share it'
+  label:
+    level: sample
+    type: cls.label
+    scheme: 1 (blink) or 0 (non-blink), the class of the HUST-LEBW clip
+  eye:
+    level: sample
+    type: eye.side
+    scheme: zuo (left) or you (right), except one row of train_10 (training/unblink/17/10/10, eye 10)
+splits:
+  train:
+    size: 861
+    official: true
+  test:
+    size: 444
+    official: true
+  train_10:
+    size: 857
+    official: true
+  test_10:
+    size: 443
+    official: true
+variants:
+  hub:
+    host: huggingface
+    repo: Bekhouche/HUST-LBEW
+    revision: 96b8bb0136d40be65b5c4c24a5a18eb92d038ff5
+    format: parquet
+    columns:
+      path: path
+      video: video
+      label: label
+      eye: eye
+    splits:
+      train:
+      - data/train-00000-of-00001.parquet
+      test:
+      - data/test-00000-of-00001.parquet
+      train_10:
+      - data/train_10-00000-of-00001.parquet
+      test_10:
+      - data/test_10-00000-of-00001.parquet
+    files:
+      data/train-00000-of-00001.parquet: 07175283101425d3948573a884e1853144c657ace79aa3bd178a2dd058762bff
+      data/test-00000-of-00001.parquet: 66ffa43d8caa9362784546bc1b47f91b0368a5db21eaa7976a1d2bc54b8d96c0
+      data/train_10-00000-of-00001.parquet: 8736df98a7b24c6fe204ad047cc6b0930c57ee5784859d156b3ad96172990575
+      data/test_10-00000-of-00001.parquet: b8e9b79189b135fa6a957ac97868d3082538688074b8e0ff0f2d9858647ad10e
+notes:
+- A clip pack derived from HUST-LEBW, not the original release. The Hugging Face repository is gated because the
+  original terms forbid redistribution without the authors' permission.
+- The parquet files are unchanged since revision 06c18c9cd7121044d7faf437bba8e0afb604f1f4; later revisions only
+  changed the README (source, terms, gate).
+- The validation split of the BlinkVideoMAE paper is drawn from train and train_10 by
+  scripts/blink_validation_split.py --draw paper --fraction 0.15 --seed 0 (tysirai/tysirai#375); the files ship
+  in the blink pack.
+- 'train_10 has 857 rows, of which 856 are eye clips (419 left, 437 right): the row training/unblink/17/10/10 has
+  eye 10, a path one level deeper than the others. The loader of the BlinkVideoMAE paper skips it, so the paper
+  reports 856 clips, and the split files of the blink pack cover these 856. train, test and test_10 have only zuo
+  and you.'
+- No movie or subject identity is given, only a shot index, so whether the splits are subject-disjoint is unknown.
