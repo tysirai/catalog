@@ -94,5 +94,6 @@ notes:
 - The parquet files are unchanged since revision 06c18c9cd7121044d7faf437bba8e0afb604f1f4; later revisions only
   changed the README (source, terms, gate).
 - The validation split of the BlinkVideoMAE paper is drawn from train and train_10 by
-  scripts/blink_validation_split.py --draw paper --fraction 0.15 --seed 0 (tysirai/tysirai#373).
-- No movie or subject identity is given, so no split is subject-disjoint.
+  scripts/blink_validation_split.py --draw paper --fraction 0.15 --seed 0 (tysirai/tysirai#375); the files ship
+  in the blink pack.
+- No movie or subject identity is given, only a shot index, so whether the splits are subject-disjoint is unknown.
