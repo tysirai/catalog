@@ -1,0 +1,21 @@
+# The PatchCamelyon board: the published histopathology classifiers on histo/pcam@v1, the
+# official test split of PatchCamelyon (32,768 patches, metastatic tissue or not), ranked by
+# accuracy, highest first. Only runs that read our Hub mirror (variant `hub`) make rows.
+# QuiltNet-B-32 is zero-shot (prompts only). Midnight-12k-PCam is a linear probe on the
+# training split; the TIAToolbox ResNets were trained on PatchCamelyon by their authors. The v2
+# cards of these three name the benchmark part they were trained on (histo/pcam-official, train).
+# Built with: tysirai leaderboard build boards/histo-pcam.yaml --out <folder>
+board: board/1
+name: histo-pcam
+title: Lymph node metastasis detection, PatchCamelyon
+protocol: histo/pcam@v1
+primary:
+  metric: accuracy
+  aggregate: mean_over_datasets
+data_variant: hub
+models:
+  - tysirai/Midnight-12k-PCam@v2
+  - tysirai/TIAToolbox-ResNet18-PCam@v2
+  - tysirai/TIAToolbox-ResNet50-PCam@v2
+  # zero-shot, scored by prompts
+  - tysirai/QuiltNet-B-32-ZeroShot-PCam@v1

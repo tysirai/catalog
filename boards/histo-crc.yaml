@@ -1,0 +1,22 @@
+# The colorectal tissue board: the published histopathology classifiers on histo/crc@v1, the
+# official test set CRC-VAL-HE-7K of NCT-CRC-HE (7,180 patches, nine tissue classes), ranked by
+# balanced accuracy, highest first. Only runs that read the official release make rows.
+# The TIAToolbox ResNets were trained on the NONORM release of NCT-CRC-HE-100K, while the test
+# set is Macenko normalized; their cards say so. QuiltNet-B-32 is zero-shot (prompts only).
+# Midnight-12k-NCT-CRC is a linear probe on NCT-CRC-HE-100K; its v2 card names the benchmark part
+# it was trained on (histo/nct-crc-official, train), so the row is not flagged as overlapping.
+# Built with: tysirai leaderboard build boards/histo-crc.yaml --out <folder>
+board: board/1
+name: histo-crc
+title: Colorectal tissue classification, CRC-VAL-HE-7K
+protocol: histo/crc@v1
+primary:
+  metric: balanced_accuracy
+  aggregate: mean_over_datasets
+data_variant: release
+models:
+  - tysirai/Midnight-12k-NCT-CRC@v2
+  - tysirai/TIAToolbox-ResNet18-NCT-CRC@v1
+  - tysirai/TIAToolbox-ResNet50-NCT-CRC@v1
+  # zero-shot, scored by prompts
+  - tysirai/QuiltNet-B-32-ZeroShot-NCT-CRC@v1

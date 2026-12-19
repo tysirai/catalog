@@ -1,0 +1,19 @@
+# PatchCamelyon: the official train, valid and test files.
+benchmark: benchmark/1
+name: histo/pcam-official
+version: v1
+title: PatchCamelyon, the official split
+dataset: tysirai/PatchCamelyon-Cls@v1
+defined_by: Veeling et al., MICCAI 2018; the train, valid and test files of the release
+kind: official
+folds:
+- parts:
+    train:
+      official: train
+      size: 262144
+    valid:
+      official: valid
+      size: 32768
+    test:
+      official: test
+      size: 32768
