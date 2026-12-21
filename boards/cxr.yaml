@@ -5,6 +5,9 @@
 # CheXNet and TorchXRayVision ResNet50 were trained on random splits of NIH ChestX-ray14, not
 # the official one, so images of the official test split are likely in their training data;
 # their cards say so. BiomedCLIP and CheXzero are zero-shot (no NIH training).
+# RAD-DINO-NIH-CXR is a linear probe on the RAD-DINO encoder, whose self-supervised pretraining
+# used all 112,120 NIH images without labels, the official test split included. Its card (v2)
+# lists NIH ChestX-ray14 among the pretraining data, so its row marks the overlap.
 # Built with: tysirai leaderboard build boards/cxr.yaml --out <folder>
 board: board/1
 name: cxr
@@ -19,6 +22,8 @@ models:
   - tysirai/XRV-DenseNet121-All-CXR@v3
   - tysirai/XRV-ResNet50-512-All-CXR@v3
   - tysirai/CheXNet-DenseNet121-CXR@v1
+  # linear probe (probe/1) on a frozen encoder
+  - tysirai/RAD-DINO-NIH-CXR@v2
   # zero-shot, scored by prompts
   - tysirai/BiomedCLIP-ZeroShot-CXR@v2
   - tysirai/CheXzero-Ensemble-CXR@v1
