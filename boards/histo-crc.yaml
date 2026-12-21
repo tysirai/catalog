@@ -5,6 +5,8 @@
 # set is Macenko normalized; their cards say so. QuiltNet-B-32 is zero-shot (prompts only).
 # Midnight-12k-NCT-CRC is a linear probe on NCT-CRC-HE-100K; its v2 card names the benchmark part
 # it was trained on (histo/nct-crc-official, train), so the row is not flagged as overlapping.
+# The probes of Virchow, Prov-GigaPath, H-optimus-0, Hibou-B and Hibou-L are linear probes on
+# NCT-CRC-HE-100K too; their cards name the benchmark part (histo/nct-crc-official, train).
 # Built with: tysirai leaderboard build boards/histo-crc.yaml --out <folder>
 board: board/1
 name: histo-crc
@@ -16,6 +18,12 @@ primary:
 data_variant: release
 models:
   - tysirai/Midnight-12k-NCT-CRC@v2
+  # linear probes of the gated encoders (the encoder weights load from their own repositories)
+  - tysirai/Virchow-NCT-CRC@v1
+  - tysirai/Prov-GigaPath-NCT-CRC@v1
+  - tysirai/H-optimus-0-NCT-CRC@v1
+  - tysirai/Hibou-B-NCT-CRC@v1
+  - tysirai/Hibou-L-NCT-CRC@v1
   - tysirai/TIAToolbox-ResNet18-NCT-CRC@v1
   - tysirai/TIAToolbox-ResNet50-NCT-CRC@v1
   # zero-shot, scored by prompts

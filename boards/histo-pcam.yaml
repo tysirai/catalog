@@ -4,6 +4,8 @@
 # QuiltNet-B-32 is zero-shot (prompts only). Midnight-12k-PCam is a linear probe on the
 # training split; the TIAToolbox ResNets were trained on PatchCamelyon by their authors. The v2
 # cards of these three name the benchmark part they were trained on (histo/pcam-official, train).
+# The probes of Virchow, Prov-GigaPath, H-optimus-0, Hibou-B and Hibou-L are linear probes on the
+# training split too; their cards name the benchmark part (histo/pcam-official, train).
 # Built with: tysirai leaderboard build boards/histo-pcam.yaml --out <folder>
 board: board/1
 name: histo-pcam
@@ -15,6 +17,12 @@ primary:
 data_variant: hub
 models:
   - tysirai/Midnight-12k-PCam@v2
+  # linear probes of the gated encoders (the encoder weights load from their own repositories)
+  - tysirai/Virchow-PCam@v1
+  - tysirai/Prov-GigaPath-PCam@v1
+  - tysirai/H-optimus-0-PCam@v1
+  - tysirai/Hibou-B-PCam@v1
+  - tysirai/Hibou-L-PCam@v1
   - tysirai/TIAToolbox-ResNet18-PCam@v2
   - tysirai/TIAToolbox-ResNet50-PCam@v2
   # zero-shot, scored by prompts
