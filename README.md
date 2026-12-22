@@ -1,3 +1,5 @@
+<img alt="TysirAI logo" src="https://raw.githubusercontent.com/tysirai/.github/main/profile/logo.svg" width="72">
+
 # TysirAI catalog
 
 The core catalog of [TysirAI](https://github.com/tysirai/tysirai): the details of datasets and
