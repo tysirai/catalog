@@ -7,8 +7,10 @@
 #                 (age from a face, a voice or a palm).
 # title:          the title for a reader.
 # domain:         the only grouping (face, text, document, vision, 3d, video, speech, audio, music, language, multimodal,
-#                 medical, remote_sensing, time_series, graphs, science, recommendation, tabular).
+#                 medical, remote_sensing, time_series, graphs, science, recommendation, tabular, agents,
+#                 reinforcement_learning, robotics).
 # input_modality: what goes in, as names of modalities.yaml (`none` for a generation from noise).
+#                 For an agent or a policy: what it observes at each step.
 # aliases:        optional. Other names and variants of THIS task (apparent age, age groups); a variant is not a task of its own.
 # excludes:       optional. Names of listed tasks that are easily confused with this one. Written on one of the two tasks;
 #                 scripts/check.py checks the names, and the pair holds for both tasks.
@@ -2017,3 +2019,108 @@ tasks:
     input_modality: [table]
     definition: >-
       The descriptions of the subsets of a table where a target behaves unusually.
+
+  # agents: a model that acts over many steps with tools; input_modality is what it observes
+  - name: software-issue-resolution
+    title: Software issue resolution
+    domain: agents
+    input_modality: [text]
+    aliases: [coding agents, software engineering agents, repository-level code editing]
+    excludes: [code-generation]
+    definition: >-
+      The change to an existing code repository that resolves a given issue or request, made over many steps
+      (reading files, editing, running tests) and judged by the tests of the repository.
+  - name: computer-use
+    title: Computer use
+    domain: agents
+    input_modality: [image, text]
+    aliases: [computer use agents, GUI agents, mobile device control]
+    excludes: [web-navigation]
+    definition: >-
+      The mouse, keyboard or touch actions that complete a task given as text on a desktop or a phone, from
+      screenshots of its graphical interface.
+  - name: web-navigation
+    title: Web navigation
+    domain: agents
+    input_modality: [image, text]
+    aliases: [web agents, browser agents]
+    definition: >-
+      The actions in a browser (clicks, typing, page changes) that complete a task given as text on websites,
+      from the pages as screenshots or as text.
+  - name: deep-research
+    title: Deep research
+    domain: agents
+    input_modality: [text]
+    aliases: [deep research agents, web search agents]
+    excludes: [question-answering, multi-hop-question-answering]
+    definition: >-
+      The answer or the report, with its sources, to a question that needs many steps of search, browsing and
+      reading over the web or a set of documents.
+
+  # reinforcement_learning: the environments; the learning setting (online, offline, model-based) is not a task
+  - name: atari-game-playing
+    title: Atari game playing
+    domain: reinforcement_learning
+    input_modality: [image]
+    aliases: [Atari games, Arcade Learning Environment]
+    definition: >-
+      The actions that maximize the score of Atari 2600 games, from the frames of the screen.
+  - name: continuous-control
+    title: Continuous control
+    domain: reinforcement_learning
+    input_modality: [time-series, image]
+    aliases: [locomotion control in simulation]
+    excludes: [robot-manipulation, humanoid-robot-control]
+    definition: >-
+      The real-valued actions that maximize the reward of a simulated body or system (locomotion, balance,
+      reaching), from its state vector or from images.
+  - name: multi-agent-control
+    title: Multi-agent control
+    domain: reinforcement_learning
+    input_modality: [time-series, image]
+    aliases: [multi-agent reinforcement learning, cooperative multi-agent control]
+    definition: >-
+      The actions of several agents that act in one environment, together or against each other, where each
+      agent sees only a part of the state.
+
+  # robotics
+  - name: robot-manipulation
+    title: Robot manipulation
+    domain: robotics
+    input_modality: [image, text]
+    aliases: [vision-language-action, robot grasping]
+    definition: >-
+      The motions of a robot arm and its gripper that complete a task on objects (pick, place, open), from
+      camera images and an instruction in text.
+  - name: humanoid-robot-control
+    title: Humanoid robot control
+    domain: robotics
+    input_modality: [time-series, image]
+    aliases: [humanoid robotics, humanoid whole-body control]
+    definition: >-
+      The joint commands of a robot with a human-like body that make it walk, keep its balance or move its
+      whole body, from its own sensors.
+  - name: vision-and-language-navigation
+    title: Vision-and-language navigation
+    domain: robotics
+    input_modality: [image, text]
+    aliases: [VLN]
+    excludes: [path-planning]
+    definition: >-
+      The moves of an agent that follows an instruction in text through a building or a street, from what its
+      camera sees.
+  - name: path-planning
+    title: Path planning
+    domain: robotics
+    input_modality: [image, point-cloud, graph]
+    aliases: [motion planning]
+    definition: >-
+      A path without collisions from a start to a goal for a robot, a vehicle or an agent, in a known map.
+  - name: end-to-end-autonomous-driving
+    title: End-to-end autonomous driving
+    domain: robotics
+    input_modality: [video, point-cloud]
+    excludes: [trajectory-prediction]
+    definition: >-
+      The planned trajectory or the control commands of a vehicle, from its raw sensors with one model
+      trained as a whole.
