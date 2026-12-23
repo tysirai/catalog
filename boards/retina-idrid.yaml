@@ -1,0 +1,24 @@
+# The retina board retina-idrid: the diabetic retinopathy grade (0 to 4), ranked by quadratic
+# weighted kappa, highest first.
+# Linear probes (recipe probe/1, #400) of four retina encoders and two baselines, fitted on the
+# 413 training images of IDRiD and scored on its 103 official test images. Each card names the
+# benchmark part the probe was trained on (retina/idrid-official, train). FLAIR read the IDRiD
+# training images in pretraining, not the test images; the other pretraining data are named in
+# words on the cards, so their overlap is shown as unknown.
+# Built with: tysirai leaderboard build boards/retina-idrid.yaml --out <folder>
+board: board/1
+name: retina-idrid
+title: IDRiD diabetic retinopathy grade
+protocol: retina/idrid-dr@v1
+primary:
+  metric: quadratic_kappa
+  aggregate: mean_over_datasets
+data_variant: release
+models:
+  - tysirai/RETFound-MAE-CFP-IDRiD-DR@v1
+  - tysirai/RETFound-DINOv2-MEH-IDRiD-DR@v1
+  - tysirai/FLAIR-IDRiD-DR@v1
+  - tysirai/UrFound-IDRiD-DR@v1
+  # baselines pretrained without retina images
+  - tysirai/DINOv2-ViT-L-IDRiD-DR@v1
+  - tysirai/ViT-L-IN21k-IDRiD-DR@v1

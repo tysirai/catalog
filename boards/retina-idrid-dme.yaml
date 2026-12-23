@@ -1,0 +1,24 @@
+# The retina board retina-idrid-dme: the risk of diabetic macular edema (grade 0 to 2), ranked by
+# quadratic weighted kappa.
+# Linear probes (recipe probe/1, #400) of four retina encoders and two baselines, fitted on the
+# 413 training images of IDRiD and scored on its 103 official test images. Each card names the
+# benchmark part the probe was trained on (retina/idrid-official, train). FLAIR read the IDRiD
+# training images in pretraining, not the test images; the other pretraining data are named in
+# words on the cards, so their overlap is shown as unknown.
+# Built with: tysirai leaderboard build boards/retina-idrid-dme.yaml --out <folder>
+board: board/1
+name: retina-idrid-dme
+title: IDRiD risk of macular edema
+protocol: retina/idrid-dme@v1
+primary:
+  metric: quadratic_kappa
+  aggregate: mean_over_datasets
+data_variant: release
+models:
+  - tysirai/RETFound-MAE-CFP-IDRiD-DME@v1
+  - tysirai/RETFound-DINOv2-MEH-IDRiD-DME@v1
+  - tysirai/FLAIR-IDRiD-DME@v1
+  - tysirai/UrFound-IDRiD-DME@v1
+  # baselines pretrained without retina images
+  - tysirai/DINOv2-ViT-L-IDRiD-DME@v1
+  - tysirai/ViT-L-IN21k-IDRiD-DME@v1
