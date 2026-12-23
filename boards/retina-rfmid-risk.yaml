@@ -1,0 +1,22 @@
+# The retina board retina-rfmid-risk: the disease risk (normal or abnormal), ranked by AUROC.
+# Linear probes (recipe probe/1, #400) of four retina encoders and two baselines, fitted on the
+# 1,920 training images of RFMiD, C chosen on the 640 validation images, scored on the 640
+# official test images. FLAIR and UrFound were pretrained on the RFMiD images, test split
+# included: their cards name tysirai/RFMiD-Cls, so their rows are flagged (test_overlap).
+# Built with: tysirai leaderboard build boards/retina-rfmid-risk.yaml --out <folder>
+board: board/1
+name: retina-rfmid-risk
+title: RFMiD disease risk
+protocol: retina/rfmid-risk@v1
+primary:
+  metric: auroc
+  aggregate: mean_over_datasets
+data_variant: release
+models:
+  - tysirai/RETFound-MAE-CFP-RFMiD-Risk@v1
+  - tysirai/RETFound-DINOv2-MEH-RFMiD-Risk@v1
+  - tysirai/FLAIR-RFMiD-Risk@v1
+  - tysirai/UrFound-RFMiD-Risk@v1
+  # baselines pretrained without retina images
+  - tysirai/DINOv2-ViT-L-RFMiD-Risk@v1
+  - tysirai/ViT-L-IN21k-RFMiD-Risk@v1
