@@ -6,7 +6,7 @@
 # name:           the identifier: unique, in lowercase with hyphens. It names the modality when the same task exists on another one
 #                 (age from a face, a voice or a palm).
 # title:          the title for a reader.
-# domain:         the only grouping (face, text, speech, medical, multimodal).
+# domain:         the only grouping (face, text, document, speech, medical, multimodal).
 # input_modality: what goes in, as names of modalities.yaml (`none` for a generation from noise).
 # aliases:        optional. Other names and variants of THIS task (apparent age, age groups); a variant is not a task of its own.
 # excludes:       optional. Names of listed tasks that are easily confused with this one. Written on one of the two tasks;
@@ -368,10 +368,141 @@ tasks:
     title: Scene text recognition
     domain: text
     input_modality: [image]
-    aliases: [STR, text recognition in the wild]
+    aliases: [STR, text recognition in the wild, cropped word recognition]
+    excludes: [scene-text-detection, scene-text-spotting, document-ocr, handwritten-text-recognition]
     definition: >-
-      The text of an image cropped to one word or one line in a natural scene. Finding the text in the full
-      image, and reading documents or handwriting, are other tasks.
+      The text of an image cropped to one word or one line in a natural scene.
+  - name: scene-text-detection
+    title: Scene text detection
+    domain: text
+    input_modality: [image]
+    excludes: [scene-text-spotting, scene-text-tracking]
+    definition: >-
+      The location of every text instance in a natural scene image (word, line or curved text), as boxes,
+      quadrilaterals or polygons, without its characters.
+  - name: scene-text-spotting
+    title: Scene text spotting
+    domain: text
+    input_modality: [image]
+    aliases: [end-to-end scene text recognition]
+    definition: >-
+      The location and the text of every text instance in a full natural scene image, in one system.
+  - name: scene-text-tracking
+    title: Scene text tracking
+    domain: text
+    input_modality: [video]
+    aliases: [video text tracking]
+    definition: >-
+      The tracks of the text instances over the frames of a video, each with an identity inside the video.
+  - name: scene-text-retrieval
+    title: Scene text retrieval
+    domain: text
+    input_modality: [image, text]
+    excludes: [scene-text-spotting]
+    definition: >-
+      The images of a collection, or their regions, that contain a query text, in ranked order.
+  - name: license-plate-recognition
+    title: License plate recognition
+    domain: text
+    input_modality: [image, video]
+    aliases: [ALPR, ANPR, automatic number plate recognition]
+    excludes: [scene-text-spotting]
+    definition: >-
+      The location and the characters of the license plates of vehicles in an image or a video.
+  - name: script-identification
+    title: Script identification
+    domain: text
+    input_modality: [image]
+    excludes: [visual-language-identification]
+    definition: >-
+      The writing system (Arabic, Latin, Chinese, Devanagari and others) of a text image, from a scene or a
+      document, without its transcription.
+  - name: visual-language-identification
+    title: Language identification from text images
+    domain: text
+    input_modality: [image]
+    definition: >-
+      The language of the text in an image (French, English or German in the Latin script), read from the
+      image. The identification of the language of a text string is another task.
+  - name: scene-text-editing
+    title: Scene text editing
+    domain: text
+    input_modality: [image, text]
+    excludes: [scene-text-removal, visual-text-generation]
+    definition: >-
+      A natural scene image where a text is replaced by another one, with the font, the style, the perspective
+      and the background of the original.
+  - name: scene-text-removal
+    title: Scene text removal
+    domain: text
+    input_modality: [image]
+    aliases: [scene text erasing]
+    definition: >-
+      A natural scene image without its text, where the background is filled in.
+  - name: scene-text-super-resolution
+    title: Scene text image super-resolution
+    domain: text
+    input_modality: [image]
+    aliases: [STISR]
+    definition: >-
+      A clean image of a cropped text from a blurred or low-resolution one, so that the text can be read. The
+      super-resolution of general images is another task.
+  - name: visual-text-generation
+    title: Visual text generation
+    domain: text
+    input_modality: [text]
+    aliases: [text image generation, visual text rendering]
+    definition: >-
+      A new image (typography, or a scene) that shows a given text correctly rendered, from a prompt. The
+      generation of images from a text prompt in general is another task.
+
+  # document
+  - name: document-ocr
+    title: Optical character recognition of documents
+    domain: document
+    input_modality: [image]
+    aliases: [OCR, printed text recognition]
+    excludes: [handwritten-text-recognition, scene-text-recognition, document-layout-analysis]
+    definition: >-
+      The printed text of a scanned document or of a clean page image.
+  - name: handwritten-text-recognition
+    title: Handwritten text recognition
+    domain: document
+    input_modality: [image]
+    aliases: [HTR, offline handwriting recognition]
+    definition: >-
+      The text of an image of a handwritten word, line or page. The recognition of handwriting from the
+      trajectory of a pen is another task.
+  - name: mathematical-expression-recognition
+    title: Mathematical expression recognition
+    domain: document
+    input_modality: [image]
+    aliases: [MER, formula recognition, formula OCR]
+    excludes: [document-ocr, handwritten-text-recognition]
+    definition: >-
+      The markup (LaTeX or MathML) of a printed or handwritten formula in an image.
+  - name: document-layout-analysis
+    title: Document layout analysis
+    domain: document
+    input_modality: [image]
+    excludes: [reading-order-prediction]
+    definition: >-
+      The regions of a page image with their type (paragraph, heading, table, figure, caption, header, footer).
+  - name: reading-order-prediction
+    title: Reading order prediction
+    domain: document
+    input_modality: [image]
+    definition: >-
+      The order in which the text blocks or lines of a page are read.
+  - name: document-key-information-extraction
+    title: Key information extraction from documents
+    domain: document
+    input_modality: [image]
+    aliases: [KIE, key information extraction]
+    excludes: [document-ocr]
+    definition: >-
+      The fields of a document with a visual layout, as a receipt or a form (total, date, invoice number), as
+      pairs of a key and a value. The extraction of information from plain text is another task.
 
   # speech
   - name: voice-kinship-verification
@@ -437,6 +568,15 @@ tasks:
     domain: multimodal
     input_modality: [image, video, text]
     aliases: [VQA, video question answering, open-ended VQA, multiple-choice VQA]
+    excludes: [scene-text-visual-question-answering]
     definition: >-
       An answer in text, free or chosen among options, to a question in text about one or several images or a
       video, in a general domain. Questions on text alone, and captioning without a question, are other tasks.
+  - name: scene-text-visual-question-answering
+    title: Visual question answering on scene text
+    domain: multimodal
+    input_modality: [image, text]
+    aliases: [TextVQA, scene text VQA]
+    definition: >-
+      An answer in text to a question in text about an image, where the answer needs the text in the scene
+      to be read.
