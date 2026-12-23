@@ -6,7 +6,8 @@
 # name:           the identifier: unique, in lowercase with hyphens. It names the modality when the same task exists on another one
 #                 (age from a face, a voice or a palm).
 # title:          the title for a reader.
-# domain:         the only grouping (face, text, document, speech, medical, multimodal).
+# domain:         the only grouping (face, text, document, vision, 3d, video, speech, audio, music, language, multimodal,
+#                 medical, remote_sensing, time_series, graphs, science, recommendation, tabular).
 # input_modality: what goes in, as names of modalities.yaml (`none` for a generation from noise).
 # aliases:        optional. Other names and variants of THIS task (apparent age, age groups); a variant is not a task of its own.
 # excludes:       optional. Names of listed tasks that are easily confused with this one. Written on one of the two tasks;
@@ -580,3 +581,1439 @@ tasks:
     definition: >-
       An answer in text to a question in text about an image, where the answer needs the text in the scene
       to be read.
+
+  # vision: classification and detection
+  - name: image-classification
+    title: Image classification
+    domain: vision
+    input_modality: [image]
+    aliases: [image recognition, multi-label image classification]
+    excludes: [fine-grained-image-classification, medical-image-classification]
+    definition: >-
+      The class, or the classes, of the content of an image, from a fixed list.
+  - name: fine-grained-image-classification
+    title: Fine-grained image classification
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The subordinate class of an object inside one category (the species of a bird, the model of a
+      car).
+  - name: image-clustering
+    title: Image clustering
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The grouping of unlabeled images into clusters that follow their classes, without labels in
+      training.
+  - name: plant-disease-classification
+    title: Plant disease classification
+    domain: vision
+    input_modality: [image]
+    aliases: [plant disease detection]
+    definition: >-
+      The disease of a plant from an image of its leaves.
+  - name: traffic-sign-recognition
+    title: Traffic sign recognition
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The class of a traffic sign in an image, with or without its location.
+  - name: object-detection
+    title: Object detection
+    domain: vision
+    input_modality: [image]
+    aliases: [small object detection]
+    excludes: [face-detection, oriented-object-detection, open-vocabulary-object-detection, video-object-detection, salient-object-detection]
+    definition: >-
+      The boxes and the classes of the objects in an image, from a fixed list of classes.
+  - name: open-vocabulary-object-detection
+    title: Open-vocabulary object detection
+    domain: vision
+    input_modality: [image, text]
+    aliases: [zero-shot object detection]
+    definition: >-
+      The boxes of the objects in an image for classes given as text at test time, also classes that
+      training did not show.
+  - name: oriented-object-detection
+    title: Oriented object detection
+    domain: vision
+    input_modality: [image]
+    aliases: [rotated object detection]
+    definition: >-
+      The rotated boxes and the classes of objects, as in aerial images.
+  - name: video-object-detection
+    title: Video object detection
+    domain: vision
+    input_modality: [video]
+    excludes: [object-tracking]
+    definition: >-
+      The boxes and the classes of the objects in each frame of a video, without identities over time.
+  - name: hand-detection
+    title: Hand detection
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The boxes of the hands in an image.
+  - name: fire-detection
+    title: Fire detection
+    domain: vision
+    input_modality: [image, video]
+    aliases: [smoke detection]
+    definition: >-
+      Whether and where fire or smoke is visible in an image or a video.
+  - name: human-object-interaction-detection
+    title: Human-object interaction detection
+    domain: vision
+    input_modality: [image]
+    aliases: [HOI detection]
+    definition: >-
+      The triplets of a person, an action and an object in an image, with the boxes of the person and of
+      the object.
+  - name: salient-object-detection
+    title: Salient object detection
+    domain: vision
+    input_modality: [image]
+    aliases: [saliency detection]
+    excludes: [camouflaged-object-detection, dichotomous-image-segmentation]
+    definition: >-
+      The mask of the objects that draw the attention in an image.
+  - name: camouflaged-object-detection
+    title: Camouflaged object detection
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The mask of the objects that blend into their background.
+  - name: industrial-defect-detection
+    title: Industrial defect detection
+    domain: vision
+    input_modality: [image]
+    aliases: [defect detection, surface defect detection]
+    excludes: [image-anomaly-detection]
+    definition: >-
+      The location and the type of the flaws on manufactured products or structures (scratches, cracks,
+      faulty solder), with labeled defects in training.
+  - name: image-anomaly-detection
+    title: Image anomaly detection
+    domain: vision
+    input_modality: [image]
+    aliases: [industrial anomaly detection]
+    excludes: [out-of-distribution-detection]
+    definition: >-
+      Whether an image differs from the normal images of training, and where, without examples of
+      anomalies in training.
+  - name: out-of-distribution-detection
+    title: Out-of-distribution detection
+    domain: vision
+    input_modality: [image, text]
+    aliases: [OOD detection, open-set recognition]
+    definition: >-
+      Whether an input comes from the distribution of the training classes or not, next to the
+      classification of the known classes.
+  - name: lane-detection
+    title: Lane detection
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The lane markings of a road in an image, as curves or masks.
+  - name: line-segment-detection
+    title: Line segment detection
+    domain: vision
+    input_modality: [image]
+    excludes: [edge-detection]
+    definition: >-
+      The straight line segments of an image, by their end points.
+  - name: edge-detection
+    title: Edge detection
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The pixels on the boundaries of the objects of an image.
+
+  # vision: segmentation, counting and people
+  - name: semantic-segmentation
+    title: Semantic segmentation
+    domain: vision
+    input_modality: [image]
+    aliases: [image segmentation]
+    excludes: [instance-segmentation, panoptic-segmentation, face-parsing, medical-image-segmentation, open-vocabulary-segmentation]
+    definition: >-
+      A class for each pixel of an image, from a fixed list of classes.
+  - name: instance-segmentation
+    title: Instance segmentation
+    domain: vision
+    input_modality: [image]
+    excludes: [panoptic-segmentation]
+    definition: >-
+      The mask and the class of each object of an image, where two objects of one class are kept apart.
+  - name: panoptic-segmentation
+    title: Panoptic segmentation
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      A class for each pixel and an instance for each object, in one output.
+  - name: open-vocabulary-segmentation
+    title: Open-vocabulary segmentation
+    domain: vision
+    input_modality: [image, text]
+    aliases: [zero-shot segmentation]
+    definition: >-
+      The masks of an image for classes given as text at test time, also classes that training did not
+      show.
+  - name: dichotomous-image-segmentation
+    title: Dichotomous image segmentation
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The accurate mask of the foreground object of a high-resolution image, with its fine structures.
+  - name: image-matting
+    title: Image matting
+    domain: vision
+    input_modality: [image]
+    excludes: [video-matting]
+    definition: >-
+      The alpha value of each pixel of the foreground of an image.
+  - name: object-counting
+    title: Object counting
+    domain: vision
+    input_modality: [image]
+    excludes: [crowd-counting]
+    definition: >-
+      The number of objects of a given class in an image.
+  - name: crowd-counting
+    title: Crowd counting
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The number of people in an image of a crowd, often with a density map.
+  - name: human-pose-estimation
+    title: Human pose estimation
+    domain: vision
+    input_modality: [image]
+    aliases: [pose estimation, 2D pose estimation]
+    excludes: [3d-human-pose-estimation, head-pose-estimation, facial-landmark-localization]
+    definition: >-
+      The 2D positions of the joints of each person in an image.
+  - name: hand-gesture-recognition
+    title: Hand gesture recognition
+    domain: vision
+    input_modality: [image, video]
+    aliases: [gesture recognition]
+    excludes: [sign-language-recognition]
+    definition: >-
+      The gesture class of a hand in an image or a clip.
+  - name: person-re-identification
+    title: Person re identification
+    domain: vision
+    input_modality: [image]
+    aliases: [person re-ID]
+    excludes: [face-recognition]
+    definition: >-
+      The images of the same person across cameras, from the whole body, in ranked order.
+  - name: animal-re-identification
+    title: Animal re identification
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      The images of the same individual animal across photos.
+  - name: gaze-following
+    title: Gaze following
+    domain: vision
+    input_modality: [image]
+    excludes: [gaze-estimation]
+    definition: >-
+      The point or the object of the scene that a person looks at, from an image of the scene.
+
+  # vision: retrieval, matching and geometry
+  - name: image-retrieval
+    title: Image retrieval
+    domain: vision
+    input_modality: [image]
+    aliases: [content-based image retrieval, instance retrieval]
+    excludes: [image-text-retrieval, composed-image-retrieval, visual-place-recognition]
+    definition: >-
+      The images of a collection that show the object or the scene of a query image, in ranked order.
+  - name: composed-image-retrieval
+    title: Composed image retrieval
+    domain: vision
+    input_modality: [image, text]
+    definition: >-
+      The images of a collection that match a reference image changed as a text says.
+  - name: visual-place-recognition
+    title: Visual place recognition
+    domain: vision
+    input_modality: [image]
+    aliases: [visual place recognition re-ranking]
+    excludes: [visual-geo-localization]
+    definition: >-
+      The images of a database taken at the place of a query image.
+  - name: visual-geo-localization
+    title: Visual geo localization
+    domain: vision
+    input_modality: [image]
+    aliases: [image geolocalization]
+    definition: >-
+      The geographic coordinates where an image was taken.
+  - name: image-matching
+    title: Image matching
+    domain: vision
+    input_modality: [image]
+    aliases: [local feature matching]
+    excludes: [stereo-matching, optical-flow-estimation, image-registration]
+    definition: >-
+      The corresponding points or regions of two images of one scene.
+  - name: image-registration
+    title: Image registration
+    domain: vision
+    input_modality: [image, volume]
+    definition: >-
+      The spatial transformation, rigid or deformable, that aligns one image to another.
+  - name: optical-flow-estimation
+    title: Optical flow estimation
+    domain: vision
+    input_modality: [video]
+    aliases: [optical flow]
+    definition: >-
+      The motion of each pixel between two frames.
+  - name: stereo-matching
+    title: Stereo matching
+    domain: vision
+    input_modality: [image]
+    aliases: [stereo depth estimation]
+    definition: >-
+      The disparity of each pixel between the two images of a stereo pair.
+  - name: monocular-depth-estimation
+    title: Monocular depth estimation
+    domain: vision
+    input_modality: [image]
+    aliases: [depth estimation]
+    excludes: [stereo-matching, depth-completion, face-depth-estimation]
+    definition: >-
+      The depth map of a scene from one image.
+  - name: depth-completion
+    title: Depth completion
+    domain: vision
+    input_modality: [image, depth-map]
+    definition: >-
+      A dense depth map from a sparse one and the image.
+  - name: surface-normal-estimation
+    title: Surface normal estimation
+    domain: vision
+    input_modality: [image]
+    excludes: [face-normal-estimation]
+    definition: >-
+      The surface normal at each pixel of an image of a scene.
+  - name: camera-pose-estimation
+    title: Camera pose estimation
+    domain: vision
+    input_modality: [image, video]
+    aliases: [relative pose estimation, visual localization]
+    excludes: [visual-slam, 6d-object-pose-estimation]
+    definition: >-
+      The position and the orientation of the camera for one or several images.
+  - name: visual-slam
+    title: Visual slam
+    domain: vision
+    input_modality: [video]
+    aliases: [SLAM, visual odometry]
+    definition: >-
+      The trajectory of a moving camera and a map of the scene, from its video.
+  - name: scene-graph-generation
+    title: Scene graph generation
+    domain: vision
+    input_modality: [image]
+    excludes: [3d-scene-graph-generation, human-object-interaction-detection]
+    definition: >-
+      The objects of an image and the relations between them, as a graph.
+
+  # vision: restoration and quality
+  - name: image-restoration
+    title: Image restoration
+    domain: vision
+    input_modality: [image]
+    aliases: [all-in-one image restoration, image enhancement, image deblurring]
+    excludes: [face-restoration, image-denoising, image-dehazing, image-super-resolution, low-light-image-enhancement]
+    definition: >-
+      A clean image from an image with one of several degradations, or an unknown one, in one model. A
+      paper on one degradation that has its own task belongs to that task.
+  - name: image-denoising
+    title: Image denoising
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      A clean image from a noisy one.
+  - name: image-dehazing
+    title: Image dehazing
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      A clear image from one taken through haze or fog.
+  - name: image-super-resolution
+    title: Image super resolution
+    domain: vision
+    input_modality: [image]
+    excludes: [scene-text-super-resolution, video-super-resolution]
+    definition: >-
+      A high-resolution image from a low-resolution one.
+  - name: low-light-image-enhancement
+    title: Low-light image enhancement
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      A well-exposed image from one taken in low light.
+  - name: image-colorization
+    title: Image colorization
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      A color image from a grayscale one.
+  - name: image-compression
+    title: Image compression
+    domain: vision
+    input_modality: [image]
+    aliases: [learned image compression]
+    excludes: [video-compression]
+    definition: >-
+      A short code of an image and the image decoded from it, judged by the rate and the distortion.
+  - name: image-fusion
+    title: Image fusion
+    domain: vision
+    input_modality: [image, thermal-image, near-infrared-image]
+    aliases: [infrared and visible image fusion, multi-focus image fusion]
+    definition: >-
+      One image that combines several images of a scene taken with different sensors or settings.
+  - name: image-inpainting
+    title: Image inpainting
+    domain: vision
+    input_modality: [image]
+    excludes: [face-inpainting, video-inpainting, scene-text-removal]
+    definition: >-
+      Plausible content for the missing regions of an image.
+  - name: image-watermark-removal
+    title: Image watermark removal
+    domain: vision
+    input_modality: [image]
+    aliases: [watermark removal]
+    definition: >-
+      An image without its visible watermark, where the content below is restored.
+  - name: image-quality-assessment
+    title: Image quality assessment
+    domain: vision
+    input_modality: [image]
+    aliases: [IQA, no-reference image quality assessment]
+    excludes: [face-image-quality-assessment, video-quality-assessment]
+    definition: >-
+      A score of the perceived quality of an image, with or without a reference image.
+  - name: image-forgery-detection
+    title: Image forgery detection
+    domain: vision
+    input_modality: [image]
+    aliases: [image manipulation localization]
+    excludes: [face-deepfake-detection]
+    definition: >-
+      Whether an image was manipulated (splicing, copy-move, removal) and in which region.
+
+  # vision: generation and editing
+  - name: image-generation
+    title: Image generation
+    domain: vision
+    input_modality: [none]
+    aliases: [unconditional image generation, class-conditional image generation]
+    excludes: [text-to-image-generation, face-generation]
+    definition: >-
+      New images from noise or from a class label.
+  - name: text-to-image-generation
+    title: Text-to-image generation
+    domain: vision
+    input_modality: [text]
+    excludes: [visual-text-generation]
+    definition: >-
+      A new image that shows what a text prompt describes.
+  - name: image-editing
+    title: Image editing
+    domain: vision
+    input_modality: [image, text]
+    aliases: [instruction-based image editing]
+    excludes: [face-editing, image-inpainting, image-style-transfer]
+    definition: >-
+      An existing image changed as a text instruction says, where the rest of the image is kept.
+  - name: image-to-image-translation
+    title: Image-to-image translation
+    domain: vision
+    input_modality: [image]
+    excludes: [image-style-transfer]
+    definition: >-
+      An image of one visual domain rendered in another (a map from a photo, a day scene from a night
+      scene).
+  - name: image-style-transfer
+    title: Image style transfer
+    domain: vision
+    input_modality: [image]
+    aliases: [style transfer]
+    definition: >-
+      The content of one image in the visual style of another.
+  - name: virtual-try-on
+    title: Virtual try on
+    domain: vision
+    input_modality: [image]
+    definition: >-
+      An image of a person who wears a given garment.
+  - name: inverse-rendering
+    title: Inverse rendering
+    domain: vision
+    input_modality: [image]
+    excludes: [3d-reconstruction]
+    definition: >-
+      The geometry, the materials and the lighting of a scene from its images.
+
+  # 3d
+  - name: 3d-reconstruction
+    title: 3D reconstruction
+    domain: 3d
+    input_modality: [image, video]
+    excludes: [3d-face-reconstruction, novel-view-synthesis, human-mesh-recovery]
+    definition: >-
+      The 3D geometry of a scene or an object from images or a video.
+  - name: novel-view-synthesis
+    title: Novel view synthesis
+    domain: 3d
+    input_modality: [image, video]
+    definition: >-
+      Images of a scene from camera positions that the input images do not have.
+  - name: 3d-generation
+    title: 3D generation
+    domain: 3d
+    input_modality: [text, image]
+    aliases: [text-to-3D, image-to-3D]
+    definition: >-
+      A new 3D object or scene from a text prompt or one image.
+  - name: 3d-object-detection
+    title: 3D object detection
+    domain: 3d
+    input_modality: [point-cloud, image]
+    excludes: [3d-object-tracking]
+    definition: >-
+      The 3D boxes and the classes of the objects of a scene.
+  - name: 3d-semantic-segmentation
+    title: 3D semantic segmentation
+    domain: 3d
+    input_modality: [point-cloud]
+    excludes: [3d-instance-segmentation, 3d-semantic-scene-completion]
+    definition: >-
+      A class for each point of a point cloud.
+  - name: 3d-instance-segmentation
+    title: 3D instance segmentation
+    domain: 3d
+    input_modality: [point-cloud]
+    definition: >-
+      The points and the class of each object of a point cloud.
+  - name: 3d-semantic-scene-completion
+    title: 3D semantic scene completion
+    domain: 3d
+    input_modality: [image, point-cloud]
+    excludes: [3d-occupancy-prediction]
+    definition: >-
+      The complete voxel grid of a scene with a class per voxel, also for the parts that the sensor did
+      not see.
+  - name: 3d-occupancy-prediction
+    title: 3D occupancy prediction
+    domain: 3d
+    input_modality: [image, point-cloud]
+    definition: >-
+      Which voxels around a vehicle are occupied, and by which class, from its cameras or its lidar.
+  - name: 3d-scene-graph-generation
+    title: 3D scene graph generation
+    domain: 3d
+    input_modality: [point-cloud, image]
+    definition: >-
+      The objects of a 3D scene and the relations between them, as a graph.
+  - name: 3d-object-tracking
+    title: 3D object tracking
+    domain: 3d
+    input_modality: [video, point-cloud]
+    aliases: [3D tracking, 3D multi-object tracking]
+    excludes: [object-tracking, point-tracking]
+    definition: >-
+      The tracks of objects or points over time in 3D coordinates.
+  - name: 3d-human-pose-estimation
+    title: 3D human pose estimation
+    domain: 3d
+    input_modality: [image, video]
+    aliases: [3D pose estimation]
+    excludes: [human-mesh-recovery]
+    definition: >-
+      The 3D positions of the joints of a person.
+  - name: human-mesh-recovery
+    title: Human mesh recovery
+    domain: 3d
+    input_modality: [image, video]
+    definition: >-
+      The 3D body mesh of a person, as the parameters of a body model.
+  - name: 6d-object-pose-estimation
+    title: 6D object pose estimation
+    domain: 3d
+    input_modality: [image, depth-map]
+    aliases: [6D pose estimation]
+    definition: >-
+      The 3D rotation and translation of a known object relative to the camera.
+  - name: point-cloud-registration
+    title: Point cloud registration
+    domain: 3d
+    input_modality: [point-cloud]
+    definition: >-
+      The rigid transformation that aligns two point clouds of one scene.
+  - name: 3d-shape-correspondence
+    title: 3D shape correspondence
+    domain: 3d
+    input_modality: [mesh, point-cloud]
+    aliases: [non-rigid 3D shape correspondence]
+    definition: >-
+      The matching points of two 3D shapes, also when one is a deformed version of the other.
+  - name: human-motion-generation
+    title: Human motion generation
+    domain: 3d
+    input_modality: [text, audio]
+    aliases: [motion generation, text-to-motion]
+    definition: >-
+      A motion of a human body that follows a text, a piece of music or another condition.
+
+  # video
+  - name: action-recognition
+    title: Action recognition
+    domain: video
+    input_modality: [video]
+    aliases: [video classification]
+    excludes: [skeleton-based-action-recognition, temporal-action-localization, action-anticipation]
+    definition: >-
+      The action class of a trimmed video clip.
+  - name: skeleton-based-action-recognition
+    title: Skeleton-based action recognition
+    domain: video
+    input_modality: [motion]
+    definition: >-
+      The action class of a sequence of body joints.
+  - name: action-anticipation
+    title: Action anticipation
+    domain: video
+    input_modality: [video]
+    definition: >-
+      The action that comes next, from the video before it starts.
+  - name: temporal-action-localization
+    title: Temporal action localization
+    domain: video
+    input_modality: [video]
+    excludes: [temporal-action-segmentation, video-temporal-grounding]
+    definition: >-
+      The start, the end and the class of each action in an untrimmed video.
+  - name: temporal-action-segmentation
+    title: Temporal action segmentation
+    domain: video
+    input_modality: [video]
+    definition: >-
+      An action class for each frame of a long video.
+  - name: video-temporal-grounding
+    title: Video temporal grounding
+    domain: video
+    input_modality: [video, text]
+    aliases: [moment retrieval]
+    definition: >-
+      The start and the end of the moment of a video that a text describes.
+  - name: object-tracking
+    title: Object tracking
+    domain: video
+    input_modality: [video]
+    aliases: [multi-object tracking, single object tracking]
+    excludes: [face-tracking, point-tracking, scene-text-tracking]
+    definition: >-
+      The boxes of one or several objects over the frames of a video, each with an identity.
+  - name: point-tracking
+    title: Point tracking
+    domain: video
+    input_modality: [video]
+    aliases: [tracking any point, 2D point tracking]
+    definition: >-
+      The position and the visibility of chosen points over the frames of a video.
+  - name: video-object-segmentation
+    title: Video object segmentation
+    domain: video
+    input_modality: [video]
+    aliases: [video segmentation]
+    excludes: [video-instance-segmentation, referring-video-object-segmentation]
+    definition: >-
+      The mask of chosen objects in each frame of a video.
+  - name: video-instance-segmentation
+    title: Video instance segmentation
+    domain: video
+    input_modality: [video]
+    definition: >-
+      The mask, the class and the identity of each object over the frames of a video.
+  - name: referring-video-object-segmentation
+    title: Referring video object segmentation
+    domain: video
+    input_modality: [video, text]
+    definition: >-
+      The mask, in each frame, of the object that a text describes.
+  - name: cross-view-object-correspondence
+    title: Cross-view object correspondence
+    domain: video
+    input_modality: [video]
+    definition: >-
+      The mask of an object in one camera view, given its mask in another view of the same scene.
+  - name: video-matting
+    title: Video matting
+    domain: video
+    input_modality: [video]
+    definition: >-
+      The alpha value of each pixel of the foreground in each frame of a video.
+  - name: video-captioning
+    title: Video captioning
+    domain: video
+    input_modality: [video]
+    definition: >-
+      A text that describes a video.
+  - name: video-summarization
+    title: Video summarization
+    domain: video
+    input_modality: [video]
+    definition: >-
+      The frames or the shots that summarize a long video.
+  - name: video-text-retrieval
+    title: Video-text retrieval
+    domain: video
+    input_modality: [video, text]
+    definition: >-
+      The videos of a collection that match a text, or the texts that match a video, in ranked order.
+  - name: video-generation
+    title: Video generation
+    domain: video
+    input_modality: [text, image]
+    aliases: [text-to-video generation, image-to-video generation]
+    excludes: [face-reenactment, video-editing]
+    definition: >-
+      A new video that follows a text prompt or starts from an image.
+  - name: video-editing
+    title: Video editing
+    domain: video
+    input_modality: [video, text]
+    definition: >-
+      An existing video changed as a text instruction says, where the rest is kept.
+  - name: video-inpainting
+    title: Video inpainting
+    domain: video
+    input_modality: [video]
+    definition: >-
+      Plausible content for the missing regions of a video, stable over time.
+  - name: video-frame-interpolation
+    title: Video frame interpolation
+    domain: video
+    input_modality: [video]
+    definition: >-
+      The frames between two frames of a video.
+  - name: video-restoration
+    title: Video restoration
+    domain: video
+    input_modality: [video]
+    aliases: [video denoising, video deblurring]
+    excludes: [video-super-resolution, video-inpainting]
+    definition: >-
+      A clean video from a degraded one (noise, blur, compression).
+  - name: video-super-resolution
+    title: Video super resolution
+    domain: video
+    input_modality: [video]
+    definition: >-
+      A high-resolution video from a low-resolution one.
+  - name: video-compression
+    title: Video compression
+    domain: video
+    input_modality: [video]
+    aliases: [learned video compression]
+    definition: >-
+      A short code of a video and the video decoded from it, judged by the rate and the distortion.
+  - name: video-quality-assessment
+    title: Video quality assessment
+    domain: video
+    input_modality: [video]
+    definition: >-
+      A score of the perceived quality of a video.
+  - name: video-anomaly-detection
+    title: Video anomaly detection
+    domain: video
+    input_modality: [video]
+    definition: >-
+      The frames of a video where an unusual event happens.
+  - name: video-motion-magnification
+    title: Video motion magnification
+    domain: video
+    input_modality: [video]
+    aliases: [motion magnification]
+    definition: >-
+      A video where small motions are made larger and visible.
+  - name: sign-language-recognition
+    title: Sign language recognition
+    domain: video
+    input_modality: [video]
+    aliases: [sign language translation]
+    definition: >-
+      The signs, or their translation into text, from a video of a signer.
+  - name: fall-detection
+    title: Fall detection
+    domain: video
+    input_modality: [video]
+    definition: >-
+      Whether a person falls in a video.
+
+  # speech, audio and music
+  - name: automatic-speech-recognition
+    title: Automatic speech recognition
+    domain: speech
+    input_modality: [audio]
+    aliases: [ASR, speech-to-text]
+    excludes: [lip-reading, speech-translation, keyword-spotting]
+    definition: >-
+      The text of what is said in a recording, in the language of the speech.
+  - name: speech-translation
+    title: Speech translation
+    domain: speech
+    input_modality: [audio]
+    excludes: [machine-translation]
+    definition: >-
+      The text, in another language, of what is said in a recording.
+  - name: speech-to-speech-dialogue
+    title: Speech-to-speech dialogue
+    domain: speech
+    input_modality: [audio]
+    aliases: [speech-to-speech, full-duplex spoken dialogue]
+    definition: >-
+      A spoken answer to a spoken input from one model, without a text step in between; a full-duplex
+      model listens and speaks at the same time.
+  - name: text-to-speech
+    title: Text-to-speech
+    domain: speech
+    input_modality: [text]
+    aliases: [TTS, speech synthesis, voice cloning]
+    definition: >-
+      Speech that says a given text, in a chosen voice or in the voice of a short reference recording.
+  - name: speech-enhancement
+    title: Speech enhancement
+    domain: speech
+    input_modality: [audio]
+    aliases: [speech denoising]
+    excludes: [audio-source-separation]
+    definition: >-
+      Clean speech from a noisy or reverberant recording.
+  - name: speaker-verification
+    title: Speaker verification
+    domain: speech
+    input_modality: [audio]
+    excludes: [voice-kinship-verification, speaker-diarization]
+    definition: >-
+      Whether two recordings are of the same speaker.
+  - name: speaker-diarization
+    title: Speaker diarization
+    domain: speech
+    input_modality: [audio]
+    definition: >-
+      Who speaks when in a recording of several speakers.
+  - name: speech-deepfake-detection
+    title: Speech deepfake detection
+    domain: speech
+    input_modality: [audio]
+    aliases: [audio deepfake detection, spoofed speech detection]
+    excludes: [face-deepfake-detection]
+    definition: >-
+      Whether a recording of speech is synthetic or converted, or real.
+  - name: spoken-language-identification
+    title: Spoken language identification
+    domain: speech
+    input_modality: [audio]
+    excludes: [visual-language-identification]
+    definition: >-
+      The language spoken in a recording.
+  - name: keyword-spotting
+    title: Keyword spotting
+    domain: speech
+    input_modality: [audio]
+    aliases: [wake word detection]
+    definition: >-
+      Whether and when one of a few given words is said in an audio stream.
+  - name: voice-activity-detection
+    title: Voice activity detection
+    domain: speech
+    input_modality: [audio]
+    definition: >-
+      The parts of a recording that contain speech.
+  - name: audio-classification
+    title: Audio classification
+    domain: audio
+    input_modality: [audio]
+    excludes: [sound-event-detection]
+    definition: >-
+      The class, or the classes, of a recording (a sound, a scene, a music genre).
+  - name: sound-event-detection
+    title: Sound event detection
+    domain: audio
+    input_modality: [audio]
+    definition: >-
+      The start, the end and the class of each sound event in a recording.
+  - name: audio-captioning
+    title: Audio captioning
+    domain: audio
+    input_modality: [audio]
+    definition: >-
+      A text that describes the sounds of a recording.
+  - name: audio-generation
+    title: Audio generation
+    domain: audio
+    input_modality: [text]
+    aliases: [text-to-audio generation, text-to-music generation]
+    excludes: [text-to-speech]
+    definition: >-
+      A new sound, sound effect or piece of music from a text prompt.
+  - name: audio-editing
+    title: Audio editing
+    domain: audio
+    input_modality: [audio, text]
+    definition: >-
+      An existing recording changed as a text instruction says, where the rest is kept.
+  - name: audio-source-separation
+    title: Audio source separation
+    domain: audio
+    input_modality: [audio]
+    aliases: [music source separation, speech separation]
+    definition: >-
+      The separate signals of the sources that are mixed in a recording.
+  - name: audio-compression
+    title: Audio compression
+    domain: audio
+    input_modality: [audio]
+    aliases: [neural audio codec]
+    definition: >-
+      A short code of a recording and the audio decoded from it, judged by the rate and the quality.
+  - name: pitch-estimation
+    title: Pitch estimation
+    domain: audio
+    input_modality: [audio]
+    definition: >-
+      The fundamental frequency of a voice or an instrument over time.
+  - name: automatic-music-transcription
+    title: Automatic music transcription
+    domain: music
+    input_modality: [audio]
+    definition: >-
+      The notes of a piece of music, with their pitch and their time, from its recording.
+
+  # language
+  - name: text-classification
+    title: Text classification
+    domain: language
+    input_modality: [text]
+    excludes: [sentiment-analysis, intent-detection, spam-detection, natural-language-inference]
+    definition: >-
+      The class, or the classes, of a text, from a fixed list (topic, type).
+  - name: sentiment-analysis
+    title: Sentiment analysis
+    domain: language
+    input_modality: [text]
+    excludes: [aspect-based-sentiment-analysis, multimodal-sentiment-analysis]
+    definition: >-
+      The polarity of the opinion of a text (positive, negative, neutral).
+  - name: aspect-based-sentiment-analysis
+    title: Aspect-based sentiment analysis
+    domain: language
+    input_modality: [text]
+    definition: >-
+      The aspects that a text gives an opinion on, and the polarity for each.
+  - name: intent-detection
+    title: Intent detection
+    domain: language
+    input_modality: [text]
+    definition: >-
+      The intent of a user in an utterance to a dialogue system, from a list of intents.
+  - name: spam-detection
+    title: Spam detection
+    domain: language
+    input_modality: [text]
+    definition: >-
+      Whether a message is spam.
+  - name: dialect-identification
+    title: Dialect identification
+    domain: language
+    input_modality: [text]
+    definition: >-
+      The dialect of a language in which a text is written.
+  - name: fake-news-detection
+    title: Fake news detection
+    domain: language
+    input_modality: [text]
+    definition: >-
+      Whether a news item or a claim is false or misleading.
+  - name: ai-generated-text-detection
+    title: AI-generated text detection
+    domain: language
+    input_modality: [text]
+    aliases: [machine-generated text detection]
+    definition: >-
+      Whether a text was written by a language model or by a person.
+  - name: hallucination-detection
+    title: Hallucination detection
+    domain: language
+    input_modality: [text]
+    definition: >-
+      Whether the output of a language model states something that its sources or the facts do not
+      support.
+  - name: pii-detection
+    title: PII detection
+    domain: language
+    input_modality: [text]
+    excludes: [named-entity-recognition]
+    definition: >-
+      The spans of a text that hold personal information (names, addresses, numbers).
+  - name: named-entity-recognition
+    title: Named entity recognition
+    domain: language
+    input_modality: [text]
+    aliases: [NER]
+    excludes: [entity-typing]
+    definition: >-
+      The spans of a text that name entities, with their type (person, place, organization).
+  - name: entity-typing
+    title: Entity typing
+    domain: language
+    input_modality: [text]
+    definition: >-
+      The types, often fine-grained, of an entity mention that is already found.
+  - name: relation-extraction
+    title: Relation extraction
+    domain: language
+    input_modality: [text]
+    definition: >-
+      The relations between the entities of a text, as triples.
+  - name: coreference-resolution
+    title: Coreference resolution
+    domain: language
+    input_modality: [text]
+    excludes: [entity-resolution]
+    definition: >-
+      The mentions of a text that refer to the same entity.
+  - name: entity-resolution
+    title: Entity resolution
+    domain: language
+    input_modality: [table, text]
+    aliases: [entity matching, record linkage]
+    definition: >-
+      Whether two records of one or several databases describe the same real entity.
+  - name: part-of-speech-tagging
+    title: Part-of-speech tagging
+    domain: language
+    input_modality: [text]
+    aliases: [POS tagging]
+    definition: >-
+      The grammatical category of each word of a sentence.
+  - name: constituency-parsing
+    title: Constituency parsing
+    domain: language
+    input_modality: [text]
+    definition: >-
+      The phrase structure tree of a sentence.
+  - name: natural-language-inference
+    title: Natural language inference
+    domain: language
+    input_modality: [text]
+    aliases: [NLI, textual entailment]
+    definition: >-
+      Whether a hypothesis follows from a premise, contradicts it or neither.
+  - name: question-answering
+    title: Question answering
+    domain: language
+    input_modality: [text]
+    excludes: [multi-hop-question-answering, medical-question-answering, table-question-answering, visual-question-answering]
+    definition: >-
+      The answer to a question in text, from a given text or from the knowledge of the model.
+  - name: multi-hop-question-answering
+    title: Multi-hop question answering
+    domain: language
+    input_modality: [text]
+    definition: >-
+      The answer to a question that needs facts from several documents to be combined.
+  - name: medical-question-answering
+    title: Medical question answering
+    domain: language
+    input_modality: [text]
+    excludes: [medical-visual-question-answering]
+    definition: >-
+      The answer to a medical question in text, as in the questions of medical exams.
+  - name: table-question-answering
+    title: Table question answering
+    domain: language
+    input_modality: [table, text]
+    excludes: [text-to-sql]
+    definition: >-
+      The answer to a question in text about the content of a table.
+  - name: text-to-sql
+    title: Text-to-SQL
+    domain: language
+    input_modality: [text, table]
+    definition: >-
+      The SQL query that answers a question in text on a given database.
+  - name: machine-translation
+    title: Machine translation
+    domain: language
+    input_modality: [text]
+    definition: >-
+      A text in another language with the meaning of the source text.
+  - name: text-summarization
+    title: Text summarization
+    domain: language
+    input_modality: [text]
+    aliases: [summarization]
+    excludes: [code-summarization]
+    definition: >-
+      A shorter text with the main content of a document.
+  - name: code-summarization
+    title: Code summarization
+    domain: language
+    input_modality: [text]
+    definition: >-
+      A description in natural language of what a piece of code does.
+  - name: code-generation
+    title: Code generation
+    domain: language
+    input_modality: [text]
+    definition: >-
+      Program code that does what a description in natural language asks.
+  - name: text-reranking
+    title: Text reranking
+    domain: language
+    input_modality: [text]
+    aliases: [passage reranking]
+    definition: >-
+      The candidate passages of a query in a better order of relevance, after a first retrieval.
+  - name: topic-modeling
+    title: Topic modeling
+    domain: language
+    input_modality: [text]
+    definition: >-
+      The topics of a collection of documents, each as a set of words, without labels.
+  - name: dialogue-state-tracking
+    title: Dialogue state tracking
+    domain: language
+    input_modality: [text]
+    definition: >-
+      The slots and values that state what a user wants at each turn of a dialogue.
+  - name: tool-calling
+    title: Tool calling
+    domain: language
+    input_modality: [text]
+    aliases: [function calling]
+    definition: >-
+      The tool to call and its arguments, as structured output, for a request to a language model.
+  - name: autoformalization
+    title: Autoformalization
+    domain: language
+    input_modality: [text]
+    definition: >-
+      A statement or a proof of mathematics in a formal language, from its text in natural language.
+
+  # multimodal: image and text
+  - name: image-captioning
+    title: Image captioning
+    domain: multimodal
+    input_modality: [image]
+    excludes: [video-captioning, radiology-report-generation]
+    definition: >-
+      A text that describes an image.
+  - name: image-text-retrieval
+    title: Image-text retrieval
+    domain: multimodal
+    input_modality: [image, text]
+    definition: >-
+      The images of a collection that match a text, or the texts that match an image, in ranked order.
+  - name: visual-grounding
+    title: Visual grounding
+    domain: multimodal
+    input_modality: [image, text]
+    aliases: [referring expression comprehension]
+    excludes: [open-vocabulary-object-detection]
+    definition: >-
+      The box or the mask of the object of an image that a text describes.
+  - name: multimodal-sentiment-analysis
+    title: Multimodal sentiment analysis
+    domain: multimodal
+    input_modality: [video, audio, text]
+    definition: >-
+      The polarity of the opinion of a speaker, from the words, the voice and the face together.
+
+  # document: retrieval and structure
+  - name: document-retrieval
+    title: Document retrieval
+    domain: document
+    input_modality: [image, text]
+    aliases: [visual document retrieval]
+    excludes: [text-reranking]
+    definition: >-
+      The documents or the pages of a collection that answer a query, in ranked order.
+  - name: table-structure-recognition
+    title: Table structure recognition
+    domain: document
+    input_modality: [image]
+    excludes: [document-layout-analysis]
+    definition: >-
+      The rows, the columns and the cells of a table in an image.
+  - name: document-image-rectification
+    title: Document image rectification
+    domain: document
+    input_modality: [image]
+    aliases: [document dewarping]
+    definition: >-
+      A flat image of a page from a photo of a bent or tilted document.
+
+  # medical: general tasks and signals
+  - name: medical-image-classification
+    title: Medical image classification
+    domain: medical
+    input_modality: [image, volume]
+    excludes: [chest-x-ray-classification, histopathology-image-classification, diabetic-retinopathy-grading, retinal-disease-classification]
+    definition: >-
+      The diagnostic label of a medical image, for several kinds of images in one work. A paper on one
+      kind of image that has its own task belongs to that task.
+  - name: medical-image-segmentation
+    title: Medical image segmentation
+    domain: medical
+    input_modality: [image, volume]
+    excludes: [skin-lesion-segmentation]
+    definition: >-
+      The mask of organs or lesions in a medical image. A paper on one organ or lesion that has its own
+      task belongs to that task.
+  - name: radiology-report-generation
+    title: Radiology report generation
+    domain: medical
+    input_modality: [image]
+    definition: >-
+      The text of the findings of a radiology report, from the images of the study.
+  - name: ecg-classification
+    title: ECG classification
+    domain: medical
+    input_modality: [time-series]
+    aliases: [arrhythmia classification]
+    definition: >-
+      The rhythm or the diagnosis class of an electrocardiogram.
+  - name: sleep-stage-classification
+    title: Sleep stage classification
+    domain: medical
+    input_modality: [time-series]
+    aliases: [sleep staging]
+    definition: >-
+      The sleep stage of each epoch of a night recording (EEG and other signals).
+  - name: disease-risk-prediction
+    title: Disease risk prediction
+    domain: medical
+    input_modality: [table]
+    definition: >-
+      The probability that a patient develops a disease or an adverse outcome, from clinical records.
+
+  # remote_sensing
+  - name: remote-sensing-change-detection
+    title: Remote sensing change detection
+    domain: remote_sensing
+    input_modality: [image, multispectral-image]
+    aliases: [change detection]
+    definition: >-
+      The pixels that changed between two aligned images of one place taken at two times, most often
+      from a satellite or a plane.
+  - name: hyperspectral-image-classification
+    title: Hyperspectral image classification
+    domain: remote_sensing
+    input_modality: [hyperspectral-image]
+    definition: >-
+      The class of each pixel of a hyperspectral image, from its spectrum and its neighbors.
+
+  # time_series
+  - name: time-series-forecasting
+    title: Time series forecasting
+    domain: time_series
+    input_modality: [time-series]
+    aliases: [air pollution forecasting]
+    excludes: [traffic-forecasting, weather-forecasting]
+    definition: >-
+      The future values of a time series from its past.
+  - name: traffic-forecasting
+    title: Traffic forecasting
+    domain: time_series
+    input_modality: [time-series, graph]
+    definition: >-
+      The future speed or flow at the sensors of a road network.
+  - name: weather-forecasting
+    title: Weather forecasting
+    domain: time_series
+    input_modality: [time-series]
+    aliases: [AI weather forecasting]
+    definition: >-
+      The future state of the atmosphere (temperature, wind, pressure, rain) from its past states.
+  - name: time-series-classification
+    title: Time series classification
+    domain: time_series
+    input_modality: [time-series]
+    excludes: [ecg-classification, sleep-stage-classification, sensor-based-human-activity-recognition]
+    definition: >-
+      The class of a time series.
+  - name: time-series-anomaly-detection
+    title: Time series anomaly detection
+    domain: time_series
+    input_modality: [time-series]
+    definition: >-
+      The points or the intervals of a time series that are abnormal.
+  - name: sensor-based-human-activity-recognition
+    title: Sensor-based human activity recognition
+    domain: time_series
+    input_modality: [time-series]
+    aliases: [motion sensing]
+    excludes: [action-recognition]
+    definition: >-
+      The activity of a person from the signals of worn sensors (accelerometer, gyroscope).
+  - name: trajectory-prediction
+    title: Trajectory prediction
+    domain: time_series
+    input_modality: [trajectory]
+    definition: >-
+      The future positions of moving agents (pedestrians, vehicles) from their past positions and the
+      scene.
+  - name: knowledge-tracing
+    title: Knowledge tracing
+    domain: time_series
+    input_modality: [time-series]
+    definition: >-
+      Whether a student answers the next exercise correctly, from the history of the answers.
+
+  # graphs and science
+  - name: node-classification
+    title: Node classification
+    domain: graphs
+    input_modality: [graph]
+    definition: >-
+      The class of each node of a graph.
+  - name: link-prediction
+    title: Link prediction
+    domain: graphs
+    input_modality: [graph]
+    excludes: [knowledge-graph-completion]
+    definition: >-
+      Whether an edge exists, or will exist, between two nodes of a graph.
+  - name: knowledge-graph-completion
+    title: Knowledge graph completion
+    domain: graphs
+    input_modality: [graph]
+    definition: >-
+      The missing entity or relation of a triple of a knowledge graph.
+  - name: graph-classification
+    title: Graph classification
+    domain: graphs
+    input_modality: [graph]
+    excludes: [molecular-property-prediction]
+    definition: >-
+      The class of a whole graph.
+  - name: graph-regression
+    title: Graph regression
+    domain: graphs
+    input_modality: [graph]
+    excludes: [molecular-property-prediction]
+    definition: >-
+      A real value for a whole graph.
+  - name: molecular-property-prediction
+    title: Molecular property prediction
+    domain: science
+    input_modality: [molecule]
+    definition: >-
+      A property of a molecule (solubility, toxicity, energy) from its structure.
+  - name: protein-protein-docking
+    title: Protein-protein docking
+    domain: science
+    input_modality: [protein]
+    definition: >-
+      The structure of the complex that two proteins form, from their separate structures.
+  - name: drug-repurposing
+    title: Drug repurposing
+    domain: science
+    input_modality: [graph]
+    definition: >-
+      The diseases that an existing drug could treat, from the known links between drugs, targets and
+      diseases.
+
+  # recommendation
+  - name: collaborative-filtering
+    title: Collaborative filtering
+    domain: recommendation
+    input_modality: [table]
+    excludes: [sequential-recommendation]
+    definition: >-
+      The ratings or the items that a user prefers, from the interactions of all users with all items.
+  - name: sequential-recommendation
+    title: Sequential recommendation
+    domain: recommendation
+    input_modality: [table]
+    excludes: [session-based-recommendation]
+    definition: >-
+      The next item of a user, from the ordered history of the user.
+  - name: session-based-recommendation
+    title: Session-based recommendation
+    domain: recommendation
+    input_modality: [table]
+    definition: >-
+      The next item of an anonymous session, from the items of this session only.
+  - name: click-through-rate-prediction
+    title: Click-through rate prediction
+    domain: recommendation
+    input_modality: [table]
+    aliases: [CTR prediction]
+    definition: >-
+      The probability that a user clicks an item or an ad, from the features of the user, the item and
+      the context.
+  - name: learning-to-rank
+    title: Learning to rank
+    domain: recommendation
+    input_modality: [table]
+    excludes: [text-reranking]
+    definition: >-
+      An ordering of the items of a query from their feature vectors.
+
+  # tabular
+  - name: tabular-classification
+    title: Tabular classification
+    domain: tabular
+    input_modality: [table]
+    aliases: [supervised classification]
+    definition: >-
+      The class of a row of a table, from its other columns.
+  - name: tabular-regression
+    title: Tabular regression
+    domain: tabular
+    input_modality: [table]
+    aliases: [supervised regression]
+    definition: >-
+      A real value for a row of a table, from its other columns.
+  - name: tabular-clustering
+    title: Tabular clustering
+    domain: tabular
+    input_modality: [table]
+    aliases: [clustering]
+    definition: >-
+      The grouping of the rows of a table without labels.
+  - name: survival-analysis
+    title: Survival analysis
+    domain: tabular
+    input_modality: [table]
+    excludes: [disease-risk-prediction]
+    definition: >-
+      The time until an event for each row of a table, where the event is not observed for some rows.
+  - name: data-stream-classification
+    title: Data stream classification
+    domain: tabular
+    input_modality: [table]
+    definition: >-
+      The class of each row of a stream of data as it arrives, where the distribution can change over
+      time.
+  - name: subgroup-discovery
+    title: Subgroup discovery
+    domain: tabular
+    input_modality: [table]
+    definition: >-
+      The descriptions of the subsets of a table where a target behaves unusually.
