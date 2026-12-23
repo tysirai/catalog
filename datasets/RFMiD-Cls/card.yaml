@@ -1,0 +1,93 @@
+card: dataset-card/2
+name: tysirai/RFMiD-Cls
+version: v1
+title: RFMiD challenge release, 28 retinal disease labels and disease risk
+tasks:
+- medical/classification/multilabel
+- medical/classification/multiclass
+lineage:
+  paper: 'Pachade, Porwal, Thulkar, Kokare, Deshmukh, Sahasrabuddhe, Giancardo, Quellec and Meriaudeau, "Retinal
+    Fundus Multi-Disease Image Dataset (RFMiD): A Dataset for Multi-Disease Detection Research", Data 6(2): 14, 2021,
+    https://doi.org/10.3390/data6020014'
+  source: https://ieee-dataport.org/open-access/retinal-fundus-multi-disease-image-dataset-rfmid
+  images: 3,200 color fundus photographs of three fundus cameras, PNG at 2144 x 1424 (2,427), 4288 x 2848 (497) or
+    2048 x 1536 (276), of the RIADD challenge (ISBI 2021)
+license:
+  name: CC-BY-4.0
+  url: https://ieee-dataport.org/open-access/retinal-fundus-multi-disease-image-dataset-rfmid
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-23'
+acquire:
+  access: credentialed
+  source: https://ieee-dataport.org/open-access/retinal-fundus-multi-disease-image-dataset-rfmid
+  instructions: Register a free IEEE account on IEEE DataPort to open the downloads, download "B.
+    RFMiD_Challenge_Dataset.zip" of the record (DOI 10.21227/s3g7-st65) and unzip it; the copy is the folder "B.
+    RFMiD_Challenge_Dataset" (1. Original Images/, 2. Groundtruths/ and the license files). The archive has LZMA
+    entries, which old unzip versions cannot extract; check that the copy has 3,200 images. The labels are read
+    from the three CSV files by the label reader retina.rfmid.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  diseases:
+    level: sample
+    type: multilabel.labels
+    scheme: 28 disease labels of the challenge release, in the order of the CSV columns DR, ARMD, MH, DN, MYA, BRVO,
+      TSLN, ERM, LS, MS, CSR, ODC, CRVO, TV, AH, ODP, ODE, ST, AION, PT, RT, RS, CRS, EDN, RPEC, MHL, RP, OTHER; 1
+      present, 0 absent; the names of the abbreviations are in the data descriptor
+    coverage: 1.0
+    sensitive: true
+  disease_risk:
+    level: sample
+    type: cls.label
+    scheme: column Disease_Risk, 0 normal, 1 abnormal (at least one disease)
+    coverage: 1.0
+    sensitive: true
+splits:
+  train:
+    size: 1920
+    official: true
+    note: '1. Original Images/a. Training Set, labels in "a. RFMiD_Training_Labels.csv".'
+  valid:
+    size: 640
+    official: true
+    note: '1. Original Images/b. Validation Set, labels in "b. RFMiD_Validation_Labels.csv".'
+  test:
+    size: 640
+    official: true
+    note: '1. Original Images/c. Testing Set, labels in "c. RFMiD_Testing_Labels.csv".'
+variants:
+  release:
+    format: image-folder
+    labels: retina.rfmid
+    columns:
+      image: path
+      diseases: diseases
+      disease_risk: disease_risk
+    manifest:
+      path: manifests/release.tsv
+      sha256: e84b523e9c77852ea227c89e55502f378d9eeafb6c93399e1100002974b09055
+notes:
+- 'License: Creative Commons Attribution on the IEEE DataPort page, and LICENSE.txt of both archives: "licensed under
+  a Creative Commons Attribution 4.0 International License", with CC-BY-4.0.txt beside it.'
+- 'The record has two archives. A. RFMiD_All_Classes_Dataset labels 45 conditions; B. RFMiD_Challenge_Dataset keeps
+  the diseases of more than 10 images as their own class and merges the others as OTHER, 28 classes in all (DataPort
+  page). This card follows B, the labels of the RIADD challenge.'
+- 'A and B checked against each other on 2026-12-23: the 3,200 images are the same files (SHA-256 of each file); the
+  27 named disease columns of B equal those of A in every row; OTHER of B is 1 exactly when one of the 18 columns of
+  A that B merges is 1.'
+- 'Labels checked on 2026-12-23: one row per image in each split, no empty cell, and Disease_Risk is 1 exactly when
+  some disease is 1, in all three splits.'
+- 'Disease_Risk is 1 for 1,519 of 1,920 training, 506 of 640 validation and 506 of 640 test images.'
+- 'Test positives per disease: DR 124, ARMD 31, MH 104, DN 46, MYA 32, BRVO 23, TSLN 53, ERM 5, LS 15, MS 7, CSR 13,
+  ODC 91, CRVO 9, TV 2, AH 5, ODP 24, ODE 17, ST 2, AION 4, PT 4, RT 5, RS 14, CRS 11, EDN 4, RPEC 4, MHL 3, RP 2,
+  OTHER 15. Every class has a positive, so every AUROC is defined, but the rare classes give noisy AUROCs.'
