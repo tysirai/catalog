@@ -1,0 +1,36 @@
+# RFMiD challenge release: disease risk (normal or abnormal) on the official test split; AUROC (primary).
+protocol: protocol/2
+name: retina/rfmid-risk
+version: v1
+title: RFMiD, disease risk, official test split
+task: medical/classification/multiclass
+inputs:
+  images: image
+target: disease_risk
+prediction: cls:probs
+preprocessing: the PNG fundus images as stored, decoded as RGB at their size (2144 x 1424, 4288 x 2848 or 2048 x
+  1536); cropping, resizing and normalization are part of the model, and its card states them
+metrics:
+- auroc
+- accuracy
+- balanced_accuracy
+- f1_macro
+primary: auroc
+multiclass:
+  classes:
+  - normal
+  - disease_risk
+groups:
+  test:
+    title: Test set
+datasets:
+- name: RFMiD
+  dataset: tysirai/RFMiD-Cls@v1
+  split: test
+  group: test
+  benchmark: retina/rfmid-official@v1
+notes:
+- The model gives the probabilities of normal and disease_risk; auroc is the AUROC of the probability of disease_risk.
+- 506 of the 640 test images are abnormal, so accuracy is high for a model that always says disease_risk; the protocol
+  ranks by AUROC.
+- valid is the official validation split, for model selection; a model trained or selected on test is flagged.

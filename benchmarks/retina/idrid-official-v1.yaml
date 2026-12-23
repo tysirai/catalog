@@ -1,0 +1,18 @@
+# IDRiD disease grading: the official split of the archive.
+benchmark: benchmark/1
+name: retina/idrid-official
+version: v1
+title: IDRiD disease grading, the official split
+dataset: tysirai/IDRiD-Cls@v1
+defined_by: Porwal et al., Data 2018; the folders a. Training Set and b. Testing Set of "B. Disease Grading.zip"
+kind: official
+folds:
+- parts:
+    train:
+      official: train
+      size: 413
+    test:
+      official: test
+      size: 103
+notes:
+- The official split has no validation part; a recipe takes its validation images from train.

@@ -1,0 +1,87 @@
+card: dataset-card/2
+name: tysirai/IDRiD-Cls
+version: v1
+title: IDRiD disease grading, diabetic retinopathy and macular edema grades
+tasks:
+- medical/classification/multiclass
+lineage:
+  paper: 'Porwal, Pachade, Kamble, Kokare, Deshmukh, Sahasrabuddhe and Meriaudeau, "Indian Diabetic Retinopathy
+    Image Dataset (IDRiD): A Database for Diabetic Retinopathy Screening Research", Data 3(3): 25, 2018,
+    https://doi.org/10.3390/data3030025'
+  source: https://ieee-dataport.org/open-access/indian-diabetic-retinopathy-image-dataset-idrid
+  images: 'color fundus photographs, JPG at 4288 x 2848, of the challenge "Diabetic Retinopathy: Segmentation
+    and Grading" (ISBI 2018)'
+license:
+  name: CC-BY-4.0
+  url: https://ieee-dataport.org/open-access/indian-diabetic-retinopathy-image-dataset-idrid
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-23'
+acquire:
+  access: credentialed
+  source: https://ieee-dataport.org/open-access/indian-diabetic-retinopathy-image-dataset-idrid
+  instructions: Register a free IEEE account on IEEE DataPort to open the downloads, download "B. Disease
+    Grading.zip" of the record (DOI 10.21227/H25W98) and unzip it; the copy is the folder "B. Disease Grading" (1.
+    Original Images/, 2. Groundtruths/ and the license files). The labels are read from the two CSV files by the
+    label reader retina.idrid.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  dr_grade:
+    level: sample
+    type: cls.label
+    scheme: diabetic retinopathy grade of the column "Retinopathy grade", 0 to 4, as graded in the data descriptor
+    coverage: 1.0
+    sensitive: true
+  dme_grade:
+    level: sample
+    type: cls.label
+    scheme: risk of diabetic macular edema of the column "Risk of macular edema", 0 to 2, as graded in the data
+      descriptor
+    coverage: 1.0
+    sensitive: true
+splits:
+  train:
+    size: 413
+    official: true
+    note: '1. Original Images/a. Training Set, labels in "a. IDRiD_Disease Grading_Training Labels.csv" (SHA-256
+      789fb5a5aca296f6e01db9eb930cc41a063c681c284dbf3675628afc2a2d4ffe).'
+  test:
+    size: 103
+    official: true
+    note: '1. Original Images/b. Testing Set, labels in "b. IDRiD_Disease Grading_Testing Labels.csv" (SHA-256
+      ced1cb8f66e126e98edde38a9b10843e6e8c3a76795b17dd57ca5abbff8ff602).'
+variants:
+  release:
+    format: image-folder
+    labels: retina.idrid
+    columns:
+      image: path
+      dr_grade: dr_grade
+      dme_grade: dme_grade
+    manifest:
+      path: manifests/release.tsv
+      sha256: e79a027b10841654216aba4a54a7f66baff139b2d4e5f36a880386ca24788aa9
+notes:
+- 'License: Creative Commons Attribution on the IEEE DataPort page, and LICENSE.txt of the archive: "licensed under a
+  Creative Commons Attribution 4.0 International License", with CC-BY-4.0.txt beside it.'
+- 'The variant release is the official release: "B. Disease Grading.zip" unpacked, with the two label files and the
+  two license files (files of no split in the manifest). Parts A (segmentation, 81 images) and C (localization of
+  the optic disc and fovea) of the record are not used.'
+- 'The image names restart in each split (IDRiD_001.jpg is in both), so an image is named by its folder and file.'
+- 'Labels checked on 2026-12-23: 413 training rows for 413 images and 103 test rows for 103 images, no image without
+  a row, no row without an image, no duplicate and no empty or out-of-range grade. Comments on the DataPort page
+  report labels missing from the training file; that is not true of this archive.'
+- 'Images per grade, train / test. Retinopathy: 0 134 / 34, 1 20 / 5, 2 136 / 32, 3 74 / 19, 4 49 / 13. Macular edema:
+  0 177 / 45, 1 41 / 10, 2 195 / 48.'
+- 'The test split is small (5 images of retinopathy grade 1, 10 of macular edema grade 1), so the scores have wide
+  confidence intervals.'

@@ -1,0 +1,20 @@
+# RFMiD challenge release: the official split of the archive.
+benchmark: benchmark/1
+name: retina/rfmid-official
+version: v1
+title: RFMiD challenge release, the official split
+dataset: tysirai/RFMiD-Cls@v1
+defined_by: Pachade et al., Data 2021; the folders a. Training Set, b. Validation Set and c. Testing Set of "B.
+  RFMiD_Challenge_Dataset.zip"
+kind: official
+folds:
+- parts:
+    train:
+      official: train
+      size: 1920
+    valid:
+      official: valid
+      size: 640
+    test:
+      official: test
+      size: 640

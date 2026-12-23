@@ -1,0 +1,38 @@
+# IDRiD: diabetic retinopathy grade on the official test split; quadratic kappa (primary) and accuracy.
+protocol: protocol/2
+name: retina/idrid-dr
+version: v1
+title: IDRiD, diabetic retinopathy grade, official test split
+task: medical/classification/multiclass
+inputs:
+  images: image
+target: dr_grade
+prediction: cls:probs
+preprocessing: the JPG fundus images as stored, decoded as RGB at 4288 x 2848; cropping, resizing and
+  normalization are part of the model, and its card states them
+metrics:
+- quadratic_kappa
+- accuracy
+- balanced_accuracy
+- f1_macro
+primary: quadratic_kappa
+multiclass:
+  classes:
+  - grade_0
+  - grade_1
+  - grade_2
+  - grade_3
+  - grade_4
+groups:
+  test:
+    title: Test set
+datasets:
+- name: IDRiD
+  dataset: tysirai/IDRiD-Cls@v1
+  split: test
+  group: test
+  benchmark: retina/idrid-official@v1
+notes:
+- The grades are ordered, so the protocol ranks by Cohen's kappa with quadratic weights of the predicted grade (the
+  class of highest probability).
+- The test split has 103 images, 5 of them of grade 1; the scores have wide confidence intervals.

@@ -1,0 +1,87 @@
+# RFMiD challenge release: 28 disease labels on the official test split; AUROC per disease and their mean (primary).
+protocol: protocol/2
+name: retina/rfmid
+version: v1
+title: RFMiD, 28 disease labels, official test split
+task: medical/classification/multilabel
+inputs:
+  images: image
+target: diseases
+prediction: multilabel:probs
+preprocessing: the PNG fundus images as stored, decoded as RGB at their size (2144 x 1424, 4288 x 2848 or 2048 x
+  1536); cropping, resizing and normalization are part of the model, and its card states them
+metrics:
+- auroc_mean
+- auroc_dr
+- auroc_armd
+- auroc_mh
+- auroc_dn
+- auroc_mya
+- auroc_brvo
+- auroc_tsln
+- auroc_erm
+- auroc_ls
+- auroc_ms
+- auroc_csr
+- auroc_odc
+- auroc_crvo
+- auroc_tv
+- auroc_ah
+- auroc_odp
+- auroc_ode
+- auroc_st
+- auroc_aion
+- auroc_pt
+- auroc_rt
+- auroc_rs
+- auroc_crs
+- auroc_edn
+- auroc_rpec
+- auroc_mhl
+- auroc_rp
+- auroc_other
+primary: auroc_mean
+multilabel:
+  classes:
+  - DR
+  - ARMD
+  - MH
+  - DN
+  - MYA
+  - BRVO
+  - TSLN
+  - ERM
+  - LS
+  - MS
+  - CSR
+  - ODC
+  - CRVO
+  - TV
+  - AH
+  - ODP
+  - ODE
+  - ST
+  - AION
+  - PT
+  - RT
+  - RS
+  - CRS
+  - EDN
+  - RPEC
+  - MHL
+  - RP
+  - OTHER
+groups:
+  test:
+    title: Test set
+datasets:
+- name: RFMiD
+  dataset: tysirai/RFMiD-Cls@v1
+  split: test
+  group: test
+  benchmark: retina/rfmid-official@v1
+notes:
+- The scores are compared at the AUROC level, so a model may give probabilities or logits.
+- TV, ST and RP have 2 test positives, MHL 3; their AUROCs are noisy, and the mean weighs them like DR (124).
+- The RIADD challenge ranked by a combined score of its own; it is not reproduced here.
+- valid is the official validation split, for model selection; a model trained or selected on test is flagged.
