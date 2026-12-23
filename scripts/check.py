@@ -1,5 +1,5 @@
 """Check the catalog: every dataset card, benchmark, protocol and board specification loads and
-agrees.
+agrees, and the lists of tasks and modalities are well formed.
 
     python scripts/check.py [FOLDER]
 
@@ -9,8 +9,11 @@ Exits with 1 and lists the problems. Needs the `tysirai` package.
 from __future__ import annotations
 
 import os
+import re
 import sys
 from pathlib import Path
+
+import yaml
 
 root = Path(sys.argv[1] if len(sys.argv) > 1 else ".").resolve()
 os.environ["TYSIRAI_CATALOG"] = "file://" + root.as_posix()
@@ -55,8 +58,43 @@ for path in sorted((root / "boards").glob("*.yaml")):
         load_board(path)
     except Exception as exc:
         problems.append(f"{path.relative_to(root)}: {exc}")
+
+
+def listed(file: str, key: str, required: tuple[str, ...]) -> list[dict]:
+    """The entries of tasks.yaml or modalities.yaml, with the problems of their names and fields."""
+    entries = yaml.safe_load((root / file).read_text("utf-8"))[key]
+    names = [e.get("name") for e in entries]
+    for e in entries:
+        name = e.get("name")
+        if not isinstance(name, str) or not re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", name):
+            problems.append(f"{file}: the name {name!r} is not in lowercase with hyphens")
+        elif names.count(name) > 1:
+            problems.append(f"{file}: {name} is listed more than once")
+        missing = [field for field in required if e.get(field) in (None, "", [])]
+        problems.extend(f"{file}: {name} has no {field}" for field in missing)
+    return entries
+
+
+modalities = listed("modalities.yaml", "modalities", ("title", "definition"))
+axes = {m.get("name"): m.get("axes") for m in modalities}
+for m in modalities:
+    if not isinstance(m.get("axes"), list):
+        problems.append(f"modalities.yaml: {m.get('name')} has no list of axes")
+    if "parent" in m and (m["parent"] == m.get("name") or axes.get(m["parent"]) != m.get("axes")):
+        problems.append(f"modalities.yaml: {m.get('name')}: not the axes of a listed parent")
+tasks = listed("tasks.yaml", "tasks", ("title", "domain", "definition", "input_modality"))
+task_names = {t.get("name") for t in tasks}
+for t in tasks:
+    for unknown in sorted(set(t.get("input_modality") or []) - set(axes)):
+        problems.append(f"tasks.yaml: {t.get('name')}: the modality {unknown} is not listed")
+    for other in t.get("excludes", []):
+        if other not in task_names or other == t.get("name"):
+            problems.append(f"tasks.yaml: {t.get('name')}: {other} is not another listed task")
 protocols = len(list((root / "protocols").glob("*/*.yaml")))
-print(f"{len(cards)} cards, {len(benchmarks)} benchmarks, {protocols} protocols")
+print(
+    f"{len(cards)} cards, {len(benchmarks)} benchmarks, {protocols} protocols, "
+    f"{len(tasks)} tasks, {len(modalities)} modalities"
+)
 for p in problems:
     print(p)
 sys.exit(1 if problems else 0)

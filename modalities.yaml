@@ -1,0 +1,213 @@
+# The modalities. A task names its inputs in `input_modality` with names of this file.
+# The fields `name`, `title` and `definition` mean the same as in the cards (dataset, metric, protocol).
+# A modality is the form of the signal, not its content and not its sensor: a voice is the content of `audio`,
+# a face is the content of `image` (`face` is a sub-modality of it), and a lidar is a sensor that gives a `point-cloud`. The everyday words are aliases.
+#
+# name:       the identifier: unique, in lowercase with hyphens.
+# title:      the title for a reader.
+# axes:       the named axes of one sample, in order; empty when the sample is a record or a text and not an array.
+#             C channels, H height, W width, T time steps, D slices in depth, N elements of a set, P fields of one element,
+#             J joints. Other axes are written in full (band, coil, angle).
+#             The order is the same in every modality: time or elements first, then channels or fields, then space.
+# parent:     optional. The modality of which this one is a narrower kind (a sub-modality): it has the axes of its parent,
+#             and a narrower signal or content. A task can name a modality or a sub-modality.
+#             A sub-modality by content (`face`) is added only when TysirAI has a type for it, with a fixed alignment template.
+# metadata:   optional. What must be stated to read the data (sample rate, frames per second, spacing).
+# aliases:    optional. Other names, the content and the sensors that readers use for it.
+# definition: what the signal is, and what separates it from a modality with the same axes.
+modalities:
+  - name: none
+    title: No input
+    axes: []
+    definition: >-
+      No input signal: a generation from noise or from a class label only.
+
+  # pictures
+  - name: image
+    title: Image
+    axes: [C, H, W]
+    metadata: [color space]
+    aliases: [photo, RGB image, grayscale image, sketch]
+    definition: >-
+      One still picture in visible light, or a drawing.
+  - name: face
+    title: Face image
+    parent: image
+    axes: [C, H, W]
+    metadata: [alignment template]
+    aliases: [face crop, aligned face]
+    definition: >-
+      An image cropped to one face and aligned to a template. It is the same signal as an image with a
+      narrower content, and the type `face` of TysirAI.
+  - name: near-infrared-image
+    title: Near-infrared image
+    parent: image
+    axes: [C, H, W]
+    metadata: [wavelength]
+    aliases: [NIR image]
+    definition: >-
+      One still picture taken in near-infrared light, with the axes of an image and another signal.
+  - name: thermal-image
+    title: Thermal image
+    parent: image
+    axes: [C, H, W]
+    metadata: [spectral band]
+    aliases: [infrared thermography, long-wave infrared image]
+    definition: >-
+      One still picture of the heat that a scene emits, with the axes of an image and another signal.
+  - name: depth-map
+    title: Depth map
+    axes: [H, W]
+    metadata: [unit of the depth]
+    aliases: [depth image]
+    definition: >-
+      The distance to the camera at each pixel.
+  - name: video
+    title: Video
+    axes: [T, C, H, W]
+    metadata: [frames per second]
+    aliases: [clip, image sequence]
+    definition: >-
+      A sequence of images over time.
+  - name: event-stream
+    title: Event stream
+    axes: [N, P]
+    metadata: ["fields of an event (x, y, time, polarity)", sensor size]
+    aliases: [event camera data]
+    definition: >-
+      The brightness changes that an event camera reports, each at one pixel and one time.
+
+  # text and sound
+  - name: text
+    title: Text
+    axes: []
+    metadata: [language]
+    definition: >-
+      Written language, as a string.
+  - name: audio
+    title: Audio
+    axes: [T, C]
+    metadata: [sample rate]
+    aliases: [speech, voice, sound, music]
+    definition: >-
+      A sound signal over time.
+
+  # medical
+  - name: volume
+    title: Volume
+    axes: [C, D, H, W]
+    metadata: [spacing, affine]
+    aliases: [CT scan, MRI scan, 3D medical image]
+    definition: >-
+      A 3D image made of slices, as a tomograph gives it.
+  - name: slide
+    title: Whole-slide image
+    parent: image
+    axes: [C, H, W]
+    metadata: [pyramid levels, microns per pixel]
+    aliases: [histopathology slide, WSI]
+    definition: >-
+      A very large microscope image stored as a pyramid of resolutions; the axes are those of one level.
+  - name: k-space
+    title: k-space
+    axes: [coil, ky, kx]
+    metadata: [sampling mask]
+    aliases: [raw MRI data]
+    definition: >-
+      The complex measurements of a magnetic resonance scanner before the reconstruction of the image.
+  - name: sinogram
+    title: Sinogram
+    axes: [angle, detector]
+    metadata: [geometry of the scanner]
+    aliases: [raw CT data, projection data]
+    definition: >-
+      The projections that a tomograph measures before the reconstruction of the image.
+
+  # 3D, range and motion
+  - name: point-cloud
+    title: Point cloud
+    axes: [N, P]
+    metadata: [fields of a point, coordinate frame, sensor]
+    aliases: [lidar scan]
+    definition: >-
+      A set of 3D points, each with its fields (coordinates, intensity, color).
+  - name: mesh
+    title: Mesh
+    axes: []
+    aliases: [3D model]
+    definition: >-
+      A surface in 3D, as a record of vertices and faces.
+  - name: radar-tensor
+    title: Radar tensor
+    axes: [range, doppler, azimuth]
+    metadata: [radar parameters]
+    aliases: [radar data]
+    definition: >-
+      The measurements of a radar over range, Doppler and azimuth, or over a subset of these axes.
+  - name: motion
+    title: Motion
+    axes: [T, J, P]
+    metadata: [skeleton, representation (positions or rotations)]
+    aliases: [skeleton sequence, motion capture]
+    definition: >-
+      The positions or rotations of the joints of a body over time.
+  - name: trajectory
+    title: Trajectory
+    axes: [T, P]
+    metadata: ["fields of a point (position, time, pressure)"]
+    aliases: [pen trajectory, online handwriting]
+    definition: >-
+      A path of points over time, as a pen or a moving agent draws it.
+
+  # remote sensing
+  - name: multispectral-image
+    title: Multispectral image
+    axes: [band, H, W]
+    metadata: [band names, ground sampling distance, coordinate reference system]
+    aliases: [satellite image]
+    definition: >-
+      An image with a few spectral bands, some outside visible light.
+  - name: hyperspectral-image
+    title: Hyperspectral image
+    axes: [band, H, W]
+    metadata: [wavelengths, sensor]
+    definition: >-
+      An image with many narrow spectral bands, a spectrum at each pixel.
+  - name: sar-image
+    title: SAR image
+    axes: [polarization, H, W]
+    metadata: [polarizations, look geometry]
+    aliases: [synthetic aperture radar image]
+    definition: >-
+      An image formed by a synthetic aperture radar.
+
+  # signals and records
+  - name: time-series
+    title: Time series
+    axes: [T, C]
+    metadata: [timestamps, sampling frequency]
+    aliases: [biosignal, sensor signal, ECG, EEG]
+    definition: >-
+      Measurements of one or several channels over time, other than sound.
+  - name: table
+    title: Table
+    axes: []
+    metadata: [columns with their types]
+    aliases: [tabular data]
+    definition: >-
+      Records with named columns.
+  - name: graph
+    title: Graph
+    axes: []
+    definition: >-
+      Nodes and edges, with features on them.
+  - name: molecule
+    title: Molecule
+    axes: []
+    definition: >-
+      Atoms and bonds, with 3D coordinates when they are known.
+  - name: protein
+    title: Protein
+    axes: []
+    definition: >-
+      A sequence of amino acids, with its structure when it is known.
