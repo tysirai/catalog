@@ -33,6 +33,9 @@ samples:
   id: '{path}'
   media:
     image: image
+  cluster:
+    unit: subject
+    pattern: '[0-9]+_(.+)_[0-9]{4}\.jpg$'
 layers:
   age:
     level: sample

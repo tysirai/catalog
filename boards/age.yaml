@@ -2,19 +2,23 @@
 # UTKFace and CACD (real age), ranked by the mean MAE over the three protocols (UTKFace is the
 # mean of its 5 splits), lowest first. APPA-REAL (apparent age) is shown, not averaged.
 # Only runs that read the official releases (variant `release` of the cards) make rows.
+# UTKFace and APPA-REAL also give the MAE by gender and race; the intervals of FG-NET and CACD
+# resample whole subjects (the `cluster` of their cards).
 # Built with: tysirai leaderboard build boards/age.yaml --out <folder>
 board: board/1
 name: age
 title: Facial age estimation
 protocols:
   - {ref: age/fg-net@v1}
-  - {ref: age/utkface@v1}
+  - {ref: age/utkface@v2}
   - {ref: age/cacd@v1}
-  - {ref: age/appa-real@v1, average: false}
+  - {ref: age/appa-real@v2, average: false}
 primary:
   metric: mae
   aggregate: mean_over_protocols
 data_variant: release
+# the published predictions name each sample by the SHA-256 of `<card>/<sample id>` (#543)
+sample_ids: sha256
 models:
   - tysirai/MiVOLO-v2-Age@v1
   # VLMs of the STR board, zero-shot, with the prompt age_integer_v1
