@@ -36,3 +36,5 @@ notes:
 - The grades are ordered, so the protocol ranks by Cohen's kappa with quadratic weights of the predicted grade (the
   class of highest probability).
 - The test split has 103 images, 5 of them of grade 1; the scores have wide confidence intervals.
+- Test IDRiD_064 (grade 3) is the same file as training IDRiD_118 (grade 0); it is kept, so the split is the
+  official one (see the card).
