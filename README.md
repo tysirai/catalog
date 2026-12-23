@@ -13,6 +13,8 @@ models, kept outside the code and the package.
 | `boards/` | Leaderboard specifications. |
 | `configs/<pack>/` | Graph configurations of the published models of the zoo. |
 | `models/`, `stacks/` | Model cards and stacks (empty for now). |
+| [`tasks.yaml`](tasks.yaml) | The tasks: one name per task, with its input modalities, a definition and the tasks it is easily confused with. The literature tables ([tysirai/literature](https://github.com/tysirai/literature)) use these names; the cards and protocols here take them in a later step. |
+| [`modalities.yaml`](modalities.yaml) | The modalities that a task can name as its input, each with the named axes of one sample. |
 
 `catalog.yaml` marks the root (`schema: catalog/1`).
 
