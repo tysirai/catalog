@@ -558,6 +558,15 @@ tasks:
     definition: >-
       The diseases visible on a fundus photograph, as one or several labels, or whether any disease is
       present. The grade of one disease is another task.
+  - name: brain-tumor-classification
+    title: Brain tumor classification
+    domain: medical
+    input_modality: [image, volume]
+    aliases: [brain tumor type classification, brain MRI tumor classification]
+    excludes: [medical-image-classification, medical-image-segmentation]
+    definition: >-
+      The type of brain tumor (meningioma, glioma, pituitary tumor, ...), or whether a tumor is present, from
+      an MRI slice or volume of the brain, as one label. The mask of the tumor is another task.
   - name: skin-lesion-segmentation
     title: Skin lesion segmentation
     domain: medical
