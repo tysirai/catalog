@@ -1,0 +1,99 @@
+card: dataset-card/2
+name: tysirai/Figshare-Brain-Tumor-Cls
+version: v1
+title: Figshare brain tumor dataset, tumor type of T1 contrast-enhanced MRI slices
+tasks:
+- medical/classification/multiclass
+lineage:
+  paper: 'Cheng, Huang, Cao, Yang, Yang, Yun, Wang and Feng, "Enhanced Performance of Brain Tumor Classification
+    via Tumor Region Augmentation and Partition", PLoS ONE 10(10): e0140381, 2015,
+    https://doi.org/10.1371/journal.pone.0140381'
+  source: https://figshare.com/articles/dataset/brain_tumor_dataset/1512427
+  images: 'T1-weighted contrast-enhanced MRI slices after Gd-DTPA injection, Nanfang Hospital (Guangzhou) and
+    General Hospital of Tianjin Medical University, 2005 to 2010; one MATLAB v7.3 file per slice, 512 x 512
+    (15 slices 256 x 256), int16'
+license:
+  name: CC-BY-4.0
+  url: https://figshare.com/articles/dataset/brain_tumor_dataset/1512427
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-24'
+acquire:
+  access: open
+  source: https://figshare.com/articles/dataset/brain_tumor_dataset/1512427
+  instructions: Download the four zip files, cvind.mat and "README 2024.txt" of version 8 of the record (DOI
+    10.6084/m9.figshare.1512427.v8), unzip the four archives into one folder (1.mat to 3064.mat) with cvind.mat
+    and the README beside them, then lay the copy out by patient with `python -m tysirai.packs.brain.layout
+    RELEASE OUT` (pack brain). The labels and the images are read from the slice files by the label reader
+    brain.figshare.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+  cluster:
+    unit: patient
+    pattern: ^([^/]+)/
+layers:
+  tumor:
+    level: sample
+    type: cls.label
+    scheme: tumor type of the field label of the slice file minus one, 0 meningioma, 1 glioma, 2 pituitary tumor
+    coverage: 1.0
+    sensitive: true
+splits:
+  fold1:
+    size: 542
+    official: true
+    note: Slices of fold 1 of cvind.mat (45 patients); slice n.mat is entry n of cvind.
+  fold2:
+    size: 679
+    official: true
+    note: Slices of fold 2 of cvind.mat (46 patients).
+  fold3:
+    size: 572
+    official: true
+    note: Slices of fold 3 of cvind.mat (48 patients).
+  fold4:
+    size: 628
+    official: true
+    note: Slices of fold 4 of cvind.mat (47 patients).
+  fold5:
+    size: 643
+    official: true
+    note: Slices of fold 5 of cvind.mat (47 patients).
+variants:
+  by-patient:
+    format: image-folder
+    labels: brain.figshare
+    columns:
+      image: image
+      tumor: tumor
+    manifest:
+      path: manifests/by-patient.tsv
+      sha256: cca7fb54dd6955060a6202a38e5a9606b31073febd2f6005fde83070bb91d920
+notes:
+- 'License: Creative Commons Attribution 4.0 International on the figshare page and in its DataCite record
+  (10.6084/m9.figshare.1512427.v8), checked on 2026-12-24.'
+- 'The variant by-patient holds the files of the release unchanged (their SHA-256 are those of the release), each
+  slice in the folder of its patient (field PID of the file), so that the sample id names the patient and the
+  intervals of a board resample whole patients. Files of no split in the manifest: cvind.mat and "README
+  2024.txt".'
+- 'The image of a sample is the slice converted to 8 bits as the README of the release does it,
+  uint8(255/(max-min)*(im-min)) with MATLAB rounding, in the three channels of an RGB image; the slice is read in
+  the orientation of MATLAB (the HDF5 array transposed).'
+- 'The release has no train and test split. cvind.mat gives the 5 folds of Cheng et al., by patient: with slice
+  n.mat as entry n of cvind (the order of the release; the README does not state it), no patient is in two folds
+  (checked on 2026-12-24 for the 233 patients). The splits of the card are these folds.'
+- 'Checked on 2026-12-24: 3,064 slices of 233 patients, each patient of one tumor type; no two slices have the same
+  pixels. Slices per type: meningioma 708 (82 patients), glioma 1,426 (89), pituitary tumor 930 (62). Per fold,
+  meningioma / glioma / pituitary: fold1 112 / 245 / 185, fold2 167 / 338 / 174, fold3 139 / 231 / 202, fold4
+  124 / 325 / 179, fold5 166 / 287 / 190.'
+- 'Papers often split the slices at random, so slices of one patient fall on both sides of the split; such scores
+  are not comparable with the folds of this card.'
