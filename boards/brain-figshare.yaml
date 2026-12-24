@@ -1,0 +1,20 @@
+# The brain tumor type board: the published brain MRI classifiers on brain/figshare@v1, fold 1 of
+# the Figshare dataset (542 slices of 45 patients; meningioma, glioma, pituitary tumor), ranked by
+# balanced accuracy, highest first. Only runs that read the variant by-patient make rows.
+# The probes are linear probes on folds 2 to 5; their cards name the four benchmark folds they
+# were trained on (brain/figshare-folds), so the rows are not flagged as overlapping.
+# Built with: tysirai leaderboard build boards/brain-figshare.yaml --out <folder>
+board: board/1
+name: brain-figshare
+title: Brain tumor type, Figshare fold 1
+protocol: brain/figshare@v1
+primary:
+  metric: balanced_accuracy
+  aggregate: mean_over_datasets
+data_variant: by-patient
+models:
+  - tysirai/BiomedCLIP-Figshare@v1
+  - tysirai/RAD-DINO-Figshare@v1
+  # baselines pretrained without medical images
+  - tysirai/DINOv2-ViT-L-Figshare@v1
+  - tysirai/ViT-L-IN21k-Figshare@v1
