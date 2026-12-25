@@ -35,6 +35,9 @@ samples:
   id: '{path}'
   media:
     image: image
+  cluster:
+    unit: patient
+    pattern: '([0-9]+)_[0-9]+\.png$'
 layers:
   findings:
     level: sample

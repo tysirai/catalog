@@ -8,6 +8,8 @@
 # RAD-DINO-NIH-CXR is a linear probe on the RAD-DINO encoder, whose self-supervised pretraining
 # used all 112,120 NIH images without labels, the official test split included. Its card (v2)
 # lists NIH ChestX-ray14 among the pretraining data, so its row marks the overlap.
+# The intervals resample whole patients (the `cluster` of the card, from edition 2026.3): the
+# file name `<patient>_<follow-up>.png` names the patient.
 # Built with: tysirai leaderboard build boards/cxr.yaml --out <folder>
 board: board/1
 name: cxr
