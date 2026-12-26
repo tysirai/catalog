@@ -1,0 +1,26 @@
+# The external test of the brain tumor type: the published brain MRI classifiers on brain/bdneuro@v1, the 412
+# tumor images of BDNeuro-MRI that are no slice of the Figshare brain tumor dataset (variant without-figshare;
+# meningioma, glioma, pituitary tumor), ranked by balanced accuracy, highest first. No model was trained or tuned
+# on BDNeuro: the probes are those of boards/brain-figshare.yaml (trained on folds 2 to 5 of Figshare), and the
+# zero-shot models score prompts or option letters. The release has no patient ids, so intervals resample images.
+# Built with: tysirai leaderboard build boards/brain-bdneuro.yaml --out <folder>
+board: board/1
+name: brain-bdneuro
+title: Brain tumor type, BDNeuro-MRI without Figshare (external test)
+protocol: brain/bdneuro@v1
+primary:
+  metric: balanced_accuracy
+  aggregate: mean_over_datasets
+data_variant: without-figshare
+models:
+  - tysirai/MedSigLIP-448-Figshare@v1
+  - tysirai/BiomedCLIP-Figshare@v1
+  - tysirai/RAD-DINO-Figshare@v1
+  - tysirai/RadImageNet-ResNet50-Figshare@v1
+  # baselines pretrained without medical images
+  - tysirai/DINOv2-ViT-L-Figshare@v1
+  - tysirai/ViT-L-IN21k-Figshare@v1
+  # zero-shot
+  - tysirai/BiomedCLIP-ZeroShot-Brain@v1
+  - tysirai/MedSigLIP-ZeroShot-Brain@v1
+  - tysirai/MedGemma-4B-ZeroShot-Brain@v1
