@@ -1,0 +1,131 @@
+# CIFAR-100: the 10,000 test images over the 100 fine classes; top-1 accuracy.
+protocol: protocol/2
+name: cls/cifar-100
+version: v1
+title: CIFAR-100, official test split, 100 fine classes
+task: image-classification
+inputs:
+  images: image
+target: label
+prediction: cls:probs
+preprocessing: the images as stored, decoded as RGB at 32 x 32; resizing, cropping and normalization are part of
+  the model, and its card states them
+metrics:
+- accuracy
+primary: accuracy
+multiclass:
+  classes:
+  - apple
+  - aquarium_fish
+  - baby
+  - bear
+  - beaver
+  - bed
+  - bee
+  - beetle
+  - bicycle
+  - bottle
+  - bowl
+  - boy
+  - bridge
+  - bus
+  - butterfly
+  - camel
+  - can
+  - castle
+  - caterpillar
+  - cattle
+  - chair
+  - chimpanzee
+  - clock
+  - cloud
+  - cockroach
+  - couch
+  - crab
+  - crocodile
+  - cup
+  - dinosaur
+  - dolphin
+  - elephant
+  - flatfish
+  - forest
+  - fox
+  - girl
+  - hamster
+  - house
+  - kangaroo
+  - keyboard
+  - lamp
+  - lawn_mower
+  - leopard
+  - lion
+  - lizard
+  - lobster
+  - man
+  - maple_tree
+  - motorcycle
+  - mountain
+  - mouse
+  - mushroom
+  - oak_tree
+  - orange
+  - orchid
+  - otter
+  - palm_tree
+  - pear
+  - pickup_truck
+  - pine_tree
+  - plain
+  - plate
+  - poppy
+  - porcupine
+  - possum
+  - rabbit
+  - raccoon
+  - ray
+  - road
+  - rocket
+  - rose
+  - sea
+  - seal
+  - shark
+  - shrew
+  - skunk
+  - skyscraper
+  - snail
+  - snake
+  - spider
+  - squirrel
+  - streetcar
+  - sunflower
+  - sweet_pepper
+  - table
+  - tank
+  - telephone
+  - television
+  - tiger
+  - tractor
+  - train
+  - trout
+  - tulip
+  - turtle
+  - wardrobe
+  - whale
+  - willow_tree
+  - wolf
+  - woman
+  - worm
+groups:
+  test:
+    title: Test set
+datasets:
+- name: CIFAR-100
+  dataset: tysirai/CIFAR-100@v1
+  split: test
+  group: test
+notes:
+- accuracy is the top-1 accuracy, as a fraction. Every class has the same number of images in the scored split,
+  so it is also the balanced accuracy.
+- The 20 superclasses are not scored.
+- A model trained or selected on the images of test is flagged. There is no official validation split; images held
+  out for model selection come from train.
