@@ -1,0 +1,75 @@
+card: dataset-card/2
+name: tysirai/CIFAR-10
+version: v1
+title: CIFAR-10
+tasks:
+- image-classification
+lineage:
+  paper: Krizhevsky, "Learning Multiple Layers of Features from Tiny Images", technical report, 2009 (Chapter
+    3)
+  source: https://www.cs.toronto.edu/~kriz/cifar.html
+  images: 80 million tiny images; 32 x 32 px color images
+license:
+  name: none stated (the official page asks for a citation of the technical report)
+  url: https://www.cs.toronto.edu/~kriz/cifar.html
+  redistribution: unstated
+  commercial: unstated
+  checked: '2026-12-26'
+acquire:
+  access: open
+  source: https://www.cs.toronto.edu/~kriz/cifar.html
+  instructions: The official archives are linked on the page; the MD5 of the Python version printed there
+    is c58f30108f718f92721af3b95e74349a. The variant hub is a parquet copy.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - no_redistribution
+  personal_data: []
+samples:
+  id: '{split}/{row}'
+  media:
+    image: image
+layers:
+  label:
+    level: sample
+    type: cls.label
+    scheme: one of 10 mutually exclusive classes, 0 to 9 in the order airplane, automobile, bird, cat,
+      deer, dog, frog, horse, ship, truck
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 50000
+    official: true
+    note: 5,000 images of each class.
+  test:
+    size: 10000
+    official: true
+    note: 1,000 images of each class.
+variants:
+  hub:
+    host: huggingface
+    repo: uoft-cs/cifar10
+    revision: 0b2714987fa478483af9968de7c934580d0bb9a2
+    format: parquet
+    columns:
+      image: img
+      label: label
+    splits:
+      train:
+      - plain_text/train-00000-of-00001.parquet
+      test:
+      - plain_text/test-00000-of-00001.parquet
+    files:
+      plain_text/train-00000-of-00001.parquet: 8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883
+      plain_text/test-00000-of-00001.parquet: 841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de
+notes:
+- 'There is no official validation split: a paper that selects a model on held-out images takes them from
+  the 50,000 training images.'
+- 3.3% of the test images have a near-duplicate in the training images (Barz and Denzler, "Do We Train
+  on Test Data? Purging CIFAR of Near-Duplicates", https://arxiv.org/abs/1902.00423); the ciFAIR test
+  sets of that paper replace them and are other test sets.
+- The variant hub was not compared with the official archives. Its split sizes and its number of images
+  per class agree with the official page (dataset server of Hugging Face, 2026-12-26).

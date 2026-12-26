@@ -1,0 +1,72 @@
+card: dataset-card/2
+name: tysirai/ImageNet-1K
+version: v1
+title: ImageNet-1K (ILSVRC 2012, image classification)
+tasks:
+- image-classification
+lineage:
+  paper: Russakovsky, Deng, Su, Krause, Satheesh, Ma, Huang, Karpathy, Khosla, Bernstein, Berg and Fei-Fei,
+    "ImageNet Large Scale Visual Recognition Challenge", International Journal of Computer Vision 115(3),
+    pp. 211-252, 2015, https://doi.org/10.1007/s11263-015-0816-y
+  source: https://image-net.org/challenges/LSVRC/
+  images: ImageNet; photographs collected from Flickr and other search engines
+license:
+  name: ImageNet Terms of Access (non-commercial research and educational purposes)
+  url: https://huggingface.co/datasets/ILSVRC/imagenet-1k
+  redistribution: unstated
+  commercial: forbidden
+  checked: '2026-12-26'
+acquire:
+  access: license_agreement
+  source: https://huggingface.co/datasets/ILSVRC/imagenet-1k
+  instructions: Accept the ImageNet Terms of Access on the page with your own account; the parquet copy
+    there has the three splits (167 GB).
+governance:
+  status: active
+  access: licensed
+  allowed_uses:
+  - research
+  - no_redistribution
+  - no_commercial
+  personal_data:
+  - faces
+samples:
+  id: '{split}/{row}'
+  media:
+    image: image
+layers:
+  label:
+    level: sample
+    type: cls.label
+    scheme: one of 1000 classes (WordNet synsets), 0 to 999 in the order of the copy on Hugging Face (0
+      tench, 999 toilet tissue); test has no public label
+    coverage: 0.93
+    sensitive: false
+splits:
+  train:
+    size: 1281167
+    official: true
+    note: 732 to 1,300 images of each class.
+  valid:
+    size: 50000
+    official: true
+    note: 50 images of each class. The split on which papers report their ImageNet-1K accuracy.
+  test:
+    size: 100000
+    official: true
+    note: The labels are not public.
+variants: {}
+notes:
+- '"ImageNet-1K accuracy" in a paper is, unless it says otherwise, the accuracy on the 50,000 images of
+  valid.'
+- The sizes are those of ILSVRC2012-14 in Table 2 of the paper; the classification data did not change
+  from 2012 to 2014.
+- The terms were read on the page of the copy on Hugging Face, which prints the ImageNet Terms of Access;
+  image-net.org did not answer on 2026-12-26. They let a researcher give access to colleagues who accept
+  the same terms.
+- 'No variant is listed: the files of the copy on Hugging Face, and their SHA-256, are shown only after
+  its terms are accepted. A local copy is not recognized by the scanner yet.'
+- Incidental people appear in many images (Yang, Yau, Fei-Fei, Deng and Russakovsky, "A Study of Face
+  Obfuscation in ImageNet", https://arxiv.org/abs/2103.06191).
+- ImageNet-21K, ImageNet-100, ImageNet-V2, ImageNet-ReaL and the robustness sets (C, A, R, Sketch) are
+  other datasets.
