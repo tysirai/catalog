@@ -1,0 +1,40 @@
+# CIFAR-10: the 10,000 test images; top-1 accuracy.
+protocol: protocol/2
+name: cls/cifar-10
+version: v1
+title: CIFAR-10, official test split
+task: image-classification
+inputs:
+  images: image
+target: label
+prediction: cls:probs
+preprocessing: the images as stored, decoded as RGB at 32 x 32; resizing, cropping and normalization are part of
+  the model, and its card states them
+metrics:
+- accuracy
+primary: accuracy
+multiclass:
+  classes:
+  - airplane
+  - automobile
+  - bird
+  - cat
+  - deer
+  - dog
+  - frog
+  - horse
+  - ship
+  - truck
+groups:
+  test:
+    title: Test set
+datasets:
+- name: CIFAR-10
+  dataset: tysirai/CIFAR-10@v1
+  split: test
+  group: test
+notes:
+- accuracy is the top-1 accuracy, as a fraction. Every class has the same number of images in the scored split,
+  so it is also the balanced accuracy.
+- A model trained or selected on the images of test is flagged. There is no official validation split; images held
+  out for model selection come from train.
