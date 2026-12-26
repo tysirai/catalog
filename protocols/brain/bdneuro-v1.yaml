@@ -1,0 +1,38 @@
+# BDNeuro-MRI without the Figshare slices: tumor type, external test of models trained on Figshare.
+protocol: protocol/2
+name: brain/bdneuro
+version: v1
+title: BDNeuro-MRI tumor images that are no Figshare slice, tumor type, external test
+task: medical/classification/multiclass
+inputs:
+  images: image
+target: tumor
+prediction: cls:probs
+preprocessing: the JPEG files of the release as RGB images, of many sizes; resizing and normalization are part of
+  the model, and its card states them
+metrics:
+- balanced_accuracy
+- accuracy
+- f1_macro
+primary: balanced_accuracy
+multiclass:
+  classes:
+  - meningioma
+  - glioma
+  - pituitary
+groups:
+  test:
+    title: BDNeuro without Figshare
+datasets:
+- name: BDNeuro
+  dataset: tysirai/BDNeuro-Brain-Tumor-Cls@v1
+  split: all
+  group: test
+notes:
+- The 412 tumor images of the three splits of BDNeuro-MRI that are no slice of the Figshare brain tumor dataset
+  (variant without-figshare of the card); 4,742 of the 5,154 tumor images of the release are Figshare slices and
+  are left out. A model for this protocol is trained on Figshare (or on other data) and never on BDNeuro.
+- The classes are not balanced (glioma 121, meningioma 167, pituitary tumor 124), so the protocol ranks by
+  balanced accuracy.
+- The images come from several sources and sequences (the card), and the release has no patient ids; intervals
+  resample images.

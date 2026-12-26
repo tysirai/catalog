@@ -1,0 +1,84 @@
+card: dataset-card/2
+name: tysirai/BDNeuro-Brain-Tumor-Cls
+version: v1
+title: BDNeuro-MRI brain tumor images, tumor type, without the slices of the Figshare brain tumor dataset
+tasks:
+- medical/classification/multiclass
+lineage:
+  paper: 'Hira, Hossain, Bithee, Sara, Hasan, Towsif and Ahmed, "BDNeuro-MRI: A Bangladeshi Clinical Brain Tumor
+    MRI Dataset for Four-Class Deep Learning Classification", Mendeley Data, version 9, 2026,
+    https://doi.org/10.17632/zwr4ntf94j.9'
+  source: https://data.mendeley.com/datasets/zwr4ntf94j/9
+  images: 'Brain MRI images (JPEG, gray, RGB or RGBA, 349 sizes), one folder per split (train, val, test) and class
+    (glioma, meningioma, pituitary, no_tumor); 5,941 images'
+license:
+  name: CC-BY-4.0
+  url: https://data.mendeley.com/datasets/zwr4ntf94j/9
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-26'
+acquire:
+  access: open
+  source: https://data.mendeley.com/datasets/zwr4ntf94j/9
+  instructions: Download Brain_Tumor_MRI_Dataset_Final.zip of version 9 of the record (SHA-256
+    0d8fdb6a88b2c65019c11abfd20e0693ffb7b2296955598202303840b9be0c24, 112 MB) and unzip it; the folder that holds
+    train, val and test is the copy. The labels are read from the class folders by the label reader brain.bdneuro
+    (pack brain).
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  personal_data:
+  - health
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  tumor:
+    level: sample
+    type: cls.label
+    scheme: the class folder of the image, 0 meningioma, 1 glioma, 2 pituitary tumor (the order of
+      tysirai/Figshare-Brain-Tumor-Cls); the class no_tumor is not part of the variant
+    coverage: 1.0
+    sensitive: true
+splits:
+  all:
+    size: 412
+    official: false
+    note: The tumor images of the three splits of the release that are no slice of the Figshare brain tumor dataset
+      (see the notes); the split of the release is the first folder of the sample id.
+variants:
+  without-figshare:
+    format: image-folder
+    labels: brain.bdneuro
+    columns:
+      image: image
+      tumor: tumor
+    manifest:
+      path: manifests/without-figshare.tsv
+      sha256: 33f0bf9826e2aca85538f9ef8953157e83d8b51ec792a82aaa3eb866a0040614
+notes:
+- 'License: Creative Commons Attribution 4.0 International in the DataCite record of version 9
+  (10.17632/zwr4ntf94j.9), checked on 2026-12-26. The README of the release leaves its license and citation as
+  placeholders.'
+- 'The record states that the images were sourced from Epic & CSCR Hospital, Bangladesh, and that the release has
+  no duplicates across its splits. Checked on 2026-12-26: 4,742 of its 5,154 tumor images (92%; glioma 2,070,
+  meningioma 1,311, pituitary 1,361; train 3,313, val 721, test 708) are slices of the Figshare brain tumor dataset
+  (tysirai/Figshare-Brain-Tumor-Cls), often mirrored, rotated or with another contrast; 1,475 are the same pixels
+  (correlation of at least 0.99). Every tumor image of 512 x 512 is one of them.'
+- 'How the slices were found (scripts/brain_bdneuro.py of the framework): four scores of each image against its
+  closest Figshare slice (pixel correlation; the same after cropping to the head, over the 8 flips and rotations by
+  90 degrees; the same after histogram equalization; ORB keypoint inliers of a RANSAC similarity transform with the
+  5 closest slices by DINOv2-base embeddings). Figshare has no slice without a tumor, so the 787 images of class
+  no_tumor give the largest score of an image that is no Figshare slice; a tumor image is kept when each of its
+  four scores is at most 0.93 of that largest score.'
+- 'The kept images were looked at once (the 16 with the highest scores and 16 at random, each beside its closest
+  Figshare slice): none was a Figshare slice. Copies with heavier changes may remain undetected.'
+- 'The variant is a test set for models trained on Figshare: it shares no image with Figshare as far as the check
+  finds. The release has no patient ids, so several images may be of one patient and a board resamples images.
+  The record calls the images T1-weighted contrast-enhanced; among the kept images looked at, several look like
+  T2-weighted or FLAIR slices and one like a CT slice.'
+- 'The README of the release reports scores on its test split; those include the Figshare slices and are not
+  comparable with this variant.'
