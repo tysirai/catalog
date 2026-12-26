@@ -5,6 +5,8 @@
 # were trained on (brain/figshare-folds), so the rows are not flagged as overlapping.
 # BiomedCLIP-ZeroShot-Brain and MedSigLIP-ZeroShot-Brain are zero-shot (one prompt per class).
 # MedSigLIP reads the gated weights of google/medsiglip-448 at a pinned commit (edition 2026.2).
+# MedGemma-4B-ZeroShot-Brain asks google/medgemma-4b-it (gated, pinned commit) one multiple-choice
+# question per slice and scores the option letters (vlm.ChoiceScore@1; edition 2026.3).
 # Built with: tysirai leaderboard build boards/brain-figshare.yaml --out <folder>
 board: board/1
 name: brain-figshare
@@ -25,3 +27,4 @@ models:
   # zero-shot, scored by prompts
   - tysirai/BiomedCLIP-ZeroShot-Brain@v1
   - tysirai/MedSigLIP-ZeroShot-Brain@v1
+  - tysirai/MedGemma-4B-ZeroShot-Brain@v1
