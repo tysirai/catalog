@@ -27,3 +27,6 @@ models:
   - tysirai/Qwen2.5-VL-7B-Age@v1
   - tysirai/LLaVA-NeXT-Mistral-7B-Age@v1
   - tysirai/InternVL3-8B-Age@v1
+  # classical models: texture histograms and a linear SVR, trained with TysirAI
+  - tysirai/LBP-BSIF-SVR-Age@v2
+  - tysirai/PML-SVR-Age@v2
