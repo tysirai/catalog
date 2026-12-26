@@ -1,0 +1,16 @@
+# CIFAR-10: the official train and test images.
+benchmark: benchmark/1
+name: cls/cifar-10-official
+version: v1
+title: CIFAR-10, the official split
+dataset: tysirai/CIFAR-10@v1
+defined_by: Krizhevsky, technical report, 2009; the training batches and the test batch of the release
+kind: official
+folds:
+- parts:
+    train:
+      official: train
+      size: 50000
+    test:
+      official: test
+      size: 10000
