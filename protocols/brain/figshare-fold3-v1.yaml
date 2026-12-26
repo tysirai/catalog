@@ -1,0 +1,39 @@
+# Figshare brain tumor dataset: tumor type on fold 3 of cvind.mat; balanced accuracy (primary).
+protocol: protocol/2
+name: brain/figshare-fold3
+version: v1
+title: Figshare brain tumor dataset, tumor type, fold 3 of the 5 folds by patient
+task: medical/classification/multiclass
+inputs:
+  images: image
+target: tumor
+prediction: cls:probs
+preprocessing: the slices converted to 8-bit RGB as the card states (the conversion of the README of the release),
+  512 x 512 for most slices; resizing and normalization are part of the model, and its card states them
+metrics:
+- balanced_accuracy
+- accuracy
+- f1_macro
+primary: balanced_accuracy
+multiclass:
+  classes:
+  - meningioma
+  - glioma
+  - pituitary
+groups:
+  test:
+    title: Fold 3
+datasets:
+- name: Figshare
+  dataset: tysirai/Figshare-Brain-Tumor-Cls@v1
+  split: fold3
+  group: test
+  benchmark: brain/figshare-folds@v1
+  fold: 2
+notes:
+- Fold 3 (572 slices of 48 patients) is the test part; a model for this protocol is trained on folds 1, 2, 4 and 5,
+  which hold none of its patients. With brain/figshare@v1 (fold 1) and the other fold protocols it gives the
+  five-fold mean that the papers on Figshare report.
+- The classes are not balanced (glioma 231, pituitary 202, meningioma 139 slices in fold 3), so the protocol ranks
+  by balanced accuracy, the mean of the recall of the three classes.
+- The card names the patient of each slice, so the intervals of a board resample whole patients.
