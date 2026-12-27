@@ -5,7 +5,8 @@ title: VinDr-CXR 1.0.0
 tasks:
 - medical/classification/multilabel
 lineage:
-  paper: '[CITATION NEEDED]'
+  paper: 'Nguyen et al., "VinDr-CXR: An open dataset of chest X-rays with radiologist''s annotations", Scientific
+    Data 9, 2022, https://doi.org/10.1038/s41597-022-01498-w'
   source: https://physionet.org/content/vindr-cxr/1.0.0/
   images: chest radiographs in DICOM format
 license:
