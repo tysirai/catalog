@@ -104,7 +104,18 @@ splits:
     official: false
     note: Folder 9 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
       at commit 9be639bc.
-variants: {}
+variants:
+  release:
+    format: image-folder
+    labels: age.utkface
+    columns:
+      image: path
+      age: age
+      gender: gender
+      race: race
+    manifest:
+      path: manifests/release.tsv
+      sha256: 7368e21b210629ebd0f5ee7cc34abe9cc22713245f7512c3f23e5af45ecf3810
 notes:
 - 4 of the 24,107 file names have no gender or race field (61_3_20170109150557335.jpg,
   61_1_20170109142408075.jpg, 39_1_20170116174525125.jpg, 53__0_20170116184028385.jpg); their gender and
