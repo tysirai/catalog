@@ -1,0 +1,8 @@
+evidence: evidence/1
+card: tysirai/CRNN-STR@v1
+licenses:
+- of: code
+  kind: license_file
+  url: https://raw.githubusercontent.com/meijieru/crnn.pytorch/3cc7904c5ba20b18fcdc2d02ac2b24a9be9eafaf/LICENSE.md
+  checked: 2026-12-27
+  sha256: ca3d53e04088c5752274d53d981c321db6f962a8d6740fcde7d1a0789532d1f8

@@ -23,6 +23,7 @@ import tysirai.packs.seg  # noqa: E402,F401
 import tysirai.packs.str  # noqa: E402,F401
 from tysirai.catalog.benchmarks import Benchmark  # noqa: E402
 from tysirai.catalog.cards import load_catalog  # noqa: E402
+from tysirai.catalog.evidence import load_evidence  # noqa: E402
 from tysirai.eval.protocol import Protocol  # noqa: E402
 from tysirai.runs.leaderboard.spec import load_board  # noqa: E402
 
@@ -58,6 +59,11 @@ for path in sorted((root / "boards").glob("*.yaml")):
         load_board(path)
     except Exception as exc:
         problems.append(f"{path.relative_to(root)}: {exc}")
+evidence: dict = {}
+try:
+    evidence = load_evidence(root)
+except ValueError as exc:
+    problems += str(exc).splitlines()
 
 
 def listed(file: str, key: str, required: tuple[str, ...]) -> list[dict]:
@@ -93,7 +99,7 @@ for t in tasks:
 protocols = len(list((root / "protocols").glob("*/*.yaml")))
 print(
     f"{len(cards)} cards, {len(benchmarks)} benchmarks, {protocols} protocols, "
-    f"{len(tasks)} tasks, {len(modalities)} modalities"
+    f"{len(tasks)} tasks, {len(modalities)} modalities, {len(evidence)} evidence files"
 )
 for p in problems:
     print(p)

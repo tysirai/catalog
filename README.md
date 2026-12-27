@@ -7,12 +7,13 @@ models, kept outside the code and the package.
 
 | Folder | Content |
 |---|---|
-| `datasets/` | Dataset cards (`<name>/card.yaml`), with their splits files and manifests. No data. |
+| `datasets/` | Dataset cards (`<name>/card.yaml`), with their splits files and manifests, and optionally `evidence.yaml`: the address, the date and the SHA-256 of the license text that was read. No data. |
 | `benchmarks/<domain>/` | Benchmarks, `<name>-<version>.yaml`: named and cited splits of one dataset (official parts or files of sample ids), with their split files. |
 | `protocols/<pack>/` | Evaluation protocols, `<name>-<version>.yaml`, and their prefix graphs. |
 | `boards/` | Leaderboard specifications. |
 | `configs/<pack>/` | Graph configurations of the published models of the zoo. |
-| `models/`, `stacks/` | Model cards and stacks (empty for now). |
+| `models/<name>/evidence.yaml` | Evidence of the license terms of a published model. Its card is in the repository of the model. |
+| `stacks/` | Stacks (empty for now). |
 | [`tasks.yaml`](tasks.yaml) | The tasks: one name per task, with its input modalities, a definition and the tasks it is easily confused with. The literature tables ([tysirai/literature](https://github.com/tysirai/literature)) use these names; the cards and protocols here take them in a later step. |
 | [`modalities.yaml`](modalities.yaml) | The modalities that a task can name as its input, each with the named axes of one sample. |
 
