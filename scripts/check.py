@@ -25,10 +25,37 @@ from tysirai.catalog.benchmarks import Benchmark  # noqa: E402
 from tysirai.catalog.cards import load_catalog  # noqa: E402
 from tysirai.catalog.evidence import load_evidence  # noqa: E402
 from tysirai.eval.protocol import Protocol  # noqa: E402
+from tysirai.models.cards import CITATION_NEEDED  # noqa: E402
 from tysirai.runs.leaderboard.spec import load_board  # noqa: E402
 
 problems: list[str] = []
 cards = load_catalog(root / "datasets")
+
+# Test sets of published boards. A run records the hash of its whole card, and a board refuses runs
+# with different hashes, so these are filled in with the next edition of their board (tysirai#783).
+KNOWN_PLACEHOLDERS = {
+    f"tysirai/{name}: {field}"
+    for name in ("FG-NET-Age", "IC03-STR", "SVTP-STR")
+    for field in ("lineage.source", "acquire.source")
+}
+
+
+def placeholders(value: object, field: str = "") -> list[str]:
+    """The fields of a loaded card that hold the placeholder, also those the card leaves out."""
+    if isinstance(value, dict):
+        return [f for k, v in value.items() for f in placeholders(v, f"{field}.{k}".lstrip("."))]
+    if isinstance(value, list):
+        return [f for i, v in enumerate(value) for f in placeholders(v, f"{field}[{i}]")]
+    return [field] if isinstance(value, str) and CITATION_NEEDED in value else []
+
+
+found = {f"{name}: {field}" for name, c in cards.items() for field in placeholders(c.model_dump())}
+problems += [f"{f} is {CITATION_NEEDED}" for f in sorted(found - KNOWN_PLACEHOLDERS)]
+problems += [
+    f"{f} is filled in: remove it from KNOWN_PLACEHOLDERS"
+    for f in sorted(KNOWN_PLACEHOLDERS - found)
+    if f.partition(":")[0] in cards
+]
 benchmarks = sorted((root / "benchmarks").glob("*/*.yaml"))
 for path in benchmarks:
     try:

@@ -5,7 +5,8 @@ title: MIMIC-CXR-JPG 2.1.0
 tasks:
 - medical/classification/multilabel
 lineage:
-  paper: '[CITATION NEEDED]'
+  paper: 'Johnson et al., "MIMIC-CXR-JPG, a large publicly available database of labeled chest radiographs",
+    arXiv:1901.07042, 2019'
   source: https://physionet.org/content/mimic-cxr-jpg/2.1.0/
   images: JPG chest radiographs derived from MIMIC-CXR
 license:
