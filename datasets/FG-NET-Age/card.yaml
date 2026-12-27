@@ -53,7 +53,17 @@ splits:
     official: false
     note: Count of the AgeDB paper (Table 2), equal to the images of the split files of Paplham and Franc
       (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases at commit 9be639bc.
-variants: {}
+variants:
+  release:
+    format: image-folder
+    labels: age.fg-net
+    columns:
+      image: path
+      age: age
+      identity: identity
+    manifest:
+      path: manifests/release.tsv
+      sha256: 7a1bd60cb3a307a62f179e2d81a0acbf141b6ae9f5bc05123bf25eb8571345c0
 notes:
 - Results on FG-NET use leave-one-person-out over the 82 subjects, a convention of later papers.
 - The file name pattern and the age range 0 to 69 come from secondary sources.

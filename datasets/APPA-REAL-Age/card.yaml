@@ -94,7 +94,23 @@ splits:
   test:
     size: 1978
     official: true
-variants: {}
+variants:
+  release:
+    format: image-folder
+    labels: age.appa-real
+    columns:
+      image: path
+      age: age
+      apparent: apparent
+      apparent_std: apparent_std
+      gender: gender
+      race: race
+      makeup: makeup
+      time: time
+      happiness: happiness
+    manifest:
+      path: manifests/release.tsv
+      sha256: 5a1b9d3b6972ef35a9c6a2b802210fa6fb6615b5b00cc3e96f459806fa860a63
 notes:
 - The page asks to cite also Clapes et al., CVPR Workshops 2018, https://doi.org/10.1109/CVPRW.2018.00314.
 - Each image X.jpg comes with X.jpg_face.jpg, a cropped and rotated face with a margin of 40%; the age
