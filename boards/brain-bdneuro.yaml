@@ -24,3 +24,16 @@ models:
   - tysirai/BiomedCLIP-ZeroShot-Brain@v1
   - tysirai/MedSigLIP-ZeroShot-Brain@v1
   - tysirai/MedGemma-4B-ZeroShot-Brain@v1
+# what each row was trained on for this task; a model that is not listed is unknown
+regimes:
+  real:
+    - tysirai/MedSigLIP-448-Figshare@v1
+    - tysirai/BiomedCLIP-Figshare@v1
+    - tysirai/RAD-DINO-Figshare@v1
+    - tysirai/RadImageNet-ResNet50-Figshare@v1
+    - tysirai/DINOv2-ViT-L-Figshare@v1
+    - tysirai/ViT-L-IN21k-Figshare@v1
+  zero-shot:
+    - tysirai/BiomedCLIP-ZeroShot-Brain@v1
+    - tysirai/MedSigLIP-ZeroShot-Brain@v1
+    - tysirai/MedGemma-4B-ZeroShot-Brain@v1

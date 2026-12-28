@@ -27,3 +27,16 @@ models:
   - tysirai/TIAToolbox-ResNet50-PCam@v2
   # zero-shot, scored by prompts
   - tysirai/QuiltNet-B-32-ZeroShot-PCam@v1
+# what each row was trained on for this task; a model that is not listed is unknown
+regimes:
+  real:
+    - tysirai/Midnight-12k-PCam@v2
+    - tysirai/Virchow-PCam@v1
+    - tysirai/Prov-GigaPath-PCam@v1
+    - tysirai/H-optimus-0-PCam@v1
+    - tysirai/Hibou-B-PCam@v1
+    - tysirai/Hibou-L-PCam@v1
+    - tysirai/TIAToolbox-ResNet18-PCam@v2
+    - tysirai/TIAToolbox-ResNet50-PCam@v2
+  zero-shot:
+    - tysirai/QuiltNet-B-32-ZeroShot-PCam@v1
