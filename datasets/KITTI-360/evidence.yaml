@@ -1,0 +1,8 @@
+evidence: evidence/1
+card: tysirai/KITTI-360@v1
+licenses:
+- of: data
+  kind: web_page
+  url: https://www.cvlibs.net/datasets/kitti-360/
+  checked: 2026-12-28
+  sha256: 641d4e7799d860393d52bd43143044f67f9391995242dad8fa3ade497bfa4d2a
