@@ -1,0 +1,126 @@
+card: dataset-card/2
+name: tysirai/KITTI-360
+version: v1
+title: KITTI-360
+tasks:
+- semantic-segmentation
+- instance-segmentation
+- 3d-semantic-segmentation
+- 3d-instance-segmentation
+- 3d-object-detection
+- 3d-semantic-scene-completion
+- novel-view-synthesis
+- visual-slam
+lineage:
+  paper: 'Liao, Xie and Geiger, "KITTI-360: A Novel Dataset and Benchmarks for Urban Scene Understanding
+    in 2D and 3D", IEEE Transactions on Pattern Analysis and Machine Intelligence 45(3), pp. 3292-3310,
+    2023, https://doi.org/10.1109/TPAMI.2022.3179507'
+  source: https://www.cvlibs.net/datasets/kitti-360/
+license:
+  name: CC-BY-NC-SA-3.0
+  url: https://www.cvlibs.net/datasets/kitti-360/
+  redistribution: allowed
+  commercial: forbidden
+  checked: '2026-12-28'
+acquire:
+  access: request_form
+  source: https://www.cvlibs.net/datasets/kitti-360/download.php
+  instructions: Register with your own account and state the purpose of use, then run the official download
+    scripts of the parts you need. Each sensor and each kind of label is a separate download.
+governance:
+  status: active
+  access: licensed
+  allowed_uses:
+  - research
+  - no_commercial
+  personal_data:
+  - location
+  - people and vehicles in street images
+samples:
+  id: '{drive}/{frame}'
+  media:
+    image_00: image
+    image_01: image
+    image_02: image
+    image_03: image
+    velodyne: point-cloud
+    sick: point-cloud
+    oxts: time-series
+  cluster:
+    unit: drive
+    pattern: ^([0-9]{4})/
+layers:
+  pose:
+    level: sample
+    type: pose.imu_to_world
+    scheme: 3x4 rigid transform from the GPS/IMU to the world frame, by structure from motion with the
+      GPS and the laser scans (poses.txt); frames at very low speed have none
+    coverage: 0.93
+    sensitive: false
+  semantic_2d:
+    level: pixel
+    type: seg.mask
+    scheme: semantic class of each pixel of the rectified images image_00 and image_01, transferred from
+      the 3D annotation; 19 classes for evaluation, defined as in Cityscapes
+    coverage: 1.0
+    sensitive: false
+  instance_2d:
+    level: pixel
+    type: seg.instance
+    scheme: semanticID * 1000 + classInstanceID for each pixel of the rectified images image_00 and image_01;
+      an instance keeps its id over the whole drive
+    coverage: 1.0
+    sensitive: false
+  confidence_2d:
+    level: pixel
+    type: seg.confidence
+    scheme: confidence of the 2D label, 0 to 65535, low values for a low confidence
+    coverage: 1.0
+    sensitive: false
+  semantic_3d:
+    level: point
+    type: seg.points
+    scheme: semanticID of each point of the accumulated point clouds (PLY), one cloud per window of frames,
+      static and dynamic points apart; the raw scans have no label
+    coverage: 1.0
+    sensitive: false
+  instance_3d:
+    level: point
+    type: seg.points_instance
+    scheme: instanceID of each point of the accumulated point clouds, the same id as in the 2D labels
+    coverage: 1.0
+    sensitive: false
+  boxes_3d:
+    level: track
+    type: det.primitives_3d
+    scheme: bounding primitives of static and dynamic objects in the world frame (XML), with semanticId
+      and instanceId; the timestamp is the frame of a dynamic object and -1 for a static one
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 81106
+    official: true
+    note: Frames of the drives 0000, 0002 to 0007, 0009 and 0010, counted as the lines of the Velodyne
+      timestamps.txt of an official copy on 2026-12-28.
+variants: {}
+notes:
+- A different dataset from KITTI (Geiger et al.), with its own recordings and labels.
+- 'A sample is a frame of a drive: `0004/0000000123` is frame 0000000123 of 2013_05_28_drive_0004_sync.
+  Neighboring frames show the same place, and a standing car repeats it, so the drive is the cluster.'
+- 'image_00 and image_01 are the left and the right perspective camera, image_02 and image_03 the left
+  and the right fisheye camera. Sources of the fields: the documentation page of the dataset, read on
+  2026-12-28.'
+- The SICK scans have a higher rate and their own index, so they do not match a frame by number; use their
+  timestamps.
+- A raw Velodyne scan is a file of float32 values, four per point (x, y, z, reflectance), seen in an official
+  copy; the documentation page says "BINARY format" only.
+- In the copy that was counted, drive 0002 has 19,240 timestamps but no Velodyne scan for its first 4,391
+  frames (0 to 4390), so the scans cover 76,715 of the 81,106 frames of train.
+- The poses cover 75,451 of the 81,106 frames of train (coverage 0.93). The share of the frames with 2D
+  labels was not counted; the coverage of the 2D and 3D labels in this card is therefore not a measured
+  value.
+- The official train and validation split of November 2021 (2013_05_28_drive_train_frames.txt and 2013_05_28_drive_val_frames.txt)
+  is inside train; its sizes were not counted.
+- The official test split (other drives, labels omitted) is not listed as a split, because its frames
+  were not counted.
