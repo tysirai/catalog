@@ -34,3 +34,17 @@ models:
   # zero-shot, scored by prompts
   - tysirai/BiomedCLIP-ZeroShot-CXR@v2
   - tysirai/CheXzero-Ensemble-CXR@v1
+# what each row was trained on for this task; a model that is not listed is unknown
+regimes:
+  real:
+    - tysirai/XRV-DenseNet121-NIH-CXR@v3
+    - tysirai/XRV-DenseNet121-All-CXR@v3
+    - tysirai/XRV-ResNet50-512-All-CXR@v3
+    - tysirai/CheXNet-DenseNet121-CXR@v1
+    - tysirai/RAD-DINO-NIH-CXR@v2
+    - tysirai/BiomedCLIP-NIH-CXR@v1
+    - tysirai/DINOv2-ViT-L-NIH-CXR@v1
+    - tysirai/ViT-L-IN21k-NIH-CXR@v1
+  zero-shot:
+    - tysirai/BiomedCLIP-ZeroShot-CXR@v2
+    - tysirai/CheXzero-Ensemble-CXR@v1

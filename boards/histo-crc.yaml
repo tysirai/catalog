@@ -28,3 +28,16 @@ models:
   - tysirai/TIAToolbox-ResNet50-NCT-CRC@v1
   # zero-shot, scored by prompts
   - tysirai/QuiltNet-B-32-ZeroShot-NCT-CRC@v1
+# what each row was trained on for this task; a model that is not listed is unknown
+regimes:
+  real:
+    - tysirai/Midnight-12k-NCT-CRC@v2
+    - tysirai/Virchow-NCT-CRC@v1
+    - tysirai/Prov-GigaPath-NCT-CRC@v1
+    - tysirai/H-optimus-0-NCT-CRC@v1
+    - tysirai/Hibou-B-NCT-CRC@v1
+    - tysirai/Hibou-L-NCT-CRC@v1
+    - tysirai/TIAToolbox-ResNet18-NCT-CRC@v1
+    - tysirai/TIAToolbox-ResNet50-NCT-CRC@v1
+  zero-shot:
+    - tysirai/QuiltNet-B-32-ZeroShot-NCT-CRC@v1
