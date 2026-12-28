@@ -1,0 +1,57 @@
+# The brain tumor type board on the five folds of the Figshare dataset (3,064 slices of 233
+# patients; meningioma, glioma, pituitary tumor), ranked by the mean of the balanced accuracy of
+# the folds, highest first (#785 of tysirai/tysirai). brain-figshare is the board of fold 1 only.
+# A row of a probe is five models: each is trained on four folds and scored on the fifth. The
+# zero-shot models are one model on every fold. Only runs that read the variant by-patient count.
+# The intervals resample the patients of each fold. They do not cover the variation between
+# trainings: the training sets of the folds share patients.
+# Built with: tysirai leaderboard build boards/brain-figshare-5fold.yaml --out <folder>
+board: board/1
+name: brain-figshare-5fold
+title: Brain tumor type, Figshare five folds
+protocols:
+  - ref: brain/figshare@v1  # fold 1
+  - ref: brain/figshare-fold2@v1
+  - ref: brain/figshare-fold3@v1
+  - ref: brain/figshare-fold4@v1
+  - ref: brain/figshare-fold5@v1
+primary:
+  metric: balanced_accuracy
+  aggregate: mean_over_protocols
+data_variant: by-patient
+models:
+  - brain/figshare@v1: tysirai/MedSigLIP-448-Figshare@v2
+    brain/figshare-fold2@v1: tysirai/MedSigLIP-448-Figshare-fold2@v1
+    brain/figshare-fold3@v1: tysirai/MedSigLIP-448-Figshare-fold3@v1
+    brain/figshare-fold4@v1: tysirai/MedSigLIP-448-Figshare-fold4@v1
+    brain/figshare-fold5@v1: tysirai/MedSigLIP-448-Figshare-fold5@v1
+  - brain/figshare@v1: tysirai/BiomedCLIP-Figshare@v3
+    brain/figshare-fold2@v1: tysirai/BiomedCLIP-Figshare-fold2@v1
+    brain/figshare-fold3@v1: tysirai/BiomedCLIP-Figshare-fold3@v1
+    brain/figshare-fold4@v1: tysirai/BiomedCLIP-Figshare-fold4@v1
+    brain/figshare-fold5@v1: tysirai/BiomedCLIP-Figshare-fold5@v1
+  - brain/figshare@v1: tysirai/RAD-DINO-Figshare@v3
+    brain/figshare-fold2@v1: tysirai/RAD-DINO-Figshare-fold2@v1
+    brain/figshare-fold3@v1: tysirai/RAD-DINO-Figshare-fold3@v1
+    brain/figshare-fold4@v1: tysirai/RAD-DINO-Figshare-fold4@v1
+    brain/figshare-fold5@v1: tysirai/RAD-DINO-Figshare-fold5@v1
+  - brain/figshare@v1: tysirai/RadImageNet-ResNet50-Figshare@v2
+    brain/figshare-fold2@v1: tysirai/RadImageNet-ResNet50-Figshare-fold2@v1
+    brain/figshare-fold3@v1: tysirai/RadImageNet-ResNet50-Figshare-fold3@v1
+    brain/figshare-fold4@v1: tysirai/RadImageNet-ResNet50-Figshare-fold4@v1
+    brain/figshare-fold5@v1: tysirai/RadImageNet-ResNet50-Figshare-fold5@v1
+  # baselines pretrained without medical images
+  - brain/figshare@v1: tysirai/DINOv2-ViT-L-Figshare@v2
+    brain/figshare-fold2@v1: tysirai/DINOv2-ViT-L-Figshare-fold2@v1
+    brain/figshare-fold3@v1: tysirai/DINOv2-ViT-L-Figshare-fold3@v1
+    brain/figshare-fold4@v1: tysirai/DINOv2-ViT-L-Figshare-fold4@v1
+    brain/figshare-fold5@v1: tysirai/DINOv2-ViT-L-Figshare-fold5@v1
+  - brain/figshare@v1: tysirai/ViT-L-IN21k-Figshare@v2
+    brain/figshare-fold2@v1: tysirai/ViT-L-IN21k-Figshare-fold2@v1
+    brain/figshare-fold3@v1: tysirai/ViT-L-IN21k-Figshare-fold3@v1
+    brain/figshare-fold4@v1: tysirai/ViT-L-IN21k-Figshare-fold4@v1
+    brain/figshare-fold5@v1: tysirai/ViT-L-IN21k-Figshare-fold5@v1
+  # zero-shot, scored by prompts
+  - tysirai/BiomedCLIP-ZeroShot-Brain@v1
+  - tysirai/MedSigLIP-ZeroShot-Brain@v1
+  - tysirai/MedGemma-4B-ZeroShot-Brain@v1
