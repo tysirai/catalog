@@ -1,0 +1,44 @@
+# UTKFace: the 10 folders of the split files of Paplham and Franc, as parts a model card can name.
+benchmark: benchmark/1
+name: age/utkface-folders
+version: v1
+title: UTKFace, the 10 folders of Paplham and Franc
+dataset: tysirai/UTKFace@v1
+defined_by: Paplham and Franc, CVPR 2024; the split files at github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases, commit 9be639bc
+kind: official
+folds:
+- parts:
+    folder0:
+      official: folder0
+      size: 2411
+    folder1:
+      official: folder1
+      size: 2411
+    folder2:
+      official: folder2
+      size: 2411
+    folder3:
+      official: folder3
+      size: 2411
+    folder4:
+      official: folder4
+      size: 2411
+    folder5:
+      official: folder5
+      size: 2411
+    folder6:
+      official: folder6
+      size: 2411
+    folder7:
+      official: folder7
+      size: 2410
+    folder8:
+      official: folder8
+      size: 2410
+    folder9:
+      official: folder9
+      size: 2410
+notes:
+- Folders 0 to 5, 8 and 9 are the test sets of the protocol age/utkface; folders 6 and 7 are in none of them.
+- The folders share no file, but some photographs are in two of them under different names, and the dataset has no
+  identities. A model trained on one folder can have seen a test photograph of another.

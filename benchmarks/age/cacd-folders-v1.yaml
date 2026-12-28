@@ -1,0 +1,22 @@
+# CACD: the three folders of the split files of Paplham and Franc, as parts a model card can name.
+benchmark: benchmark/1
+name: age/cacd-folders
+version: v1
+title: CACD, the three folders of Paplham and Franc
+dataset: tysirai/CACD@v1
+defined_by: Paplham and Franc, CVPR 2024; the split files at github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases, commit 9be639bc
+kind: official
+folds:
+- parts:
+    train:
+      official: train
+      size: 145275
+    val:
+      official: valid
+      size: 7600
+    test:
+      official: test
+      size: 10571
+notes:
+- The test part is the test set of the protocol age/cacd.
+- No person is in two folders (by the names in the file names).
