@@ -3,7 +3,7 @@ benchmark: benchmark/1
 name: histo/nct-crc-official
 version: v1
 title: NCT-CRC-HE, the official split
-dataset: tysirai/NCT-CRC-HE-Cls@v1
+dataset: tysirai/NCT-CRC-HE@v1
 defined_by: Kather et al., PLOS Medicine 2019; the two releases of the Zenodo record, NCT-CRC-HE-100K and CRC-VAL-HE-7K
 kind: official
 folds:

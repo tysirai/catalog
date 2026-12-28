@@ -27,7 +27,7 @@ groups:
     title: Test set
 datasets:
 - name: ISIC2016
-  dataset: tysirai/ISIC-2016-Seg@v1
+  dataset: tysirai/ISIC-2016@v1
   split: test
   group: test
   benchmark: isic/isic2016-official@v1

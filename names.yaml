@@ -1,0 +1,34 @@
+# The names of the datasets: what the cards cannot say about each other (tysirai/tysirai#891).
+# A card has the name of its dataset, whatever the task. An old name still finds its card.
+#
+# renamed:       the old name, then the name of the card.
+# same_samples:  the versions of a card that differ in their labels only.
+# derived_from:  the datasets whose samples were used to make the samples of a card.
+names: names/1
+renamed:
+  tysirai/APPA-REAL-Age: tysirai/APPA-REAL
+  tysirai/AgeDB-Age: tysirai/AgeDB
+  tysirai/BDNeuro-Brain-Tumor-Cls: tysirai/BDNeuro-Brain-Tumor
+  tysirai/CACD-Age: tysirai/CACD
+  tysirai/CheXpert-Cls: tysirai/CheXpert
+  tysirai/Epan-EyeBlink2-Blink: tysirai/Epan-EyeBlink2
+  tysirai/FACES-Age: tysirai/FACES
+  tysirai/FG-NET-Age: tysirai/FG-NET
+  tysirai/Figshare-Brain-Tumor-Cls: tysirai/Figshare-Brain-Tumor
+  tysirai/HUST-LBEW-Blink: tysirai/HUST-LBEW
+  tysirai/IDRiD-Cls: tysirai/IDRiD-Grading
+  tysirai/IMDB-Clean-Age: tysirai/IMDB-Clean
+  tysirai/ISIC-2016-Seg: tysirai/ISIC-2016
+  tysirai/ISIC-2017-Seg: tysirai/ISIC-2017
+  tysirai/ISIC-2018-Seg: tysirai/ISIC-2018-Task1-2
+  tysirai/KinshipVoice-Kinship: tysirai/KinshipVoice
+  tysirai/MIMIC-CXR-JPG-Cls: tysirai/MIMIC-CXR-JPG
+  tysirai/NCT-CRC-HE-Cls: tysirai/NCT-CRC-HE
+  tysirai/NIH-ChestXray14-Cls: tysirai/NIH-ChestXray14
+  tysirai/PatchCamelyon-Cls: tysirai/PatchCamelyon
+  tysirai/RFMiD-Cls: tysirai/RFMiD
+  tysirai/SLAKE-VQA: tysirai/SLAKE
+  tysirai/UTKFace-Age: tysirai/UTKFace
+  tysirai/VQA-RAD-VQA: tysirai/VQA-RAD
+  tysirai/VinDr-CXR-Cls: tysirai/VinDr-CXR
+  tysirai/WIDER-FACE-Detection: tysirai/WIDER-FACE

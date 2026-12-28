@@ -1,0 +1,8 @@
+evidence: evidence/1
+card: tysirai/PatchCamelyon@v1
+licenses:
+- of: data
+  kind: license_file
+  url: https://raw.githubusercontent.com/basveeling/pcam/521af5fc74c20cc6df83974f20abb1d394797612/README.md
+  checked: 2026-12-27
+  sha256: eec25c8a5d9bd6e1674e0089a82af384095f41106e71f2006bbc78e5d34eea6a

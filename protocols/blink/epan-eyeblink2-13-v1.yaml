@@ -28,7 +28,7 @@ groups:
     title: Test set, 13 frames
 datasets:
 - name: Epan-EyeBlink2
-  dataset: tysirai/Epan-EyeBlink2-Blink@v1
+  dataset: tysirai/Epan-EyeBlink2@v1
   split: test
   group: test
 notes:

@@ -18,7 +18,7 @@ groups:
   val:
     title: Validation set
 datasets:
-  - {name: WIDER-FACE, dataset: tysirai/WIDER-FACE-Detection@v1, split: val, group: val}
+  - {name: WIDER-FACE, dataset: tysirai/WIDER-FACE@v1, split: val, group: val}
 notes:
   - The scores are normalized over the whole set, then AP is computed at 1,000 score thresholds with an IoU of 0.5, as the official evaluation (tysirai.eval.metrics.detection).
   - Faces outside the subset that is scored are ignored; a prediction that matches one is neither a true nor a false positive.

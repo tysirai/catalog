@@ -21,7 +21,7 @@ groups:
   test:
     title: Test set
 datasets:
-  - {name: FG-NET, dataset: tysirai/FG-NET-Age@v1, split: all, group: test}
+  - {name: FG-NET, dataset: tysirai/FG-NET@v1, split: all, group: test}
 notes:
   - Images where the prefix finds no face are not scored; their share is reported (no_face).
   - Our detector (YuNet) differs from the one of Paplham and Franc (RetinaFace), so the results are not equal to theirs.
