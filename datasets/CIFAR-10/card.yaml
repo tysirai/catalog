@@ -18,8 +18,8 @@ license:
 acquire:
   access: open
   source: https://www.cs.toronto.edu/~kriz/cifar.html
-  instructions: The official archives are linked on the page; the MD5 of the Python version printed there
-    is c58f30108f718f92721af3b95e74349a. The variant hub is a parquet copy.
+  instructions: The official archives are linked on the page. The variant hub is a parquet copy; the variant
+    release is made from the binary version, cifar-10-binary.tar.gz.
 governance:
   status: active
   access: public
@@ -65,11 +65,36 @@ variants:
     files:
       plain_text/train-00000-of-00001.parquet: 8428b53a88a11ac374111006708df51469e315a22ac6d66470afd9c78d2ae883
       plain_text/test-00000-of-00001.parquet: 841389e6f2d64f28bf17310e430aebac20ec3ba611a3c5e231dc93c645ce84de
+  release:
+    format: image-folder
+    manifest:
+      path: manifests/release.tsv
+      sha256: ec86626c78f24678071798f88292a17508b86c486f266ba4d4f03cd680e653cd
+    labels: cifar.name
+    columns:
+      image: path
+      label: label
+    maker:
+      name: cifar.binary
+      settings:
+        archive: cifar-10-binary.tar.gz
+        parts:
+        - data_batch_4.bin
+        - data_batch_3.bin
+        - data_batch_2.bin
+        - data_batch_5.bin
+        - data_batch_1.bin
+        - test_batch.bin
+      sources:
+        cifar-10-binary.tar.gz: c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd
 notes:
 - 'There is no official validation split: a paper that selects a model on held-out images takes them from
   the 50,000 training images.'
 - 3.3% of the test images have a near-duplicate in the training images (Barz and Denzler, "Do We Train
   on Test Data? Purging CIFAR of Near-Duplicates", https://arxiv.org/abs/1902.00423); the ciFAIR test
   sets of that paper replace them and are other test sets.
-- The variant hub was not compared with the official archives. Its split sizes and its number of images
-  per class agree with the official page (dataset server of Hugging Face, 2026-12-26).
+- The variants hub and release have the same images and labels in the same order (compared on 2026-12-28,
+  60,000 of 60,000). The training images follow the order of the variant hub, which is that of the official
+  files data_batch_4, 3, 2, 5 and 1.
+- The variant release is written by its maker from cifar-10-binary.tar.gz, the binary version of the official
+  page (MD5 c32a1d4ab5d03f1284b67883e8d87530 there), one PPM file per image.
