@@ -3,7 +3,7 @@ benchmark: benchmark/1
 name: brain/figshare-folds
 version: v1
 title: Figshare brain tumor dataset, the 5 folds of cvind.mat
-dataset: tysirai/Figshare-Brain-Tumor-Cls@v1
+dataset: tysirai/Figshare-Brain-Tumor@v1
 defined_by: Cheng et al., PLoS ONE 2015; the file cvind.mat of the figshare release (version 8)
 kind: official
 folds:

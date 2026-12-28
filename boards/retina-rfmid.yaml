@@ -3,7 +3,7 @@
 # Linear probes (recipe probe/1, #400) of four retina encoders and two baselines, fitted on the
 # 1,920 training images of RFMiD, C chosen on the 640 validation images, scored on the 640
 # official test images. FLAIR and UrFound were pretrained on the RFMiD images, test split
-# included: their cards name tysirai/RFMiD-Cls, so their rows are flagged (test_overlap).
+# included: their cards name tysirai/RFMiD, so their rows are flagged (test_overlap).
 # Built with: tysirai leaderboard build boards/retina-rfmid.yaml --out <folder>
 board: board/1
 name: retina-rfmid

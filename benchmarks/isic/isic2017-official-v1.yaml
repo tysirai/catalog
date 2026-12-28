@@ -3,7 +3,7 @@ benchmark: benchmark/1
 name: isic/isic2017-official
 version: v1
 title: ISIC 2017, the official splits
-dataset: tysirai/ISIC-2017-Seg@v1
+dataset: tysirai/ISIC-2017@v1
 defined_by: Codella et al., ISIC 2017 challenge (ISBI 2017), arXiv:1710.05006
 kind: official
 folds:

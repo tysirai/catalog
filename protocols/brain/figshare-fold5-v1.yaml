@@ -25,7 +25,7 @@ groups:
     title: Fold 5
 datasets:
 - name: Figshare
-  dataset: tysirai/Figshare-Brain-Tumor-Cls@v1
+  dataset: tysirai/Figshare-Brain-Tumor@v1
   split: fold5
   group: test
   benchmark: brain/figshare-folds@v1

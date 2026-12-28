@@ -3,7 +3,7 @@ benchmark: benchmark/1
 name: retina/idrid-official
 version: v1
 title: IDRiD disease grading, the official split
-dataset: tysirai/IDRiD-Cls@v1
+dataset: tysirai/IDRiD-Grading@v1
 defined_by: Porwal et al., Data 2018; the folders a. Training Set and b. Testing Set of "B. Disease Grading.zip"
 kind: official
 folds:

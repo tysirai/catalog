@@ -25,7 +25,7 @@ groups:
     title: Test set
 datasets:
 - name: RFMiD
-  dataset: tysirai/RFMiD-Cls@v1
+  dataset: tysirai/RFMiD@v1
   split: test
   group: test
   benchmark: retina/rfmid-official@v1

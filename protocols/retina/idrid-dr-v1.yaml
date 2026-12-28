@@ -28,7 +28,7 @@ groups:
     title: Test set
 datasets:
 - name: IDRiD
-  dataset: tysirai/IDRiD-Cls@v1
+  dataset: tysirai/IDRiD-Grading@v1
   split: test
   group: test
   benchmark: retina/idrid-official@v1

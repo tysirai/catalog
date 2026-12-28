@@ -22,7 +22,7 @@ groups:
   test:
     title: Test set
 datasets:
-  - {name: IMDB-Clean, dataset: tysirai/IMDB-Clean-Age@v1, split: test, group: test}
+  - {name: IMDB-Clean, dataset: tysirai/IMDB-Clean@v1, split: test, group: test}
 notes:
   - Images where the prefix finds no face are not scored; their share is reported (no_face).
   - Our detector (YuNet) differs from the one of Paplham and Franc (RetinaFace), so the results are not equal to theirs.

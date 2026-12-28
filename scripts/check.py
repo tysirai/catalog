@@ -24,6 +24,7 @@ import tysirai.packs.str  # noqa: E402,F401
 from tysirai.catalog.benchmarks import Benchmark  # noqa: E402
 from tysirai.catalog.cards import load_catalog  # noqa: E402
 from tysirai.catalog.evidence import load_evidence  # noqa: E402
+from tysirai.catalog.names import load_names  # noqa: E402
 from tysirai.eval.protocol import Protocol  # noqa: E402
 from tysirai.models.cards import CITATION_NEEDED  # noqa: E402
 from tysirai.runs.leaderboard.spec import load_board  # noqa: E402
@@ -35,7 +36,7 @@ cards = load_catalog(root / "datasets")
 # with different hashes, so these are filled in with the next edition of their board (tysirai#783).
 KNOWN_PLACEHOLDERS = {
     f"tysirai/{name}: {field}"
-    for name in ("FG-NET-Age", "IC03-STR", "SVTP-STR")
+    for name in ("FG-NET", "IC03-STR", "SVTP-STR")
     for field in ("lineage.source", "acquire.source")
 }
 
@@ -56,6 +57,13 @@ problems += [
     for f in sorted(KNOWN_PLACEHOLDERS - found)
     if f.partition(":")[0] in cards
 ]
+try:
+    names = load_names(root)
+    problems += [f"names.yaml: {old} still has a card" for old in names.renamed if old in cards]
+    current = {*names.renamed.values(), *names.same_samples, *names.derived_from}
+    problems += [f"names.yaml: no card {name}" for name in sorted(current - set(cards))]
+except ValueError as exc:
+    problems.append(str(exc))
 benchmarks = sorted((root / "benchmarks").glob("*/*.yaml"))
 for path in benchmarks:
     try:

@@ -14,6 +14,7 @@ models, kept outside the code and the package.
 | `configs/<pack>/` | Graph configurations of the published models of the zoo. |
 | `models/<name>/evidence.yaml` | Evidence of the license terms of a published model. Its card is in the repository of the model. |
 | `stacks/` | Stacks (empty for now). |
+| [`names.yaml`](names.yaml) | The old names of renamed cards, the versions of a card with the same samples, and the datasets made from another one. A card has the name of its dataset, whatever the task; an old name still finds its card (TysirAI 0.1.8 and later). |
 | [`tasks.yaml`](tasks.yaml) | The tasks: one name per task, with its input modalities, a definition and the tasks it is easily confused with. The literature tables ([tysirai/literature](https://github.com/tysirai/literature)) use these names; the cards and protocols here take them in a later step. |
 | [`modalities.yaml`](modalities.yaml) | The modalities that a task can name as its input, each with the named axes of one sample. |
 
@@ -43,6 +44,8 @@ A run records the catalog version it used.
 1. Changes come by pull request and are checked by CI (`python scripts/check.py`: every card,
    protocol and board loads, and every protocol finds its datasets, splits and labels).
 2. A change of a protocol that changes a number is a new version of the protocol, never an edit.
+   A new name of a dataset changes no number: it is corrected in the protocols and benchmarks, and the old
+   name goes to `names.yaml`.
 3. Each merge to `main` is published as a new version (`v1`, `v2`, ...) on Hugging Face,
    [huggingface.co/tysirai/catalog](https://huggingface.co/tysirai/catalog).
 

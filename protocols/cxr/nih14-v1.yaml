@@ -48,7 +48,7 @@ groups:
     title: Test set
 datasets:
 - name: NIH14
-  dataset: tysirai/NIH-ChestXray14-Cls@v1
+  dataset: tysirai/NIH-ChestXray14@v1
   split: test
   group: test
   benchmark: cxr/nih14-official@v1

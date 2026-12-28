@@ -28,7 +28,7 @@ groups:
     title: Test set, 10 frames
 datasets:
 - name: HUST-LBEW
-  dataset: tysirai/HUST-LBEW-Blink@v1
+  dataset: tysirai/HUST-LBEW@v1
   split: test_10
   group: test
 notes:

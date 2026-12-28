@@ -3,7 +3,7 @@ benchmark: benchmark/1
 name: histo/pcam-official
 version: v1
 title: PatchCamelyon, the official split
-dataset: tysirai/PatchCamelyon-Cls@v1
+dataset: tysirai/PatchCamelyon@v1
 defined_by: Veeling et al., MICCAI 2018; the train, valid and test files of the release
 kind: official
 folds:
