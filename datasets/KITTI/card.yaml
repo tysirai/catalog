@@ -1,0 +1,200 @@
+card: dataset-card/2
+name: tysirai/KITTI
+version: v1
+title: KITTI
+tasks:
+- stereo-matching
+- optical-flow-estimation
+- visual-slam
+- object-detection
+- 3d-object-detection
+- object-tracking
+- semantic-segmentation
+- instance-segmentation
+- depth-completion
+- monocular-depth-estimation
+- 3d-semantic-segmentation
+- 3d-semantic-scene-completion
+lineage:
+  paper: 'Geiger, Lenz and Urtasun, "Are we ready for Autonomous Driving? The KITTI Vision Benchmark Suite",
+    CVPR 2012, pp. 3354-3361'
+  source: https://www.cvlibs.net/datasets/kitti/
+license:
+  name: CC-BY-NC-SA-3.0 (KITTI), CC-BY-NC-SA-4.0 (SemanticKITTI labels)
+  url: https://www.cvlibs.net/datasets/kitti/
+  redistribution: allowed
+  commercial: forbidden
+  checked: '2026-12-29'
+acquire:
+  access: request_form
+  source: https://www.cvlibs.net/datasets/kitti/
+  instructions: Log in with your own account for the raw recordings; each benchmark page lists its downloads,
+    one per sensor and per kind of label. The SemanticKITTI labels are a separate download, from
+    http://semantic-kitti.org/dataset.html, extracted into the folder of the odometry benchmark.
+governance:
+  status: active
+  access: licensed
+  allowed_uses:
+  - research
+  - no_commercial
+  personal_data:
+  - location
+  - people and vehicles in street images
+samples:
+  id: '{benchmark}/{folder}/{frame}'
+  media:
+    image_0: image
+    image_1: image
+    image_2: image
+    image_3: image
+    velodyne: point-cloud
+    oxts: time-series
+  cluster:
+    unit: sequence
+    pattern: ^(odometry/[0-9]{2})/
+layers:
+  pose:
+    level: sample
+    type: pose.ego
+    scheme: ground truth trajectory of the odometry benchmark, for the training sequences 00 to 10
+    sensitive: false
+  pose_suma:
+    level: sample
+    type: pose.ego
+    scheme: poses that SemanticKITTI used for its annotation, estimated from the scans by the surfel-based
+      SLAM SuMa (poses.txt); an estimate, not the ground truth of the odometry benchmark
+    sensitive: false
+  boxes_2d:
+    level: instance
+    type: det.boxes
+    scheme: 2D box in the left color image of each labeled object (object and tracking benchmarks), with
+      regions marked "Don't care" where objects are not labeled
+    sensitive: false
+  boxes_3d:
+    level: instance
+    type: det.boxes3d
+    scheme: 3D box of each labeled object (object and tracking benchmarks); only objects that also appear
+      on the image plane are labeled
+    sensitive: false
+  tracklets:
+    level: track
+    type: det.boxes3d
+    scheme: 3D boxes of an object over the frames of a raw recording (XML), for cars, trucks, trams, pedestrians
+      and cyclists; only the recordings that passed the third human validation have them
+    sensitive: false
+  instance_tracks_2d:
+    level: pixel
+    type: seg.instance
+    scheme: mask of each object in the images of the tracking benchmark (MOTS)
+    sensitive: false
+  semantic_2d:
+    level: pixel
+    type: seg.mask
+    scheme: semantic class of each pixel of the 200 training images of the 2015 benchmark, in the format of
+      Cityscapes
+    sensitive: false
+  instance_2d:
+    level: pixel
+    type: seg.instance
+    scheme: object of each pixel of the 200 training images of the 2015 benchmark, in the format of Cityscapes
+    sensitive: false
+  road:
+    level: pixel
+    type: seg.mask
+    scheme: road area, and the lane of the vehicle for the category "um" (urban marked), by manual annotation
+    sensitive: false
+  disparity:
+    level: pixel
+    type: depth.disparity
+    scheme: disparity between the left and the right image (stereo 2012 and 2015)
+    sensitive: false
+  flow:
+    level: pixel
+    type: flow.optical
+    scheme: optical flow between two frames (flow 2012 and 2015)
+    sensitive: false
+  depth:
+    level: pixel
+    type: depth.map
+    scheme: annotated depth map of an image of the raw recordings (depth completion and prediction, 2017)
+    sensitive: false
+  semantic_3d:
+    level: point
+    type: seg.mask
+    scheme: SemanticKITTI, the lower 16 bits of the uint32 label of each point of a scan; 28 classes, moving
+      and non-moving objects apart
+    sensitive: false
+  instance_3d:
+    level: point
+    type: seg.instance
+    scheme: SemanticKITTI, the upper 16 bits of the same label; an object keeps its id over the whole sequence
+    sensitive: false
+  semantic_voxel:
+    level: voxel
+    type: seg.mask
+    scheme: SemanticKITTI, class of each voxel of the completed scene (uint16), with a mask of the voxels
+      that no position has seen
+    sensitive: false
+splits:
+  odometry_train:
+    size: 23201
+    official: true
+    note: Sequences 00 to 10; the number of scans is the one of the SemanticKITTI paper (ICCV 2019). SemanticKITTI
+      uses sequence 08 for validation and the ten others for training.
+  odometry_test:
+    size: 20351
+    official: true
+    note: Sequences 11 to 21, from the same paper. Trajectories and SemanticKITTI labels are withheld.
+  object_train:
+    size: 7481
+    official: true
+  object_test:
+    size: 7518
+    official: true
+    note: Labels are withheld.
+  scene_flow_2015_train:
+    size: 200
+    official: true
+    note: Scenes of the stereo, flow and scene flow 2015 benchmarks, 4 color images per scene; the images
+      of the semantic and instance segmentation benchmarks correspond to them.
+  scene_flow_2015_test:
+    size: 200
+    official: true
+    note: Labels are withheld.
+  stereo_flow_2012_train:
+    size: 194
+    official: true
+    note: Image pairs.
+  stereo_flow_2012_test:
+    size: 195
+    official: true
+    note: Image pairs. Labels are withheld.
+  road_train:
+    size: 289
+    official: true
+  road_test:
+    size: 290
+    official: true
+    note: Labels are withheld.
+variants: {}
+notes:
+- A different dataset from KITTI-360, which has its own recordings, sensors and labels.
+- One card for the whole dataset, with the SemanticKITTI labels, which were made on the scans of the odometry
+  benchmark. A task, a choice of sensors or of labels is a protocol.
+- 'A sample is named by its benchmark and its files: `odometry/00/000000` is the first frame of sequence
+  00, `object/training/000000` the first training image of the object benchmark.'
+- 'The benchmarks are extracted from the same recordings, so the same frame or its neighbor can be in splits
+  of two benchmarks under two ids. A model trained on one benchmark can have seen the test images of another:
+  compare the images, not the ids. The overlap was not measured.'
+- The frames of a sequence are neighbors in time, so the sequence is the cluster. The ids of the other benchmarks
+  do not name their recording; intervals on them need that list first.
+- image_0 and image_1 are the left and the right grayscale camera, image_2 and image_3 the left and the right
+  color camera. Not every benchmark has every sensor.
+- A Velodyne scan is a file of float32 values, four per point (x, y, z, remission), as the development kit
+  of SemanticKITTI reads it. No copy was opened for this card.
+- The raw recordings, the tracking and MOTS benchmarks (21 training and 29 test sequences) and the depth benchmark
+  (over 93 thousand depth maps) are not listed as splits, because their frames were not counted.
+- The share of the samples that have each layer was not counted. The layers state no coverage, and the default
+  of 1.0 that is read for them is not a measured value.
+- The split sizes come from the official pages and the SemanticKITTI paper, read on 2026-12-29, not from
+  a count of the files.

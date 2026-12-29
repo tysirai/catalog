@@ -28,6 +28,7 @@ renamed:
   tysirai/PatchCamelyon-Cls: tysirai/PatchCamelyon
   tysirai/RFMiD-Cls: tysirai/RFMiD
   tysirai/SLAKE-VQA: tysirai/SLAKE
+  tysirai/SemanticKITTI: tysirai/KITTI
   tysirai/UTKFace-Age: tysirai/UTKFace
   tysirai/VQA-RAD-VQA: tysirai/VQA-RAD
   tysirai/VinDr-CXR-Cls: tysirai/VinDr-CXR
