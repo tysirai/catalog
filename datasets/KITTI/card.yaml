@@ -102,6 +102,7 @@ layers:
       28 classes, moving and non-moving objects apart'
     coverage: 0.76
     stored: uint32
+    bits: [0, 15]
   instance_3d:
     level: point
     type: seg.instance
@@ -109,6 +110,7 @@ layers:
       stored value as semantic_3d; an object keeps its id over the whole sequence'
     coverage: 0.76
     stored: uint32
+    bits: [16, 31]
   completion_3d:
     level: voxel
     type: seg.mask
