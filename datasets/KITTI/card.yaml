@@ -1,0 +1,181 @@
+card: dataset-card/2
+name: tysirai/KITTI
+version: v1
+title: KITTI
+tasks:
+- 3d-object-detection
+- object-detection
+- 3d-semantic-segmentation
+- 3d-instance-segmentation
+- 3d-semantic-scene-completion
+- semantic-segmentation
+- instance-segmentation
+- depth-completion
+- monocular-depth-estimation
+- stereo-matching
+- optical-flow-estimation
+- visual-slam
+lineage:
+  paper: 'Geiger, Lenz, Stiller and Urtasun, "Vision meets robotics: The KITTI dataset", The International
+    Journal of Robotics Research 32(11), pp. 1231-1237, 2013, https://doi.org/10.1177/0278364913491297'
+  source: https://www.cvlibs.net/datasets/kitti/
+license:
+  name: CC-BY-NC-SA-3.0
+  url: https://www.cvlibs.net/datasets/kitti/
+  redistribution: allowed
+  commercial: forbidden
+  checked: '2026-12-29'
+acquire:
+  access: request_form
+  source: https://www.cvlibs.net/datasets/kitti/raw_data.php
+  instructions: Log in with your own account and download the parts you need; the raw recordings and each
+    benchmark are separate downloads. The SemanticKITTI labels are at http://www.semantic-kitti.org/dataset.html,
+    without an account.
+governance:
+  status: active
+  access: licensed
+  allowed_uses:
+  - research
+  - no_commercial
+  personal_data:
+  - location
+  - people and vehicles in street images
+samples:
+  id: '{drive}/{frame}'
+  media:
+    image_00: image
+    image_01: image
+    image_02: image
+    image_03: image
+    velodyne: point-cloud
+    velodyne_odometry: point-cloud
+    oxts: time-series
+  cluster:
+    unit: drive
+    pattern: ^([0-9]{4}_[0-9]{2}_[0-9]{2}_drive_[0-9]{4})/
+  arrays:
+    velodyne:
+      shape: [null, 4]
+      stored: float32
+      fields: {x: m, y: m, z: m, reflectance: null}
+    velodyne_odometry:
+      shape: [null, 4]
+      stored: float32
+      fields: {x: m, y: m, z: m, reflectance: null}
+layers:
+  pose:
+    level: sample
+    type: pose.ego
+    scheme: 3x4 rigid transform from the left camera of the frame to that of the first frame of the sequence,
+      from the GPS/IMU with RTK corrections (odometry benchmark, sequences 00 to 10)
+    coverage: 0.76
+  boxes_2d:
+    level: instance
+    type: det.boxes
+    scheme: box of each object in image_02 in pixels, with the class (Car, Van, Truck, Pedestrian, Person_sitting,
+      Cyclist, Tram, Misc), the truncation and the occlusion; DontCare marks regions that were not labeled
+      (object benchmark)
+    coverage: 0.24
+  boxes_3d:
+    level: instance
+    type: det.boxes3d
+    scheme: height, width and length in meters, location in camera coordinates and rotation around the
+      vertical axis of each object seen in image_02 (object benchmark, the same objects as boxes_2d)
+    coverage: 0.24
+  tracklets:
+    level: track
+    type: det.boxes3d
+    scheme: 3D box of fixed size of each object over several frames, in Velodyne coordinates, with the class,
+      the occlusion and the truncation (XML of the raw recordings, not for every drive)
+  semantic_3d:
+    level: point
+    type: seg.mask
+    scheme: 'SemanticKITTI: class of each point of velodyne_odometry, the lower 16 bits of the stored value;
+      28 classes, moving and non-moving objects apart'
+    coverage: 0.76
+    stored: uint32
+  instance_3d:
+    level: point
+    type: seg.instance
+    scheme: 'SemanticKITTI: instance of each point of velodyne_odometry, the upper 16 bits of the same
+      stored value as semantic_3d; an object keeps its id over the whole sequence'
+    coverage: 0.76
+    stored: uint32
+  completion_3d:
+    level: voxel
+    type: seg.mask
+    scheme: 'SemanticKITTI: class of each voxel of the completed scene (uint16, version 1.1), with masks
+      of the invalid and the occluded voxels'
+    coverage: 0.15
+  depth:
+    level: pixel
+    type: depth.map
+    scheme: depth of the pixels of image_02 and image_03 from 11 accumulated laser scans, checked with
+      the stereo pair; uint16 PNG, meters times 256, 0 for no value (depth benchmarks of 2017)
+  disparity:
+    level: pixel
+    type: depth.disparity
+    scheme: disparity of the left image of a stereo pair, for the first and the second pair, from accumulated
+      laser scans and 3D models fitted to moving cars (stereo and scene flow 2015)
+  flow:
+    level: pixel
+    type: flow.map
+    scheme: optical flow from the first to the second left image, from the same source as the disparity
+      (optical flow and scene flow 2015)
+  semantic_2d:
+    level: pixel
+    type: seg.mask
+    scheme: class of each pixel of the images of the 2015 benchmarks, labeled by hand, with the label
+      ids of Cityscapes
+  instance_2d:
+    level: pixel
+    type: seg.instance
+    scheme: class times 256 plus instance of each pixel (uint16 PNG) of the same images as semantic_2d;
+      instance 0 has no instance label
+splits:
+  object_train:
+    size: 7481
+    official: true
+    note: Training set of the object benchmark (2D, 3D and bird's eye view); 141 drives, counted in the
+      official mapping to the raw recordings.
+  semantickitti_train:
+    size: 19130
+    official: true
+    note: Sequences 00 to 07, 09 and 10 of the odometry benchmark, the training sequences of SemanticKITTI.
+  semantickitti_valid:
+    size: 4071
+    official: true
+    note: Sequence 08 of the odometry benchmark, the validation sequence of SemanticKITTI.
+variants: {}
+notes:
+- KITTI-360 is another dataset, with its own recordings and its own card.
+- 'The SemanticKITTI labels were made on the scans of the odometry benchmark, so they are layers of this
+  card. Their license is CC BY-NC-SA 4.0 (http://www.semantic-kitti.org/dataset.html, read on 2026-12-29);
+  the license field above is that of the KITTI data.'
+- 'A sample is a frame of a raw recording: `2011_09_26_drive_0005/0000000109` is frame 109 of 2011_09_26_drive_0005_sync.
+  The benchmarks number their frames again; the official mappings in their development kits give the
+  recording and the frame.'
+- 'Object benchmark: the line of train_mapping.txt for an image is the number at its place in train_rand.txt;
+  both count from 1. Image 000000 is line 7282, drive 2011_09_28_drive_0106, frame 48.'
+- 'Odometry benchmark, sequence and drive: 00 2011_10_03_drive_0027, 01 2011_10_03_drive_0042, 02 2011_10_03_drive_0034,
+  03 2011_09_26_drive_0067, 04 2011_09_30_drive_0016, 05 2011_09_30_drive_0018, 06 2011_09_30_drive_0020,
+  07 2011_09_30_drive_0027, 08 2011_09_30_drive_0028, 09 2011_09_30_drive_0033, 10 2011_09_30_drive_0034.
+  Frame 0 of a sequence is frame 0 of its drive, but for sequence 08, which starts at frame 1100.'
+- object_train and the sequences 00 to 10 have no frame and no drive in common, counted in the two official
+  mappings on 2026-12-29.
+- velodyne is the scan of the raw recordings, distorted by the motion of the car during the turn of the
+  scanner. velodyne_odometry is the scan of the odometry benchmark, corrected for this motion. The development
+  kit of the object benchmark does not say which of the two its scans are.
+- 'The splits have 30,682 samples. The coverage of pose, boxes_2d, boxes_3d, semantic_3d, instance_3d
+  and completion_3d is counted on them: 23,201 label files of points and 4,649 of voxels in the official
+  archives. The other layers state no coverage, and the default of 1.0 that is read for them is not
+  a measured value.'
+- 'The test sets are not splits here: their labels are withheld, and no official mapping gives the recordings
+  of their frames, so an overlap with the raw recordings cannot be seen. The object benchmark has 7,518
+  test images, the odometry benchmark 20,351 test scans (sequences 11 to 21).'
+- Of the 200 training images of the 2015 benchmarks (stereo, flow, semantics), the official mapping names
+  the recording of 142, and 93 of these are also in object_train.
+- The depth benchmarks have over 93 thousand depth maps on the raw recordings, by their official page; their
+  frames were not counted, so their train and validation parts are not splits here.
+- 'Left out until a pack needs them: the road benchmark, stereo and flow 2012, multi-object tracking,
+  and the pixel labels of the tracking sequences (MOTS and STEP).'

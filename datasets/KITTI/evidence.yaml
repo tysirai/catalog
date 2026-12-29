@@ -1,0 +1,13 @@
+evidence: evidence/1
+card: tysirai/KITTI@v1
+licenses:
+- of: data
+  kind: web_page
+  url: https://www.cvlibs.net/datasets/kitti/
+  checked: 2026-12-29
+  sha256: 828a0add3e07f8ae9156ec73bde2ebaa4db0a637ad36e000cf01670b717bcd2a
+- of: data
+  kind: web_page
+  url: http://www.semantic-kitti.org/dataset.html
+  checked: 2026-12-29
+  sha256: 1c9b2bd1758bd3b29bbe8b77c66a6c81a97f9c7d33fb887ba2ad95ad7d6e8b4f
