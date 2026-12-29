@@ -49,6 +49,22 @@ samples:
   cluster:
     unit: drive
     pattern: ^([0-9]{4})/
+  arrays:
+    velodyne:
+      shape: [null, 4]
+      stored: float32
+      fields: {x: m, y: m, z: m, reflectance: null}
+      sensor:
+        beams: [2, 1.67, 1.33, 1, 0.67, 0.33, 0, -0.33, -0.67, -1, -1.33, -1.67, -2, -2.33, -2.67,
+          -3, -3.33, -3.66, -4, -4.33, -4.66, -5, -5.33, -5.66, -6, -6.33, -6.66, -7, -7.33,
+          -7.66, -8, -8.33, -8.83, -9.33, -9.83, -10.33, -10.83, -11.33, -11.83, -12.33,
+          -12.83, -13.33, -13.83, -14.33, -14.83, -15.33, -15.83, -16.33, -16.83, -17.33,
+          -17.83, -18.33, -18.83, -19.33, -19.83, -20.33, -20.83, -21.33, -21.83, -22.33,
+          -22.83, -23.33, -23.83, -24.33]
+        rows: nearest
+        columns: 2083
+        azimuth: [180, -180]
+        range: [0.9, 120]
 layers:
   pose:
     level: sample
@@ -113,6 +129,12 @@ notes:
   2026-12-28.'
 - image_00 and image_01 exist rectified (data_rect, the images that have the 2D labels) and unrectified
   (data_rgb).
+- 'sensor: a Velodyne HDL-64E with 26.8 degrees of vertical field of view (paper), x forward, y left and
+  z up (documentation page). The beam angles, the range and the 2,083 columns are the nominal ones of
+  the HDL-64E S2 manual for 10 Hz, not measured on the scans. The version of the scanner and its rate are
+  not stated by the dataset: S2 is taken from the field of view, and 10 Hz is assumed. The rows are
+  therefore approximate, as in the card of KITTI: a point often gets the row of another beam, at any distance.
+  Do not compare results that depend on the exact row until the angles are measured on the scans.'
 - The SICK scans have a higher rate and their own index, so they do not match a frame by number; use their
   timestamps.
 - A raw Velodyne scan is a file of float32 values, four per point (x, y, z, reflectance), seen in an official
