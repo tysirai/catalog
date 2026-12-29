@@ -227,9 +227,11 @@ notes:
   1 mm. The calibration file of an S2 on the KITTI site has the same angles within 0.004 degrees, so
   it is of this scanner. The 2,149 columns are 360 degrees divided by the mean step of 0.1675 degrees between
   two points of a beam. The range (0.9 to 120 m) is that of the HDL-64E S2 manual.'
-- 'sensor, limits: measured on one of the five recording days. The scans of the odometry benchmark (velodyne_odometry)
-  have the same scanner but are corrected for the motion of the car, and the rows were not checked
-  on them. One of the 185 scans has only 49 beams, so do not take the row from the order of the points.
+- 'sensor, limits: the values were checked on all five recording days, with every scan of 2011_09_26_drive_0001
+  and 0002, 2011_09_28_drive_0171, 2011_09_29_drive_0026, 2011_09_30_drive_0016 and 2011_10_03_drive_0047
+  (1,487 scans): over 99.99 percent of the points get the row of their own beam. One scan has only 49 beams
+  and was left out, so do not take the row from the order of the points. The scans of the odometry benchmark
+  (velodyne_odometry) have the same scanner but are corrected for the motion of the car; they were not tested.
   A turn starts forward, so the first and the last points of a scan meet in the middle of the image.'
 - The depth benchmarks have over 93 thousand depth maps on the raw recordings, by their official page; their
   frames were not counted, so their train and validation parts are not splits here.
