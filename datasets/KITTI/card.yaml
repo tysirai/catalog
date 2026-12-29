@@ -59,10 +59,22 @@ samples:
       shape: [null, 4]
       stored: float32
       fields: {x: m, y: m, z: m, reflectance: null}
+      sensor: &hdl64
+        beams: [2, 1.67, 1.33, 1, 0.67, 0.33, 0, -0.33, -0.67, -1, -1.33, -1.67, -2, -2.33, -2.67,
+          -3, -3.33, -3.66, -4, -4.33, -4.66, -5, -5.33, -5.66, -6, -6.33, -6.66, -7, -7.33,
+          -7.66, -8, -8.33, -8.83, -9.33, -9.83, -10.33, -10.83, -11.33, -11.83, -12.33,
+          -12.83, -13.33, -13.83, -14.33, -14.83, -15.33, -15.83, -16.33, -16.83, -17.33,
+          -17.83, -18.33, -18.83, -19.33, -19.83, -20.33, -20.83, -21.33, -21.83, -22.33,
+          -22.83, -23.33, -23.83, -24.33]
+        rows: nearest
+        columns: 2083
+        azimuth: [180, -180]
+        range: [0.9, 120]
     velodyne_odometry:
       shape: [null, 4]
       stored: float32
       fields: {x: m, y: m, z: m, reflectance: null}
+      sensor: *hdl64
 layers:
   pose:
     level: sample
@@ -201,5 +213,17 @@ notes:
   on another.'
 - Of the 200 training images of the 2015 benchmarks (stereo, flow, semantics), the official mapping names
   the recording of 142, and 93 of these are also in object_train.
+- 'sensor: a Velodyne HDL-64E at 10 Hz with x forward, y left and z up (paper of 2013). The beam angles
+  are the nominal ones of the HDL-64E S2 manual (32 from 2 to -8.33 degrees in steps of 1/3, 32 from -8.83
+  to -24.33 in steps of 1/2), not measured on the scans. That the scanner is an S2 is taken from its 26.8
+  degrees of vertical field of view. A calibration file of an S2 on the KITTI site differs from these angles
+  by up to 0.68 degrees; the site does not say that it belongs to the recordings. The range (0.9 to 120
+  m) and the 2,083 points of a beam per turn at 10 Hz are of the same manual; the paper gives an angular
+  resolution of 0.09 degrees, which would be more columns.'
+- 'sensor, limits: the lasers do not start at one point, and their heights are not published for this scanner,
+  so `heights` is not given. The rows are therefore approximate: simulated with the angles and heights
+  of the calibration file above, more than half of the points get the row of another beam, by one row
+  at 50 m and up to four rows at 3 m, and 3 to 7 of the 64 rows stay empty. Do not compare results that
+  depend on the exact row until the angles are measured on the scans.'
 - The depth benchmarks have over 93 thousand depth maps on the raw recordings, by their official page; their
   frames were not counted, so their train and validation parts are not splits here.

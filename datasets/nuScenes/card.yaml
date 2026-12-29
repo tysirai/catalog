@@ -55,6 +55,14 @@ samples:
       shape: [null, 5]
       stored: float32
       fields: {x: m, y: m, z: m, intensity: null, ring: null}
+      sensor:
+        beams: [10.67, 9.33, 8, 6.67, 5.33, 4, 2.67, 1.33, 0, -1.33, -2.67, -4, -5.33, -6.67, -8,
+          -9.33, -10.67, -12, -13.33, -14.67, -16, -17.33, -18.67, -20, -21.33, -22.67, -24,
+          -25.33, -26.67, -28, -29.33, -30.67]
+        rows: nearest
+        columns: 1085
+        azimuth: [180, -180]
+        range: [0, 70]
 layers:
   pose:
     level: sample
@@ -108,6 +116,13 @@ notes:
 - Several scenes can come from one drive (log), so two scenes can show the same place.
 - 'A scan is a `.bin` file of float32 values, five per point: x, y, z, intensity and ring index. The scans
   are corrected for the motion of the vehicle.'
+- 'sensor: a Velodyne HDL-32E ("nuScenes Revisited"). The beam angles are the nominal ones of its manual
+  (63-9113, Table 9-2), not measured on the scans. The 1,085 columns are a turn of 50 ms (20 Hz, paper)
+  divided by the 46.08 microseconds of a firing cycle (manual). The largest range is that of the paper;
+  no smallest range was found, so it is 0.'
+- 'sensor, limits: the row is that of the nearest beam and not of the ring index, because no official text
+  was found that says which end ring 0 has. The middle of the image is the x axis of the lidar frame;
+  its direction in the car was not checked.'
 - The coverage of the boxes and of the point labels is the share of train and val in the three splits,
   since the test labels are withheld; it was not counted per keyframe.
 - The maps belong to a place and not to a frame, so they are not a medium of the samples.

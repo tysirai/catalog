@@ -51,14 +51,46 @@ samples:
     unit: segment
     pattern: ^([^/]+)/
   arrays:
-    lidar_top: &range_image
+    lidar_top:
       shape: [2, null, null, 4]
       stored: float32
-      fields: {range: m, intensity: null, elongation: null, no_label_zone: null}
-    lidar_front: *range_image
-    lidar_side_left: *range_image
-    lidar_side_right: *range_image
-    lidar_rear: *range_image
+      fields: &range_image {range: m, intensity: null, elongation: null, no_label_zone: null}
+      sensor:
+        columns: 2650
+        range: [0, 75]
+        per_sample: {beams: lidar_top_beams, azimuth: lidar_top_azimuth, pose: lidar_top_pose}
+    lidar_front:
+      shape: [2, null, null, 4]
+      stored: float32
+      fields: *range_image
+      sensor:
+        columns: 600
+        range: [0, 20]
+        per_sample: {beams: lidar_front_beams, azimuth: lidar_front_azimuth, pose: lidar_front_pose}
+    lidar_side_left:
+      shape: [2, null, null, 4]
+      stored: float32
+      fields: *range_image
+      sensor:
+        columns: 600
+        range: [0, 20]
+        per_sample: {beams: lidar_side_left_beams, azimuth: lidar_side_left_azimuth, pose: lidar_side_left_pose}
+    lidar_side_right:
+      shape: [2, null, null, 4]
+      stored: float32
+      fields: *range_image
+      sensor:
+        columns: 600
+        range: [0, 20]
+        per_sample: {beams: lidar_side_right_beams, azimuth: lidar_side_right_azimuth, pose: lidar_side_right_pose}
+    lidar_rear:
+      shape: [2, null, null, 4]
+      stored: float32
+      fields: *range_image
+      sensor:
+        columns: 600
+        range: [0, 20]
+        per_sample: {beams: lidar_rear_beams, azimuth: lidar_rear_azimuth, pose: lidar_rear_pose}
 layers:
   pose:
     level: sample
@@ -127,6 +159,14 @@ notes:
   each direction, and four values (range, intensity, elongation, and whether the pixel is in a zone without
   labels). The files are compressed protocol buffers. The arrays above, with the two returns on the first
   axis, are the form that a maker of TysirAI will write.'
+- 'sensor: the beam angles and the pose are in the calibration of each lidar in a segment, so each sample
+  gives them. With only a smallest and a largest angle these are the outer borders of the rows (official
+  toolkit). The azimuth of a sample is [180 - yaw, -180 - yaw] in degrees, with the yaw of the pose, so
+  that the middle of the image is the front of the car (paper, Section 3.4, and toolkit). The images have
+  64 x 2,650 pixels for lidar_top and 200 x 600 for the others (tests of the official toolkit). The largest
+  range is that of Table 2 of the paper; no smallest range is given, so it is 0.'
+- 'sensor, limits: each pixel of lidar_top has its own pose of the car, which this description does not
+  have, so points made from it are not corrected for the motion.'
 - The layers state no coverage, because it was not counted. The default of 1.0 that is read for them is
   not a measured value.
 - The Motion and the End-to-End Driving datasets of Waymo are other datasets. The road map belongs to a
