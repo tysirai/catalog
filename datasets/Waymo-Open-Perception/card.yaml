@@ -1,0 +1,133 @@
+card: dataset-card/2
+name: tysirai/Waymo-Open-Perception
+version: v1
+title: Waymo Open Dataset, Perception
+tasks:
+- 3d-object-detection
+- object-detection
+- 3d-semantic-segmentation
+- 3d-instance-segmentation
+- semantic-segmentation
+- instance-segmentation
+lineage:
+  paper: 'Sun et al., "Scalability in Perception for Autonomous Driving: Waymo Open Dataset", CVPR 2020,
+    pp. 2443-2451, https://doi.org/10.1109/CVPR42600.2020.00252'
+  source: https://waymo.com/open/
+license:
+  name: Waymo Dataset License Agreement for Non-Commercial Use (March 2025)
+  url: https://waymo.com/open/terms/
+  redistribution: forbidden
+  commercial: forbidden
+  checked: '2026-12-29'
+acquire:
+  access: license_agreement
+  source: https://waymo.com/open/download/
+  instructions: Sign in with your own Google account and accept the license agreement, then download the
+    segments of the Perception dataset.
+governance:
+  status: active
+  access: licensed
+  allowed_uses:
+  - research
+  - no_commercial
+  - no_redistribution
+  personal_data:
+  - location
+  - people and vehicles in street images
+samples:
+  id: '{segment}/{timestamp_micros}'
+  media:
+    camera_front: image
+    camera_front_left: image
+    camera_front_right: image
+    camera_side_left: image
+    camera_side_right: image
+    lidar_top: array
+    lidar_front: array
+    lidar_side_left: array
+    lidar_side_right: array
+    lidar_rear: array
+  cluster:
+    unit: segment
+    pattern: ^([^/]+)/
+  arrays:
+    lidar_top: &range_image
+      shape: [2, null, null, 4]
+      stored: float32
+      fields: {range: m, intensity: null, elongation: null, no_label_zone: null}
+    lidar_front: *range_image
+    lidar_side_left: *range_image
+    lidar_side_right: *range_image
+    lidar_rear: *range_image
+layers:
+  pose:
+    level: sample
+    type: pose.ego
+    scheme: 4x4 transform from the vehicle to the global frame, near the middle of the frame
+  boxes_3d:
+    level: track
+    type: det.boxes3d
+    scheme: center, length, width, height and heading of each object in the vehicle frame, for vehicles,
+      pedestrians, cyclists and signs, with two levels of difficulty; an object keeps its id over the
+      segment
+  boxes_2d:
+    level: track
+    type: det.boxes
+    scheme: box of each vehicle, pedestrian and cyclist in the camera images, labeled apart from the 3D
+      boxes, with its id; not for every segment
+  semantic_3d:
+    level: point
+    type: seg.mask
+    scheme: class of each pixel of the range images of lidar_top, 23 classes, with an instance id; only
+      for a part of the frames
+  panoptic_2d:
+    level: pixel
+    type: seg.instance
+    scheme: class times a divisor plus instance of each pixel (uint16 PNG), 28 classes; for about 100 thousand
+      camera images
+  keypoints_2d:
+    level: instance
+    type: keypoints.2d
+    scheme: 14 points from the nose to the ankles of pedestrians and cyclists in the camera images; for
+      about 200 thousand object frames
+  keypoints_3d:
+    level: instance
+    type: keypoints.3d
+    scheme: 14 points from the nose to the ankles of pedestrians and cyclists in the lidar data; for about
+      10 thousand object frames
+  flow_3d:
+    level: point
+    type: flow.points
+    scheme: velocity of each point in x, y and z and its class, in the range images; -1 for a point without
+      a flow label
+splits:
+  train:
+    size: 158361
+    official: true
+    note: 798 segments. Size from the papers arXiv 1912.13192 and 2207.12654, not counted by us.
+  val:
+    size: 40077
+    official: true
+    note: 202 segments. Size from the papers arXiv 1912.13192 and 2207.12654, not counted by us.
+variants: {}
+notes:
+- 'Trained models are covered by the license: a model trained on this dataset may be published only for
+  non-commercial use, with a notice that it is under this agreement, the attribution that the agreement
+  asks for, and a copy of the agreement. It may not be used to operate a vehicle or in a production system.'
+- Copies of the data may be given only to people who have registered and accepted the agreement. The agreement
+  says nothing about a list of file names.
+- The dataset paper gives the segments of each split, not the frames. The frames of train and val are from
+  two papers by other authors, which agree; other versions of the dataset can have other numbers.
+- 'The paper describes 1,150 segments: 798 for training, 202 for validation and 150 for testing. The official
+  page (read on 2026-12-29) gives 2,030 segments and 390,000 frames for the current release. The test
+  segments, whose labels are withheld, and the added segments are not splits here, because their frames
+  were not found.'
+- A sample is a frame of a segment at 10 Hz. A segment is 20 seconds of driving, so its frames are not independent.
+- 'A scan is a range image for each lidar and each of its two returns: a row for each beam, a column for
+  each direction, and four values (range, intensity, elongation, and whether the pixel is in a zone without
+  labels). The files are compressed protocol buffers. The arrays above, with the two returns on the first
+  axis, are the form that a maker of TysirAI will write.'
+- The layers state no coverage, because it was not counted. The default of 1.0 that is read for them is
+  not a measured value.
+- The Motion and the End-to-End Driving datasets of Waymo are other datasets. The road map belongs to a
+  segment and is not a medium of the samples.

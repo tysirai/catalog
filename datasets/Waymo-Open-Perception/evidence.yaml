@@ -1,0 +1,8 @@
+evidence: evidence/1
+card: tysirai/Waymo-Open-Perception@v1
+licenses:
+- of: data
+  kind: web_page
+  url: https://waymo.com/open/terms/
+  checked: 2026-12-29
+  sha256: c4bf3cf37ce0228c265ef54193d43a5bcc523d3a735adddd5f1e1b84a7c58f8f
