@@ -5,6 +5,7 @@ title: KITTI
 tasks:
 - 3d-object-detection
 - object-detection
+- object-tracking
 - 3d-semantic-segmentation
 - 3d-instance-segmentation
 - 3d-semantic-scene-completion
@@ -69,6 +70,13 @@ layers:
     scheme: 3x4 rigid transform from the left camera of the frame to that of the first frame of the sequence,
       from the GPS/IMU with RTK corrections (odometry benchmark, sequences 00 to 10)
     coverage: 0.76
+  pose_suma:
+    level: sample
+    type: pose.ego
+    scheme: 'SemanticKITTI: pose of the scan that was used for the annotation, estimated from the scans
+      by the surfel-based SLAM SuMa (poses.txt, sequences 00 to 21); an estimate, not the ground truth
+      of the odometry benchmark'
+    coverage: 0.76
   boxes_2d:
     level: instance
     type: det.boxes
@@ -112,16 +120,25 @@ layers:
     type: depth.map
     scheme: depth of the pixels of image_02 and image_03 from 11 accumulated laser scans, checked with
       the stereo pair; uint16 PNG, meters times 256, 0 for no value (depth benchmarks of 2017)
+  road:
+    level: pixel
+    type: seg.mask
+    scheme: road area, and the lane of the vehicle for the images of the category um (urban marked), labeled
+      by hand (road benchmark of 2013)
+  instance_tracks_2d:
+    level: pixel
+    type: seg.instance
+    scheme: mask of each object in the images of the tracking benchmark, with its track (MOTS)
   disparity:
     level: pixel
     type: depth.disparity
-    scheme: disparity of the left image of a stereo pair, for the first and the second pair, from accumulated
-      laser scans and 3D models fitted to moving cars (stereo and scene flow 2015)
+    scheme: disparity of the left image of a stereo pair (stereo 2012 and 2015); in 2015 for the first and
+      the second pair, from accumulated laser scans and 3D models fitted to moving cars
   flow:
     level: pixel
     type: flow.map
     scheme: optical flow from the first to the second left image, from the same source as the disparity
-      (optical flow and scene flow 2015)
+      (optical flow 2012 and 2015)
   semantic_2d:
     level: pixel
     type: seg.mask
@@ -166,16 +183,21 @@ notes:
 - velodyne is the scan of the raw recordings, distorted by the motion of the car during the turn of the
   scanner. velodyne_odometry is the scan of the odometry benchmark, corrected for this motion. The development
   kit of the object benchmark does not say which of the two its scans are.
-- 'The splits have 30,682 samples. The coverage of pose, boxes_2d, boxes_3d, semantic_3d, instance_3d
+- 'The splits have 30,682 samples. The coverage of pose, pose_suma, boxes_2d, boxes_3d, semantic_3d, instance_3d
   and completion_3d is counted on them: 23,201 label files of points and 4,649 of voxels in the official
   archives. The other layers state no coverage, and the default of 1.0 that is read for them is not
   a measured value.'
 - 'The test sets are not splits here: their labels are withheld, and no official mapping gives the recordings
-  of their frames, so an overlap with the raw recordings cannot be seen. The object benchmark has 7,518
-  test images, the odometry benchmark 20,351 test scans (sequences 11 to 21).'
+  of their frames, so an overlap with the raw recordings cannot be seen. Their official sizes
+  are 7,518 images (object), 20,351 scans (odometry, sequences 11 to 21), 200 scenes (stereo, flow and
+  semantics of 2015), 195 image pairs (stereo and flow 2012), 290 images (road) and 29 sequences (tracking
+  and MOTS).'
+- 'The training sets of three more benchmarks are not splits, because the recordings of their frames were
+  not read: stereo and flow 2012 (194 image pairs), road (289 images; the official mapping needs an account)
+  and tracking and MOTS (21 sequences). Their frames can also be in object_train or in an odometry sequence;
+  this overlap was not measured, so compare the images before a model that was trained on one is evaluated
+  on another.'
 - Of the 200 training images of the 2015 benchmarks (stereo, flow, semantics), the official mapping names
   the recording of 142, and 93 of these are also in object_train.
 - The depth benchmarks have over 93 thousand depth maps on the raw recordings, by their official page; their
   frames were not counted, so their train and validation parts are not splits here.
-- 'Left out until a pack needs them: the road benchmark, stereo and flow 2012, multi-object tracking,
-  and the pixel labels of the tracking sequences (MOTS and STEP).'
