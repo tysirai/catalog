@@ -1,0 +1,8 @@
+evidence: evidence/1
+card: tysirai/nuScenes@v1
+licenses:
+- of: data
+  kind: web_page
+  url: https://www.nuscenes.org/terms-of-use
+  checked: 2026-12-29
+  sha256: 45b5c3f98a5e81cca3754a1c7476ed979fd0ae234bc61befa5f58376fa4e425f

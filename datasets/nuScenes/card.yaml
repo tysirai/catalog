@@ -1,0 +1,115 @@
+card: dataset-card/2
+name: tysirai/nuScenes
+version: v1
+title: nuScenes
+tasks:
+- 3d-object-detection
+- 3d-semantic-segmentation
+- 3d-instance-segmentation
+lineage:
+  paper: 'Caesar, Bankiti, Lang, Vora, Liong, Xu, Krishnan, Pan, Baldan and Beijbom, "nuScenes: A Multimodal
+    Dataset for Autonomous Driving", CVPR 2020, pp. 11618-11628, https://doi.org/10.1109/CVPR42600.2020.01164'
+  source: https://www.nuscenes.org/nuscenes
+license:
+  name: CC-BY-NC-SA-4.0
+  url: https://www.nuscenes.org/terms-of-use
+  redistribution: allowed
+  commercial: forbidden
+  checked: '2026-12-29'
+acquire:
+  access: license_agreement
+  source: https://www.nuscenes.org/nuscenes#download
+  instructions: Create your own account and agree to the Terms of Use, then download the parts you need;
+    the metadata, the sensor files, nuScenes-lidarseg, Panoptic nuScenes, the maps and the CAN bus data
+    are separate.
+governance:
+  status: active
+  access: licensed
+  allowed_uses:
+  - research
+  - no_commercial
+  personal_data:
+  - location
+  - people and vehicles in street images, faces and license plates blurred by the authors
+samples:
+  id: '{scene}/{sample_token}'
+  media:
+    cam_front: image
+    cam_front_left: image
+    cam_front_right: image
+    cam_back: image
+    cam_back_left: image
+    cam_back_right: image
+    lidar_top: point-cloud
+    radar_front: point-cloud
+    radar_front_left: point-cloud
+    radar_front_right: point-cloud
+    radar_back_left: point-cloud
+    radar_back_right: point-cloud
+    can_bus: time-series
+  cluster:
+    unit: scene
+    pattern: ^(scene-[0-9]{4})/
+  arrays:
+    lidar_top:
+      shape: [null, 5]
+      stored: float32
+      fields: {x: m, y: m, z: m, intensity: null, ring: null}
+layers:
+  pose:
+    level: sample
+    type: pose.ego
+    scheme: position (z is always 0) and orientation of the vehicle in the global frame of the map, from
+      a localization on a lidar map (ego_pose)
+  boxes_3d:
+    level: track
+    type: det.boxes3d
+    scheme: center, width, length, height and orientation of each object in the global frame, 23 classes,
+      with attributes, visibility and the number of lidar and radar points; an object keeps its instance
+      over the scene
+    coverage: 0.85
+  semantic_3d:
+    level: point
+    type: seg.mask
+    scheme: 'nuScenes-lidarseg: class of each point of lidar_top, 32 classes'
+    coverage: 0.85
+    stored: uint8
+  panoptic_3d:
+    level: point
+    type: seg.instance
+    scheme: 'Panoptic nuScenes: class times 1000 plus instance of each point of lidar_top (uint16 in an
+      .npz file); instance 0 for the background classes'
+    coverage: 0.85
+splits:
+  train:
+    size: 28130
+    official: true
+    note: 700 scenes. Size from the paper "nuScenes Revisited" (arXiv 2512.02448), not counted by us.
+  val:
+    size: 6019
+    official: true
+    note: 150 scenes. Size from the paper "nuScenes Revisited" (arXiv 2512.02448), not counted by us.
+  test:
+    size: 6008
+    official: true
+    note: 150 scenes, sensor data only, the labels are withheld. Size from the paper "nuScenes Revisited"
+      (arXiv 2512.02448), not counted by us.
+variants: {}
+notes:
+- 'A sample is a keyframe at 2 Hz, the `sample` of the official tables: its scene name and its token. The
+  frames between the keyframes (sweeps) have no labels and are not samples.'
+- The sizes of the splits are those that members of the nuScenes team give in "nuScenes Revisited"; the
+  first paper gives 40 thousand keyframes in total. The numbers of scenes were counted in the split file
+  of the official development kit on 2026-12-29.
+- 'The mini set repeats scenes of the full dataset: of the 8 scenes of mini_train, scene-0553 and scene-0796
+  are in val and the other 6 in train; the 2 scenes of mini_val (scene-0103, scene-0916) are in val.
+  A model trained on mini_train must not be evaluated on val. The mini sets are not splits here, because
+  their keyframes were not counted.'
+- Several scenes can come from one drive (log), so two scenes can show the same place.
+- 'A scan is a `.bin` file of float32 values, five per point: x, y, z, intensity and ring index. The scans
+  are corrected for the motion of the vehicle.'
+- The coverage of the boxes and of the point labels is the share of train and val in the three splits,
+  since the test labels are withheld; it was not counted per keyframe.
+- The maps belong to a place and not to a frame, so they are not a medium of the samples.
+- 'The Terms of Use (last updated on 16 November 2021) add their own terms to CC BY-NC-SA 4.0, and these
+  prevail in a conflict. Commercial use needs a paid license. nuImages and nuPlan are other datasets.'
