@@ -23,6 +23,7 @@ import tysirai.packs.seg  # noqa: E402,F401
 import tysirai.packs.str  # noqa: E402,F401
 from tysirai.catalog.benchmarks import Benchmark  # noqa: E402
 from tysirai.catalog.cards import load_catalog  # noqa: E402
+from tysirai.catalog.checks import load_checks, mark, variant_hash  # noqa: E402
 from tysirai.catalog.evidence import load_evidence  # noqa: E402
 from tysirai.catalog.names import load_names  # noqa: E402
 from tysirai.eval.protocol import Protocol  # noqa: E402
@@ -99,6 +100,11 @@ try:
     evidence = load_evidence(root)
 except ValueError as exc:
     problems += str(exc).splitlines()
+checks: dict = {}
+try:
+    checks = load_checks(root)
+except ValueError as exc:
+    problems += str(exc).splitlines()
 
 
 def listed(file: str, key: str, required: tuple[str, ...]) -> list[dict]:
@@ -136,6 +142,14 @@ print(
     f"{len(cards)} cards, {len(benchmarks)} benchmarks, {protocols} protocols, "
     f"{len(tasks)} tasks, {len(modalities)} modalities, {len(evidence)} evidence files"
 )
+checked = {card.name: mark(card, file) for card, file in checks.values()}
+for name, found in checked.items():
+    print(f"{name}: {found}")
+for card, file in checks.values():
+    for c in file.checks:
+        if c.files_sha256 != variant_hash(card.variants[c.variant]):
+            print(f"{card.name}: the check of {c.variant} is out of date, check it again")
+print(f"{len(cards) - len(checked)} datasets have no check.yaml")
 for p in problems:
     print(p)
 sys.exit(1 if problems else 0)
