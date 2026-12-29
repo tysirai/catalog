@@ -133,7 +133,8 @@ notes:
   z up (documentation page). The beam angles, the range and the 2,083 columns are the nominal ones of
   the HDL-64E S2 manual for 10 Hz, not measured on the scans. The version of the scanner and its rate are
   not stated by the dataset: S2 is taken from the field of view, and 10 Hz is assumed. The rows are
-  therefore approximate, as in the card of KITTI: a point often gets the row of another beam, at any distance.
+  therefore approximate: on scans of KITTI, only 6 percent of the points got the row of their own beam
+  with these nominal angles. The measured angles of KITTI were not tried on KITTI-360.
   Do not compare results that depend on the exact row until the angles are measured on the scans.'
 - The SICK scans have a higher rate and their own index, so they do not match a frame by number; use their
   timestamps.

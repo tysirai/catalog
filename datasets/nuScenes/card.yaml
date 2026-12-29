@@ -124,8 +124,8 @@ notes:
 - 'sensor, axes: in the lidar frame x points to the right of the car, y forward and z up (calibration of
   the 10 scenes of the mini set, and the direction of travel). The middle of the image is forward. A scan
   starts near the left side and turns clockwise, seen from above.'
-- 'sensor, range: 24.6 percent of the points of the mini set are closer than 1 m: 4.4 percent have
-  the distance 0, and the others are around the sensor and not above it, probably the car itself. The
+- 'sensor, range: 24.6 percent of the points of the mini set are closer than 1 m: 4.4 percent are
+  closer than 1 cm (none is exactly 0), and the others are around the sensor and not above it, probably the car itself. The
   smallest range of 1 m leaves them out. The paper gives 70 m, but 0.5 percent of the points are farther,
   up to 105.3 m in the mini set, so the largest range is 110 m.'
 - The coverage of the boxes and of the point labels is the share of train and val in the three splits,
