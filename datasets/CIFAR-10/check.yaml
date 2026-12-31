@@ -1,0 +1,71 @@
+check: check/1
+card: tysirai/CIFAR-10@v1
+checks:
+- variant: hub
+  copy_sha256: 8456e4052bc0625d35031136badebea605769a21171f5d6f255c548010285a97
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: 03f420f70dce754656d1567db10456eb16269c83
+  compared_with: original
+  originals:
+  - name: cifar-10-binary.tar.gz
+    url: https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz
+    bytes: 170052171
+    sha256: c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        train: 50000
+        test: 10000
+    loader:
+      image:
+        result: passed
+        compared: 60000
+        missing: 0
+        differ: 0
+    labels:
+      label:
+        result: passed
+        compared: 60000
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run
+  note: The training rows are compared in the order data_batch_4, 3, 2, 5, 1 of the card.
+- variant: release
+  copy_sha256: c444179cefecf7e4a99e71ab251880e680076abc7eaa663da5a906d7358bc883
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: 03f420f70dce754656d1567db10456eb16269c83
+  compared_with: original
+  originals:
+  - name: cifar-10-binary.tar.gz
+    url: https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz
+    bytes: 170052171
+    sha256: c4a38c50a1bc5f3a1c5537f2155ab9d68f9f25eb1ed8d9ddda3db29a59bca1dd
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        train: 50000
+        test: 10000
+    loader:
+      image:
+        result: passed
+        compared: 60000
+        missing: 0
+        differ: 0
+    labels:
+      label:
+        result: passed
+        compared: 60000
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run
+  note: The training rows are compared in the order data_batch_4, 3, 2, 5, 1 of the card.
