@@ -151,9 +151,11 @@ try:
 except ValueError as exc:
     problems += str(exc).splitlines()
 checks: dict = {}
+checks_read = True
 try:
     checks = load_checks(root)
 except ValueError as exc:
+    checks_read = False
     problems += str(exc).splitlines()
 
 
@@ -197,9 +199,10 @@ for card, file in checks.values():
     for c in file.checks:
         if c.copy_sha256 != copy_hash(card, c.variant):
             print(f"{card.name}@{card.version}: the check of {c.variant} is out of date")
-checked = {(card.name, card.version) for card, _ in checks.values()}
-without = sum((card.name, card.version) not in checked for card in cards.values())
-print(f"{without} datasets have no check.yaml")
+if checks_read:
+    checked = {(card.name, card.version) for card, _ in checks.values()}
+    without = sum((card.name, card.version) not in checked for card in cards.values())
+    print(f"{without} datasets have no check.yaml")
 for p in problems:
     print(p)
 sys.exit(1 if problems else 0)
