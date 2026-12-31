@@ -60,7 +60,7 @@ layers:
     sensitive: false
   race:
     level: sample
-    type: face.race
+    type: face.ethnicity
     values:
       White: White
       Black: Black
@@ -71,7 +71,7 @@ layers:
       Middle Eastern: Middle Eastern
     scheme: seven groups, column race, chosen by people
     coverage: 1.0
-    sensitive: false
+    sensitive: true
   service_test:
     level: sample
     type: face.subset
