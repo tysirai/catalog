@@ -1,0 +1,23 @@
+# UTKFace: the 5 test sets of Paplham and Franc. Shared by the protocols of UTKFace, so it is outside the card folder.
+benchmark: benchmark/2
+name: age/utkface-5splits
+version: v1
+title: UTKFace, test folders of the 5 splits of Paplham and Franc
+dataset: tysirai/UTKFace@v2
+defined_by: Paplham and Franc, CVPR 2024; the split files at github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases, commit 9be639bc
+kind: official
+parts:                   # which image is in which folder
+  file: utkface-folders.tsv.gz
+  sha256: 8ee596603c1ac5f32ea6f827a7eb177b0bd4006b40b899b14ffdd01a06edc8fb
+  sizes: {folder0: 2411, folder1: 2411, folder2: 2411, folder3: 2411, folder4: 2411, folder5: 2411, folder6: 2411, folder7: 2410, folder8: 2410, folder9: 2410}
+folds:
+- {test: [folder8, folder9]}
+- {test: [folder0, folder1]}
+- {test: [folder2, folder3]}
+- {test: [folder3, folder4]}
+- {test: [folder4, folder5]}
+notes:
+- The folders have 24,107 of the 24,108 images of the release. The other one has a wrong file name.
+- Folds 2 and 3 share folder 3, and folders 6 and 7 are never tested, as in the README of the split repository. So the scores can be averaged, but not pooled.
+- The train and validation folders of each fold are not in the catalog today, so this file has only the test parts.
+- The dataset has no identities, so a person can be in several folders.

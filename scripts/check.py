@@ -24,7 +24,7 @@ import tysirai.packs.age  # noqa: E402,F401  (the tags of the packs)
 import tysirai.packs.seg  # noqa: E402,F401
 import tysirai.packs.str  # noqa: E402,F401
 from tysirai.catalog.benchmarks import Benchmark  # noqa: E402
-from tysirai.catalog.cards import load_catalog  # noqa: E402
+from tysirai.catalog.cards import earlier_cards, load_catalog  # noqa: E402
 from tysirai.catalog.evidence import load_evidence  # noqa: E402
 from tysirai.catalog.names import load_names  # noqa: E402
 from tysirai.catalog.protocols import dataset_entries, read_benchmark  # noqa: E402
@@ -35,6 +35,8 @@ from tysirai.runs.leaderboard.spec import load_board  # noqa: E402
 
 problems: list[str] = []
 cards = load_catalog(root / "datasets")
+earlier = earlier_cards(root / "datasets", cards)  # `datasets/<name>/v1/card.yaml`
+versions = {(c.name, c.version): c for c in [*earlier, *cards.values()]}
 
 # Test sets of published boards. A run records the hash of its whole card, and a board refuses runs
 # with different hashes, so these are filled in with the next edition of their board (tysirai#783).
@@ -54,7 +56,11 @@ def placeholders(value: object, field: str = "") -> list[str]:
     return [field] if isinstance(value, str) and CITATION_NEEDED in value else []
 
 
-found = {f"{name}: {field}" for name, c in cards.items() for field in placeholders(c.model_dump())}
+found = {
+    f"{name}: {field}"
+    for (name, _), c in versions.items()
+    for field in placeholders(c.model_dump())
+}
 problems += [f"{f} is {CITATION_NEEDED}" for f in sorted(found - KNOWN_PLACEHOLDERS)]
 problems += [
     f"{f} is filled in: remove it from KNOWN_PLACEHOLDERS"
@@ -73,11 +79,11 @@ for path in benchmarks:
     try:
         head = yaml.safe_load(path.read_text("utf-8"))
         if head.get("benchmark") == "benchmark/2":  # by the codes of the list of its card
-            name = head["dataset"].partition("@")[0]
-            if name not in cards:
+            name, _, version = head["dataset"].partition("@")
+            card = versions.get((name, version))
+            if card is None:
                 problems.append(f"{path.relative_to(root)}: no card {head['dataset']}")
                 continue
-            card = cards[name]
             ref = f"{head['name']}@{head['version']}"
             parts = read_benchmark(Found(card, root / "datasets", True), ref)[1]
             known = frozenset().union(*card.listed.splits.values())
@@ -86,8 +92,8 @@ for path in benchmarks:
             continue
         benchmark = Benchmark.load(path)
         name, _, version = benchmark.dataset.partition("@")
-        card = cards.get(name)
-        if card is None or card.version != version:
+        card = versions.get((name, version))
+        if card is None:
             problems.append(f"{path.relative_to(root)}: no card {benchmark.dataset}")
             continue
         for fold in benchmark.folds:
@@ -177,7 +183,7 @@ for t in tasks:
             problems.append(f"tasks.yaml: {t.get('name')}: {other} is not another listed task")
 protocols = len(list((root / "protocols").glob("*/*.yaml")))
 print(
-    f"{len(cards)} cards, {len(benchmarks)} benchmarks, {protocols + beside} protocols, "
+    f"{len(cards)} cards, {len(earlier)} earlier versions, {len(benchmarks)} benchmarks, {protocols + beside} protocols, "
     f"{len(tasks)} tasks, {len(modalities)} modalities, {len(evidence)} evidence files"
 )
 for p in problems:

@@ -1,0 +1,45 @@
+# The IMDB-Clean protocol of the card v1, and age@v2 on the face of the box.
+protocols: protocols/1
+dataset: tysirai/IMDB-Clean@v2
+
+fields:
+  near:                                  # the face of the box and what is around it
+    from: [image, box]
+    apply: image.crop_box@1
+    settings: {margin: 1.0, largest: 1024}
+    when: each
+  own_face:                              # aligned like `face`, found in that part only
+    from: near
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+  face:
+    from: image
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+
+age@v1:
+  title: Age in years, official test split
+  task: facial-age-estimation
+  old_names: [age/imdb-clean@v1]
+  data: {split: test, missing: drop}
+  inputs: {images: face}
+  target: age
+  prediction: age:years
+  clip: [0, 120]
+  metrics: [mae, cs@5]
+  primary: mae
+  score: {age_groups: [0, 13, 20, 30, 40, 50, 60, 70]}
+  notes:
+    - Images where the prefix finds no face are not scored; their share is reported (no_face).
+    - The largest face of the photo is used, which can be another person. The boxes are not used.
+
+age@v2:
+  extends: age@v1
+  data: {missing: null}
+  inputs: {images: own_face}
+  notes:
+    - The face is looked for around the box only. Where none is found, that part of the photo is scored.

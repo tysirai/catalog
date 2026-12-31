@@ -1,0 +1,8 @@
+# Where things are: main folders and important files only. The complete list is in manifests/.
+files: files/1
+card: tysirai/UTKFace@v2
+archives:
+  - {name: "part{n}.tar.gz", use: extract}
+tree:                # the first pattern that fits is used
+  - {path: "part{n}/{age}_{gender}_{race}_*", field: image, labels: in the name}
+  - {path: "part{n}/{age}_*", field: image, labels: in the name}    # 4 names lack the gender or the race: both are missing

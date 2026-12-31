@@ -1,0 +1,20 @@
+# AgeDB: the 5 test sets of Paplham and Franc. Outside the card folder, like the one of UTKFace.
+benchmark: benchmark/2
+name: age/agedb-5splits
+version: v1
+title: AgeDB, test folders of the 5 subject-exclusive splits of Paplham and Franc
+dataset: tysirai/AgeDB@v2
+defined_by: Paplham and Franc, CVPR 2024; the split files at github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases, commit 9be639bc
+kind: official
+parts:
+  file: agedb-folders.tsv.gz
+  sha256: 8c67faeed6458d132791dae013f5ce2a49a1f574a8e227505a01d03722ec4a0b
+  sizes: {folder0: 1701, folder1: 1721, folder2: 1615, folder3: 1619, folder4: 1626, folder5: 1643, folder6: 1634, folder7: 1596, folder8: 1676, folder9: 1657}
+folds:
+- {test: [folder8, folder9]}
+- {test: [folder0, folder1]}
+- {test: [folder2, folder3]}
+- {test: [folder3, folder4]}
+- {test: [folder4, folder5]}
+notes:
+- Folds 2 and 3 share folder 3, and folders 6 and 7 are never tested, as in the README of the split repository. So the scores can be averaged, but not pooled.
