@@ -1,0 +1,43 @@
+check: check/1
+card: tysirai/CIFAR-100@v1
+checks:
+- variant: hub
+  copy_sha256: 98ddf04b7524dcd2653f7aa3340465e25c6bcdaa50529a23ade01bb49fa14f48
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: e9fd66c097fd53a2c68cd0aee2d86fd04f47cfb5
+  compared_with: original
+  originals:
+  - name: cifar-100-binary.tar.gz
+    url: https://www.cs.toronto.edu/~kriz/cifar-100-binary.tar.gz
+    bytes: 168513733
+    sha256: 58a81ae192c23a4be8b1804d68e518ed807d710a4eb253b1f2a199162a40d8ec
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        train: 50000
+        test: 10000
+    loader:
+      image:
+        result: passed
+        compared: 60000
+        missing: 0
+        differ: 0
+    labels:
+      label:
+        result: failed
+        issue: 84
+        compared: 60000
+        missing: 0
+        differ: 0
+        note: Every label agrees. The copy names class 26 cra, the original crab.
+      superclass:
+        result: passed
+        compared: 60000
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run

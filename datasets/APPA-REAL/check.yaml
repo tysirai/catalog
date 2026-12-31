@@ -1,0 +1,107 @@
+check: check/1
+card: tysirai/APPA-REAL@v2
+checks:
+- variant: files
+  copy_sha256: 691f8a564830541f5ccba522e83628bbd8f8683179918fd97bc82a89ded1955c
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: e9fd66c097fd53a2c68cd0aee2d86fd04f47cfb5
+  compared_with: original
+  originals:
+  - name: appa-real-release.zip
+    url: https://data.chalearnlap.cvc.uab.cat/AppaRealAge/appa-real-release.zip
+    bytes: 885442010
+    sha256: e1c25af4cd36269f69505ad9419fef639bdc92c8fff90280ebad67805553a307
+  - name: allcategories_trainvalidtest_split.zip
+    url: http://sergioescalera.com/wp-content/uploads/2018/06/allcategories_trainvalidtest_split.zip
+    bytes: 32872
+    sha256: 9a5f6e7f064883da8c6f76320baf0c21d88b95d33280f145ed114e706528f52a
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        train: 4113
+        valid: 1500
+        test: 1978
+    loader:
+      image:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      image_face:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+    labels:
+      age:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      apparent:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      apparent_std:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      votes_count:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      votes:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      voter_age:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      voter_gender:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      gender:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      race:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      makeup:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      time:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+      happiness:
+        result: passed
+        compared: 7591
+        missing: 0
+        differ: 0
+    same_moment:
+      result: not_needed
+      note: image_face is cut from the same photo by the authors.
+      compared: 0
+      missing: 0
+      differ: 0
+    by_eye:
+      result: not_run
