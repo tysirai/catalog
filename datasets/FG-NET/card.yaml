@@ -1,9 +1,9 @@
-card: dataset-card/2
+card: dataset-card/3
 name: tysirai/FG-NET
-version: v1
+version: v2
 title: FG-NET Aging Database
 tasks:
-- face/age/real
+- facial-age-estimation
 lineage:
   paper: Panis, Lanitis, Tsapatsoulis and Cootes, "Overview of research on facial ageing using the FG-NET
     ageing database", IET Biometrics 2016, https://doi.org/10.1049/iet-bmt.2014.0053
@@ -37,6 +37,7 @@ layers:
   age:
     level: sample
     type: age.real
+    range: [0, 69]
     scheme: 'age in whole years at the time of the photo; in the file name after the subject number (078A11:
       subject 78, age 11)'
     coverage: 1.0
@@ -47,26 +48,79 @@ layers:
     scheme: subject number, 82 subjects
     coverage: 1.0
     sensitive: false
+  landmarks:
+    level: sample
+    type: face.landmarks68
+    scheme: 68 points of the face as x, y in pixels of the image, from the .pts file of the photo
+    coverage: 1.0
+    sensitive: false
 splits:
   all:
     size: 1002
-    official: false
-    note: Count of the AgeDB paper (Table 2), equal to the images of the split files of Paplham and Franc
-      (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases at commit 9be639bc.
-variants:
-  release:
-    format: image-folder
-    labels: age.fg-net
-    columns:
-      image: path
-      age: age
-      identity: identity
-    manifest:
-      path: manifests/release.tsv
-      sha256: 7a1bd60cb3a307a62f179e2d81a0acbf141b6ae9f5bc05123bf25eb8571345c0
+    official: true
+    note: The whole release. Papers test with one subject left out, over the 82 subjects.
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: readable
+  listed: the images and the points; the .dat files are left out, see the notes
+sha256:
+  files.yaml: 121061ad03b7878d7db687c4798bc9f74302dfe3882fd7b47c9a347a48f4dea4
+  manifests/release.tsv.gz: a55dbe4f0d37a2ef6c0de42fa2ffdd43dea91b1be7d4260b42730cc4644a0e02
+same_samples:
+  v1: {}
+alternatives:                     # not from the authors, never used unless asked for; outside the hash of the card
+  same:
+    what: the 1,002 photos of the release in one Parquet file with the columns image and filename
+    url: https://huggingface.co/datasets/34data/v13-fg-net
+    revision: a766daef64e136b42867ab5c9921025658b8dcff
+    by: 34data, not the authors
+    replaces: the photos; the official page is gone
+    same_as_official: true        # every photo has the bytes of the release
+    differs: it has no landmarks, and TysirAI does not read this file as a copy of the dataset
+    license_note: the page names no license
+    archives:
+      data.parquet:
+        url: https://huggingface.co/datasets/34data/v13-fg-net/resolve/a766daef64e136b42867ab5c9921025658b8dcff/data.parquet
+        size: 45275625
+        sha256: 972f5165d60e95fc2fe9fe00e9fdf6a114fa38e9f18a19fc95d6a38feac6e870
+    checked: '2026-12-30'
+  cropped:
+    what: face crops of the 1,002 photos, most of them 112 x 112
+    url: https://huggingface.co/datasets/caojingtian1216/FGNET
+    revision: 8922cf21c88fd3b5e54d9a676ba2d3bc69ad841a
+    by: caojingtian1216, not the authors
+    same_as_official: false
+    differs: 3 of the files are the full photos of the release; the landmarks are not about the crops
+    license_note: the page says CC BY-NC 4.0, but its author does not own the photos
+    archives:
+      jpg.zip:
+        url: https://huggingface.co/datasets/caojingtian1216/FGNET/resolve/8922cf21c88fd3b5e54d9a676ba2d3bc69ad841a/jpg.zip
+        size: 5515552
+        sha256: 507909e75ca5e39a7f832aca265235800560ec0c863a4005378081cb4a252294
+    checked: '2026-12-30'
+    field: image_cropped
+    files:
+      list: manifests/cropped.tsv.gz
+      sha256: 736fb12b81d466a821887fa66af96b25bc451b707ce227d7d88507497b18ca47
+      tree: ["crops/*.JPG"]
+  aligned:
+    what: aligned faces, 224 x 224, with a protocol of 576 pairs for face verification
+    url: https://huggingface.co/datasets/lhx05/fgnet-age30-protocol
+    revision: c65e410fc44f8e6529591eb8c9767750bdfd5487
+    by: lhx05, not the authors
+    same_as_official: false
+    license_note: the page says that the license is unknown
+    checked: '2026-12-30'
 notes:
 - Results on FG-NET use leave-one-person-out over the 82 subjects, a convention of later papers.
-- The file name pattern and the age range 0 to 69 come from secondary sources.
+- 'The names of the files were read on 2026-12-30: 82 subjects and the ages 0 to 69. A letter after the age marks
+  several photos of one subject at one age.'
+- 'The archive also has a .dat file for each photo in Data_files: 796 are empty and 206 have bytes that no
+  document we found explains. They are not a label here.'
+- 'One photo has a point outside of the image.'
+- 'The points are about the stored image. A crop or a resize must change them too.'
 - 'The maintainer''s results labelled crops-2021 were made on face crops of this dataset, following the protocol
   of Bekhouche et al., Expert Systems with Applications 80, 297-310, 2017 (MTCNN of facenet-pytorch, 160 x 160
   crops; dlib CNN detector when MTCNN finds no face; the whole image when neither does). The crops and their

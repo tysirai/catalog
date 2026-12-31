@@ -1,9 +1,9 @@
-card: dataset-card/2
+card: dataset-card/3
 name: tysirai/IMDB-Clean
-version: v1
+version: v2
 title: IMDB-Clean
 tasks:
-- face/age/real
+- facial-age-estimation
 lineage:
   paper: 'Lin, Shen, Wang and Pantic, "FP-Age: Leveraging Face Parsing Attention for Facial Age Estimation
     in the Wild", IEEE Transactions on Image Processing, https://arxiv.org/abs/2106.11145'
@@ -18,8 +18,8 @@ license:
 acquire:
   access: open
   source: https://github.com/yiminglin-ai/imdb-clean
-  instructions: 'Run run_all.sh of the repository: it downloads the IMDB-WIKI images and writes the crops
-    of imdb-clean-1024.'
+  instructions: '`tysirai data download` gets the label files of the authors and the ten archives of IMDB-WIKI (286 GB);
+    `tysirai data extract` writes only the photos of IMDB-Clean. See `alternatives` for small face crops.'
 governance:
   status: active
   access: public
@@ -34,29 +34,103 @@ samples:
   id: '{path}'
   media:
     image: image
+  cluster:
+    unit: subject
+    pattern: '/(nm[0-9]+)_'
 layers:
   age:
     level: sample
     type: age.real
-    scheme: age in years (photo year minus birth year, cleaned), column age of csvs/imdb_<split>_new.csv
+    range: [1, 95]
+    scheme: 'year of the photo minus the year of birth, cleaned by the authors with a clustering of the faces; one year more for 2,127 samples'
     coverage: 1.0
     sensitive: false
   gender:
     level: sample
     type: face.gender
-    scheme: 'column gender: M or F'
+    values: {M: male, F: female}
+    scheme: 'M or F, of the person in IMDb'
     coverage: 1.0
     sensitive: false
   box:
     level: instance
     type: det.boxes
-    scheme: face box x_min, y_min, x_max, y_max
+    range: [-60, 4000]
+    scheme: 'face of the person as x_min, y_min, x_max, y_max in pixels of the photo; it can be outside of the photo'
+    coverage: 1.0
+    sensitive: false
+  head_roll:
+    level: sample
+    type: face.head_roll
+    range: [-90, 90]
+    scheme: 'degrees'
+    coverage: 1.0
+    sensitive: false
+  head_yaw:
+    level: sample
+    type: face.head_yaw
+    range: [-90, 90]
+    scheme: 'degrees, all between -40 and 40'
+    coverage: 1.0
+    sensitive: false
+  head_pitch:
+    level: sample
+    type: face.head_pitch
+    range: [-90, 90]
+    scheme: 'degrees, all between -30 and 30'
     coverage: 1.0
     sensitive: false
   identity:
     level: sample
     type: face.identity
-    scheme: IMDb person id, the first part of the file name
+    scheme: 'number of the person in IMDb, in the file name (7,041 persons)'
+    coverage: 1.0
+    sensitive: false
+  photo:
+    level: sample
+    type: image.source_id
+    scheme: 'number of the photo in IMDb, in the file name; several persons can be on one photo'
+    coverage: 1.0
+    sensitive: false
+  birth:
+    level: sample
+    type: person.birth_date
+    scheme: 'birth date as year-month-day, in the file name; a month or a day of 0 is unknown'
+    coverage: 1.0
+    sensitive: false
+  year:
+    level: sample
+    type: image.year
+    range: [1900, 2020]
+    scheme: 'year of the photo, in the file name'
+    coverage: 1.0
+    sensitive: false
+  crop_box:
+    level: instance
+    type: det.boxes
+    range: [-60, 1100]
+    scheme: 'the box in pixels of the crop of the authors, image.crop_box@1 with margin 1 and largest 1024'
+    coverage: 1.0
+    sensitive: false
+  crop_found_box:
+    level: instance
+    type: det.boxes
+    range: [-60, 1100]
+    scheme: 'face that RetinaFace found in the same crop; it is another face for a few hundred'
+    coverage: 1.0
+    sensitive: false
+  crop_found_score:
+    level: sample
+    type: det.scores
+    range: [0, 1]
+    scheme: 'confidence of RetinaFace'
+    coverage: 1.0
+    sensitive: false
+  crop_points:
+    level: sample
+    type: face.landmarks5
+    range: [-60, 1100]
+    scheme: 'eyes, nose and corners of the mouth in the same crop, from RetinaFace; not checked by a person'
     coverage: 1.0
     sensitive: false
 splits:
@@ -66,10 +140,118 @@ splits:
   valid:
     size: 45972
     official: true
+    note: 5,303 of its persons are in train too.
   test:
     size: 56087
     official: true
-variants: {}
+    note: No person is in train or valid, but 15,306 of the 56,087 samples show another person of a photo that train has too.
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: readable
+  archives:
+    imdb_1024_retinaface_predictions.csv:
+      url: https://raw.githubusercontent.com/yiminglin-ai/imdb-clean/08b455ad7d24ed2906d4c94aad6018c5e0b37ce9/csvs/imdb_1024_retinaface_predictions.csv
+      size: 54299658
+      sha256: 4a7ec0becf30d98592f8d478412b1c1696cadda8b7f802a0ce01397efb8081d3
+    imdb_test_new.csv:
+      url: https://raw.githubusercontent.com/yiminglin-ai/imdb-clean/08b455ad7d24ed2906d4c94aad6018c5e0b37ce9/csvs/imdb_test_new.csv
+      size: 9962122
+      sha256: 24279176790d3aabdc1b79c8dd65778f3c9fd8e1efb7ce52bdfb409355229eee
+    imdb_test_new_1024.csv:
+      url: https://raw.githubusercontent.com/yiminglin-ai/imdb-clean/08b455ad7d24ed2906d4c94aad6018c5e0b37ce9/csvs/imdb_test_new_1024.csv
+      size: 6745576
+      sha256: 8ca2a7b67b9a0905e7fc115be46f23f47cdf7758da45addfbe9d8e2c5030d105
+    imdb_train_new.csv:
+      url: https://raw.githubusercontent.com/yiminglin-ai/imdb-clean/08b455ad7d24ed2906d4c94aad6018c5e0b37ce9/csvs/imdb_train_new.csv
+      size: 32675640
+      sha256: 830998d724175397042720ecc3fbd1823eba4eba0b6424d971df2b8dc8f203c0
+    imdb_train_new_1024.csv:
+      url: https://raw.githubusercontent.com/yiminglin-ai/imdb-clean/08b455ad7d24ed2906d4c94aad6018c5e0b37ce9/csvs/imdb_train_new_1024.csv
+      size: 22130681
+      sha256: 984308987065825f28fd134e8ec4eab08e69bcd3a8ff9d1098e5b842fe3157f2
+    imdb_valid_new.csv:
+      url: https://raw.githubusercontent.com/yiminglin-ai/imdb-clean/08b455ad7d24ed2906d4c94aad6018c5e0b37ce9/csvs/imdb_valid_new.csv
+      size: 8168893
+      sha256: 6b250e6b43d2906bf2227872885e003f17a6746af16052e48e6378d147751242
+    imdb_valid_new_1024.csv:
+      url: https://raw.githubusercontent.com/yiminglin-ai/imdb-clean/08b455ad7d24ed2906d4c94aad6018c5e0b37ce9/csvs/imdb_valid_new_1024.csv
+      size: 5532158
+      sha256: 3e6d3f0870bf82074b40e21da02d5bb0a2fdbbef8aa8b06560d3b8ab2a4ba764
+    imdb_0.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_0.tar
+      size: 28708782080
+      sha256: fb593bdef37685bf9b8bee23a934f0cd0132968a3060697c0d1743b1017a9242
+    imdb_1.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_1.tar
+      size: 27734599680
+      sha256: d79a34efed7d7aa407045991144bc74f74aaa5bab793177d5c9c6af8fddc7106
+    imdb_2.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_2.tar
+      size: 29475174400
+      sha256: 12153910668fdba051172df4c98f59de51c03828ad6f222ee65af5704df4de28
+    imdb_3.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_3.tar
+      size: 30881392640
+      sha256: dda3d23b16530b4d5f43b18dfc2dab40900ff07247076eb47ee12463a46d383c
+    imdb_4.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_4.tar
+      size: 27863429120
+      sha256: 0f9734113c7c6193470be4f798351f659f01b5e2dd11acb4e38931b5251b450a
+    imdb_5.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_5.tar
+      size: 30502092800
+      sha256: 60f034f3f8bf22b2179b55779db09f1264b7cd7e0a3c301e8f8b6b63a41075cb
+    imdb_6.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_6.tar
+      size: 28542679040
+      sha256: d8af3518fc1fdb3f4dcc25fc3b61fce4bca43a50af611cab011e8438ea8e768b
+    imdb_7.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_7.tar
+      size: 28599234560
+      sha256: 74255acb8aa4a1ae4e4b0dc21d3daa01e941bd8b035e37445473b34d80b235ea
+    imdb_8.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_8.tar
+      size: 27647651840
+      sha256: d01382347a3de7ce37e353b5e3425b2e4ede6910e04726ef161ef7eaf9c9fac3
+    imdb_9.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_9.tar
+      size: 25642557440
+      sha256: de75c1d7a01e4b2892448a3e852e4605754b80149e424340e37169a99fdfa450
+sha256:
+  files.yaml: 5f6ae9116c373a74828c0e9cac56f692a2a1b57dc79f44ae2e29d6f3aa910cf6
+  manifests/release.tsv.gz: eb560593b715699b1b8d1b833aac0d267a2d1c005841e866d4854ab6f5446372
+same_samples:
+  v1: {}
+alternatives:                     # not from the authors, never used unless asked for; outside the hash of the card
+  cropped:
+    what: face crops of all samples, 112 x 112 but for 1,490; with them, the archives of photos are not needed
+    url: https://huggingface.co/datasets/caojingtian1216/imdb-clean-1024
+    revision: ee0cc3ee5cdb69d6c1d1d678a4239c1eb41a2e5b
+    by: caojingtian1216, not the authors
+    same_as_official: false
+    differs: the authors give a script for crops of up to 1024 x 1024 and no crops; 1,490 files are such larger crops, not cut to the face; box, crop_box, crop_found_box and crop_points are not about these
+    license_note: the page says CC BY-NC 4.0; follow the IMDB-WIKI terms
+    archives:
+      jpg.zip:
+        url: https://huggingface.co/datasets/caojingtian1216/imdb-clean-1024/resolve/ee0cc3ee5cdb69d6c1d1d678a4239c1eb41a2e5b/jpg.zip
+        size: 1650435398
+        sha256: 3635aff2849885a7c5c64834b18a9c434d6227f22788bbb2739ce06b374ea528
+    checked: '2026-12-30'
+    field: image_cropped
+    files:
+      list: manifests/cropped.tsv.gz
+      sha256: 5a31b50b0ced75ec706c5b5a815b7cd98936244bdd2324f33f6d5cadf346281d
+      tree: ["crops/*/*.jpg"]
+  photos:
+    what: the photos of IMDB-WIKI in Parquet files (546 GB with crops), with the path in the archives of IMDB-WIKI
+    url: https://huggingface.co/datasets/systemk-ai/imdb-wiki
+    revision: e100892ed20a2198d8efaeeceb373bb8de3ae6c4
+    by: systemk-ai, not the authors
+    same_as_official: unknown     # 49 photos of imdb_0.tar were compared, all have the same bytes
+    license_note: the page names no license
+    checked: '2026-12-30'
 notes:
 - Split sizes are the rows of csvs/imdb_<split>_new.csv at commit 08b455ad7d24ed2906d4c94aad6018c5e0b37ce9;
   the paper gives 287,683 images of 7,046 subjects, the three files hold 285,946 rows of 7,041 ids.
@@ -79,3 +261,9 @@ notes:
 - The MIT license covers the annotations only; the images keep the IMDB-WIKI terms, and their copyright
   stays with their owners.
 - The IEEE TIP volume and DOI of the paper were not checked.
+- 'One photo can show several persons of the dataset, each as a sample with its own file and its own box. On such a photo,
+  a detector alone can take the wrong face; the protocol age@v2 cuts the box out first.'
+- 'The crop labels belong to the crop that image.crop_box@1 makes from image and box with the settings margin 1 and largest 1024,
+  as the script of the authors does. RetinaFace gives nothing for 10 samples.'
+- '11 of the 285,946 photos are cut short in the release (train 8, valid 2, test 1). They are read as far as they go, with a warning,
+  and the missing part is grey. All others are read without an error (2026-12-30).'

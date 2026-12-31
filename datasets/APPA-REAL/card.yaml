@@ -1,10 +1,9 @@
-card: dataset-card/2
+card: dataset-card/3
 name: tysirai/APPA-REAL
-version: v1
+version: v2
 title: APPA-REAL (real and apparent age)
 tasks:
-- face/age/real
-- face/age/apparent
+- facial-age-estimation
 lineage:
   paper: Agustsson, Timofte, Escalera, Baro, Guyon and Rothe, "Apparent and Real Age Estimation in Still
     Images with Deep Residual Regressors on APPA-REAL Database", FG 2017, https://doi.org/10.1109/FG.2017.20
@@ -18,9 +17,8 @@ license:
 acquire:
   access: open
   source: https://data.chalearnlap.cvc.uab.cat/AppaRealAge/appa-real-release.zip
-  instructions: Download appa-real-release.zip (885,442,010 bytes); the extended annotations are a separate
-    archive. The apparent and apparent_std layers read CLAP2016.json, at the root of
-    github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases at commit 9be639bc.
+  instructions: Download appa-real-release.zip (885,442,010 bytes) and the extended
+    annotations, allcategories_trainvalidtest_split.zip, from the page.
 governance:
   status: active
   access: public
@@ -33,92 +31,122 @@ samples:
   id: '{path}'
   media:
     image: image
+    image_face: image              # the face of the release, cropped and rotated by its authors, with a margin of 40%
 layers:
   age:
     level: sample
     type: age.real
-    scheme: real age of the subject, in the gt_avg_<split>.csv file of the release
+    range: [1, 100]
+    scheme: real age in years, column real_age of gt_avg_<split>.csv
     coverage: 1.0
     sensitive: false
   apparent:
     level: sample
     type: age.apparent
-    scheme: mean of the apparent age votes (about 38 per image), rounded to a year, from the split file
-      of Paplham and Franc (CLAP2016.json); gt_avg_<split>.csv of the release has the exact mean
+    range: [0, 100]
+    scheme: exact mean of the votes about the age, column apparent_age_avg of gt_avg_<split>.csv
     coverage: 1.0
     sensitive: false
   apparent_std:
     level: sample
     type: age.apparent_std
-    scheme: population standard deviation of the apparent age votes, from the split file of Paplham
-      and Franc (CLAP2016.json); gt_avg_<split>.csv of the release has the sample standard deviation
+    range: [0, 100]
+    scheme: sample standard deviation of the votes, column apparent_age_std
     coverage: 1.0
     sensitive: false
+  votes_count:
+    level: sample
+    type: age.votes_count
+    range: [1, 1000]
+    scheme: number of votes, column num_ratings
+    coverage: 1.0
+    sensitive: false
+  votes:
+    level: sample
+    type: age.votes
+    range: [0, 100]
+    scheme: the age that each voter gave, in the order of gt_<split>.csv
+    coverage: 1.0
+    sensitive: false
+  voter_age:
+    level: sample
+    type: age.voter_age
+    range: [0, 10000000]
+    scheme: age of each voter as written in the file, in the order of votes; -1 there is a missing value
+    coverage: 1.0
+    sensitive: true
+  voter_gender:
+    level: sample
+    type: age.voter_gender
+    values: {male: male, female: female}
+    scheme: gender of each voter, in the order of votes; mostly missing in train and valid
+    coverage: 1.0
+    sensitive: true
   gender:
     level: sample
     type: face.gender
-    scheme: male or female, column gender of allcategories_<split>.csv (extended annotations)
+    values: {male: male, female: female}
+    scheme: extended annotations, column gender
     coverage: 1.0
     sensitive: false
   race:
     level: sample
     type: face.ethnicity
-    scheme: caucasian, asian or afroamerican, column race of allcategories_<split>.csv
+    values: {caucasian: caucasian, asian: asian, afroamerican: afroamerican}
+    scheme: extended annotations, column race
     coverage: 1.0
     sensitive: true
   makeup:
     level: sample
     type: face.makeup
-    scheme: makeup, nomakeup, verysubtle or notclear, column makeup of allcategories_<split>.csv
+    values: {makeup: makeup, nomakeup: nomakeup, verysubtle: verysubtle, notclear: notclear}
+    scheme: extended annotations, column makeup
     coverage: 1.0
     sensitive: false
   time:
     level: sample
     type: image.period
-    scheme: modernphoto or oldphoto, column time of allcategories_<split>.csv
+    values: {modernphoto: modernphoto, oldphoto: oldphoto}
+    scheme: extended annotations, column time
     coverage: 1.0
     sensitive: false
   happiness:
     level: sample
     type: face.expression
-    scheme: happy, slightlyhappy, neutral or other, column happiness of allcategories_<split>.csv
+    values: {happy: happy, slightlyhappy: slightlyhappy, neutral: neutral, other: other}
+    scheme: extended annotations, column happiness
     coverage: 1.0
     sensitive: false
 splits:
-  train:
-    size: 4113
-    official: true
-  valid:
-    size: 1500
-    official: true
-  test:
-    size: 1978
-    official: true
-variants:
-  release:
-    format: image-folder
-    labels: age.appa-real
-    columns:
-      image: path
-      age: age
-      apparent: apparent
-      apparent_std: apparent_std
-      gender: gender
-      race: race
-      makeup: makeup
-      time: time
-      happiness: happiness
-    manifest:
-      path: manifests/release.tsv
-      sha256: 5a1b9d3b6972ef35a9c6a2b802210fa6fb6615b5b00cc3e96f459806fa860a63
+  train: {size: 4113, official: true}
+  valid: {size: 1500, official: true}
+  test: {size: 1978, official: true}
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: readable
+  listed: the images, the faces and the tables; the .mat files are left out, see the notes
+  archives:
+    appa-real-release.zip:
+      url: https://data.chalearnlap.cvc.uab.cat/AppaRealAge/appa-real-release.zip
+      size: 885442010
+      sha256: e1c25af4cd36269f69505ad9419fef639bdc92c8fff90280ebad67805553a307
+    allcategories_trainvalidtest_split.zip:
+      url: http://sergioescalera.com/wp-content/uploads/2018/06/allcategories_trainvalidtest_split.zip
+      size: 32872
+      sha256: 9a5f6e7f064883da8c6f76320baf0c21d88b95d33280f145ed114e706528f52a
+sha256:
+  files.yaml: 56bf3bff1ffd8f00ccbaa1878d64349435ee7f3576e6ad2ee9049055cb48f8c8
+  manifests/release.tsv.gz: 7d80be1e83cf3ceb5b9ed816067623ad48608cf3a7f86fbae9eb6311225897fa
+same_samples:
+  v1: {}
 notes:
 - The page asks to cite also Clapes et al., CVPR Workshops 2018, https://doi.org/10.1109/CVPRW.2018.00314.
-- Each image X.jpg comes with X.jpg_face.jpg, a cropped and rotated face with a margin of 40%; the age
-  protocols use the original image.
 - The ChaLearn site marks the page as deprecated.
-- The columns of the CSV files were checked on an official copy on 2026-12-13. gt_avg_<split>.csv has
-  file_name, num_ratings, apparent_age_avg, apparent_age_std and real_age; allcategories_<split>.csv
-  has file, gender, race, makeup, time and happiness, for all 7,591 images.
-- The apparent age and its standard deviation are read from the split file of Paplham and Franc,
-  which rounds the mean to a year and gives the population standard deviation; gt_avg_<split>.csv
-  has the exact mean and the sample standard deviation.
+- The apparent age and its standard deviation differ from version v1, which has the values of Paplham and Franc, the mean rounded to a year and the population standard deviation. So a score on `apparent` is not equal to one on v1.
+- Each photo also has a .mat file about the face detection of the authors. The README does not explain its fields, so they are not labels here.
+- 'The age of a voter is what the person wrote: 510 of the 260,656 votes have more than 110, such as a birth year or 5638976, and 1,724 have 0 to 9. No value is changed here.'
+- '9 test photos are also in another split, found with `tysirai data overlap` on 2026-12-30 and looked at: 8 in train
+  (one with the same pixels) and 1 in valid. Each pair has the same real age. The search does not find every copy.'
+- 'The number of voters with a known age or gender is very different between the splits: the gender is known for 19% of the votes of train and valid, and for almost all of test.'

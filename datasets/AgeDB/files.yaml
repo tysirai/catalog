@@ -1,0 +1,7 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/AgeDB@v2
+archives:
+  - {name: AgeDB.zip, use: extract}
+tree:
+  - {path: "images/{number}_{identity}_{age}_{gender}.jpg", field: image, labels: in the name}

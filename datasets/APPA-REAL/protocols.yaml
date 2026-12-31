@@ -1,0 +1,31 @@
+# The APPA-REAL protocols of the card v1 have the rounded apparent age of Paplham and Franc, so they stay with that card.
+protocols: protocols/1
+dataset: tysirai/APPA-REAL@v2
+
+fields:
+  face:
+    from: image
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+
+real-age@v1:
+  title: Real age in years, official test split
+  status: draft
+  task: facial-age-estimation
+  data: {split: test}
+  inputs: {images: face}
+  target: age
+  prediction: age:years
+  clip: [0, 120]
+  metrics: [mae, cs@5]
+  primary: mae
+  score: {by: [gender, race], age_groups: [0, 13, 20, 30, 40, 50, 60, 70]}
+
+apparent-age@v1:
+  extends: real-age@v1
+  title: Apparent age, the exact mean of the votes, official test split
+  target: apparent
+  target_std: apparent_std
+  metrics: [mae, epsilon_error, cs@5]

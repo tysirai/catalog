@@ -1,9 +1,9 @@
-card: dataset-card/2
+card: dataset-card/3
 name: tysirai/CACD
-version: v1
+version: v2
 title: Cross-Age Celebrity Dataset (CACD)
 tasks:
-- face/age/real
+- facial-age-estimation
 lineage:
   paper: Chen, Chen and Hsu, "Cross-Age Reference Coding for Age-Invariant Face Recognition and Retrieval",
     ECCV 2014, https://doi.org/10.1007/978-3-319-10599-4_49
@@ -17,8 +17,8 @@ license:
 acquire:
   access: open
   source: https://bcsiriuschen.github.io/CARC/
-  instructions: Download the original face images (3.5 GB) and the metadata (817 KB) from the project
-    page.
+  instructions: The links of the face images (3.5 GB) and of the metadata (817 KB) on the project page were
+    dead on 2026-12-30. The landmarks can be downloaded. See `alternatives`.
 governance:
   status: active
   access: public
@@ -40,40 +40,157 @@ layers:
   age:
     level: sample
     type: age.real
+    range: [14, 62]
     scheme: year of the photo minus the birth year, both from web sources; not a checked age
     coverage: 1.0
     sensitive: false
   identity:
     level: sample
     type: face.identity
-    scheme: identity of the celebrity (2,000 celebrities)
+    scheme: name of the celebrity, in the file name (2,000 celebrities)
+    coverage: 1.0
+    sensitive: false
+  identity_id:
+    level: sample
+    type: face.identity_number
+    range: [1, 2000]
+    scheme: number of the celebrity in the metadata, one for each name
+    coverage: 1.0
+    sensitive: false
+  year:
+    level: sample
+    type: image.year
+    range: [2004, 2013]
+    scheme: year of the photo, from the search words; rough
+    coverage: 1.0
+    sensitive: false
+  birth:
+    level: sample
+    type: person.birth_year
+    range: [1951, 1990]
+    scheme: birth year of the celebrity
+    coverage: 1.0
+    sensitive: false
+  rank:
+    level: sample
+    type: person.rank
+    range: [1, 50]
+    scheme: rank in IMDb among the celebrities with the same birth year, when the dataset was made
+    coverage: 1.0
+    sensitive: false
+  lfw:
+    level: sample
+    type: person.in_lfw
+    values: {"0": "no", "1": "yes"}
+    scheme: whether the celebrity is in LFW too
+    coverage: 1.0
+    sensitive: false
+  landmarks:
+    level: sample
+    type: face.landmarks16
+    scheme: 16 points of the face as x, y in pixels of the image, found by Intraface and not checked by a person
     coverage: 1.0
     sensitive: false
 splits:
   train:
     size: 145275
-    official: false
-    note: Folder 0 (train) of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
+    official: true
+    note: The 1,800 celebrities with rank 6 or more. The authors did not clean these photos and say not to use them for evaluation.
   valid:
     size: 7600
-    official: false
-    note: Folder 1 (valid) of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
+    official: true
+    note: The 80 celebrities with rank 1 or 2, cleaned by hand.
   test:
     size: 10571
-    official: false
-    note: Folder 2 (test) of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-variants: {}
+    official: true
+    note: The 120 celebrities with rank 3 to 5, cleaned by hand.
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: hidden
+  hidden_because: personal data; a file name has the name of a person and the age
+  code: the first 16 characters of the sha256 of the path, a line break and the sha256 of the file
+  archives:
+    CACD2000.tar.gz:              # no address any more
+      size: 3720238888
+      sha256: 6b38b0154d4e0405c96b0ee4d759b278b7a6aa5b35b16d82c8d1ae405620a012
+    CACD_landmark.tar.gz:
+      url: https://drive.google.com/uc?id=0B3zF40otoXI3dDFvSXlrZndqSVU
+      size: 25090135
+      sha256: d7f2fcfe3911d73fb3e9455633ae6c86cb149aeec9c38c4b8d17f63bb453ab8c
+sha256:
+  files.yaml: 28e59c4e6baf9dd75b835e7b657df50fbde7db071c63547d0e48af0eafeb6a7d
+  manifests/release.tsv.gz: aca35df7d916e561240ab88482b99e81274ad0f51cb6f299a08bdba9a8bc41a4
+same_samples:
+  v1: {}
+alternatives:                     # not from the authors, never used unless asked for; outside the hash of the card
+  metadata:
+    what: celebrity2000_meta.mat, the metadata of the release; download it into the folder of the dataset
+    url: https://github.com/Project-Dissertation-MSc-DS-Aswin/Face_Aging_Concept_Drift
+    revision: 88a376562003d728f9b8ce550e4826befd22c9d1
+    by: a repository of a student project, not the authors
+    replaces: the metadata; the official link gives 404
+    same_as_official: unknown     # no official file is left to compare with
+    differs: 'nothing that we found: it has the size that the page states, a row for every photo, and the age and the name of every file name'
+    license_note: the repository says MIT, but its author does not own the data; follow the CACD terms
+    archives:
+      celebrity2000_meta.mat:
+        url: https://raw.githubusercontent.com/Project-Dissertation-MSc-DS-Aswin/Face_Aging_Concept_Drift/88a376562003d728f9b8ce550e4826befd22c9d1/src/dataset_meta/celebrity2000_meta.mat
+        size: 837029
+        sha256: c204d6400fbb1e35da7165053a59c02086aa9491c1c73742f342464b24bafca2
+    checked: '2026-12-30'
+  images:
+    what: a torrent with CACD2000.tar.gz and the landmarks
+    url: https://hyper.ai/en/datasets/5355
+    by: hyper.ai, not the authors
+    replaces: the face images; the official link gives 404
+    same_as_official: unknown     # not downloaded; compare the SHA-256 with the one above
+    checked: '2026-12-30'
+  part:
+    what: 8,000 of the 163,446 photos in one Parquet file
+    url: https://huggingface.co/datasets/34data/CACD
+    revision: 14e436ef7156b33b1003b7c6668f7dbb43a272b9
+    by: 34data, not the authors
+    same_as_official: true        # every photo has the bytes of one of the release
+    license_note: the page names no license
+    checked: '2026-12-30'
+  cropped:
+    what: face crops, 112 x 112, for all but 163 photos
+    url: https://huggingface.co/datasets/caojingtian1216/CACD
+    revision: 82ba751b2d2f1331a109be0437b9969e28616913
+    by: caojingtian1216, not the authors
+    same_as_official: false
+    differs: 163 files are the full photos of the release; some names are written in another way (accents and apostrophes); the landmarks are not about the crops
+    license_note: the page names no license
+    archives:
+      jpg.zip:
+        url: https://huggingface.co/datasets/caojingtian1216/CACD/resolve/82ba751b2d2f1331a109be0437b9969e28616913/data/jpg.zip
+        size: 1047867122
+        sha256: d72e01dcdb83df407a0287767a1237ff34a3b2d61fb20cf375314252796e2ce0
+    checked: '2026-12-30'
+    field: image_cropped
+    files:
+      list: manifests/cropped.tsv.gz
+      sha256: 7dfc9f05c747b9d991957c196e5ca1e8a62dc775bc313ed0961883826ba3efdf
+      tree: ["crops/*.jpg"]
 notes:
 - The authors state that the year labels are rough and not recommended for age estimation, and that the
   images are not fully clean.
 - The authors define validation (rank 1 to 2, 80 celebrities) and test (rank 3 to 5, 120 celebrities)
   sets for retrieval, not for age estimation.
-- The file names hold the age and the name of the person (for example 14_Aaron_Johnson_0001.jpg); the metadata
-  file (celebrityImageData) holds the same labels.
+- The file names hold the age and the name of the person (age, name and number of the photo); the metadata
+  file has the same labels.
 - 'The maintainer''s results labelled crops-2021 were made on face crops of this dataset, following the protocol
   of Bekhouche et al., Expert Systems with Applications 80, 297-310, 2017 (MTCNN of facenet-pytorch, 160 x 160
   crops; dlib CNN detector when MTCNN finds no face; the whole image when neither does). The crops and their
   manifest are not distributed; results on them are not comparable with results on the official release.'
+- 'The same file is there under several names: 2,620 groups with 5,649 photos (5,245 in train, 194 in valid,
+  210 in test), always with different persons, so at least one name of each group is wrong. 381 groups are in more
+  than one split. They are in copies.tsv.gz. 196 of the 10,571 test photos have a file with
+  the same pixels in train. `tysirai data overlap` also names 467 likely pairs of resized or recompressed photos between test
+  and train; of 24 that were looked at, 17 were copies, and 6 of the 7 others had the largest distance.'
+- 'In the metadata, the year of the photo minus the birth year is the age for every photo.'
+- 'The splits of Paplham and Franc, which version v1 has, are these splits by rank.'
+- 'The page also has 4,000 pairs for face verification, CACD-VS, as a second archive (198 MB): 7,954 of its 8,000 photos
+  are byte-equal to photos of this dataset. The pairs are not in this card. The LBP features of the authors (4.4 GB) are not labels.'

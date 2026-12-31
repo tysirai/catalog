@@ -1,0 +1,16 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/CACD@v2
+archives:
+  - {name: CACD2000.tar.gz, use: extract}
+  - {name: CACD_landmark.tar.gz, use: extract}
+  - {name: jpg.zip, use: extract, into: crops}      # the alternative `cropped`
+  - {name: celebrity2000_meta.mat, use: keep}       # the alternative `metadata`
+tree:
+  - {path: "CACD2000/{age}_{identity}_{number:4}.jpg", field: image, labels: in the name}
+  - {path: "landmark/{age}_{identity}_{number:4}.landmark", field: landmarks, read: points.xy@1}
+  - path: celebrity2000_meta.mat                    # one row per photo
+    table:
+      variable: celebrityImageData
+      of: "CACD2000/{name}"
+      columns: {identity_id: identity, year: year, birth: birth, rank: rank, lfw: lfw}
