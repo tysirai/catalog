@@ -34,3 +34,6 @@ renamed:
   tysirai/VinDr-CXR-Cls: tysirai/VinDr-CXR
   tysirai/WIDER-FACE-Detection: tysirai/WIDER-FACE
   tysirai/Waymo-Open: tysirai/Waymo-Open-Perception
+derived_from:
+  tysirai/B3FD: [tysirai/IMDB-WIKI, tysirai/CACD]
+  tysirai/IMDB-Clean: [tysirai/IMDB-WIKI]

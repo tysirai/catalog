@@ -1,0 +1,78 @@
+card: dataset-card/3
+name: tysirai/MegaAge-Asian
+version: v1
+title: MegaAge-Asian, faces with the age that people see
+tasks:
+- facial-age-estimation
+lineage:
+  paper: Zhang, Liu, Li and Loy, "Quantifying Facial Age by Posterior of Age Comparisons", BMVC 2017, https://arxiv.org/abs/1708.09687
+  source: http://mmlab.ie.cuhk.edu.hk/projects/MegaAge/
+license:
+  name: MegaAge terms (non-commercial research only)
+  url: http://mmlab.ie.cuhk.edu.hk/projects/MegaAge/
+  redistribution: forbidden
+  commercial: forbidden
+  checked: '2026-12-30'
+acquire:
+  access: open
+  source: http://mmlab.ie.cuhk.edu.hk/projects/MegaAge/
+  instructions: Read the agreement on the page, then `tysirai data download`.
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - no_redistribution
+  - no_commercial
+  personal_data:
+  - faces
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  age:
+    level: sample
+    type: age.apparent
+    range:
+    - 0
+    - 69
+    scheme: whole years, from comparisons of the face with faces of known age by people; not the real age
+    coverage: 1.0
+    sensitive: false
+  age_distribution:
+    level: sample
+    type: age.distribution
+    range:
+    - 0
+    - 1
+    scheme: 70 probabilities of the age, sum 1. Bin 0 to 69. The largest bin is the number `age` + 1 in all but 194 photos, one more
+      than in MegaAge, so the bins of the two datasets are not the same ages.
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 40000
+    official: true
+  test:
+    size: 3945
+    official: true
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: hidden
+  hidden_because: the photos are personal data; a file name is only a number, the names are hidden by the common rule
+  archives:
+    megaage_asian.zip:
+      url: https://www.dropbox.com/s/x0gyfp12tozivjh/megaage_asian.zip?dl=1
+      size: 290421152
+      sha256: bb2abe5efa0572ffc1bdb5810eabd6177b95b5d8972b5c3aa221bea49adddf2c
+  code: the first 16 characters of the sha256 of the path, a line break and the sha256 of the file
+sha256:
+  files.yaml: 782bf886a02e484e30c0afd90ad9044313c18cc96d7755bc186edf87d0c4ebd4
+  manifests/release.tsv.gz: 655a1a01ca13638274203b3733a6d11e74d3d14f9e92d1eaa2b6cc70e11b6ad9
+notes:
+- 650 groups of identical files, 1398 files, are in copies.tsv.gz; 152 groups are in train and in test. Copies saved in another way were not looked for.
+- The page says 40,000 photos; that is the train split. The archive has 3,945 more in test.
+- The three text files of a split are read side by side; the page does not describe them.

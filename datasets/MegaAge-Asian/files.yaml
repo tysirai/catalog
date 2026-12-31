@@ -1,0 +1,15 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/MegaAge-Asian@v1
+archives:
+  - {name: megaage_asian.zip, use: extract, only: tree}
+tree:
+  - {path: "megaage_asian/{split}/{number}.jpg", field: image}
+  - path: "megaage_asian/list/{split}_name.txt"       # line 7 of the three files is the same photo
+    table:
+      of: "megaage_asian/{split}/{A}"
+      header: false
+      beside: ["megaage_asian/list/{split}_age.txt", "megaage_asian/list/{split}_dis.txt"]
+      columns: {age: B, age_distribution: "C:BT"}
+  - {path: "megaage_asian/list/{split}_age.txt"}
+  - {path: "megaage_asian/list/{split}_dis.txt"}

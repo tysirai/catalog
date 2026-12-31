@@ -8,6 +8,8 @@ Exits with 1 and lists the problems. Needs the `tysirai` package.
 
 from __future__ import annotations
 
+import csv
+import gzip
 import os
 import re
 import sys
@@ -25,7 +27,9 @@ from tysirai.catalog.benchmarks import Benchmark  # noqa: E402
 from tysirai.catalog.cards import load_catalog  # noqa: E402
 from tysirai.catalog.evidence import load_evidence  # noqa: E402
 from tysirai.catalog.names import load_names  # noqa: E402
-from tysirai.eval.protocol import Protocol  # noqa: E402
+from tysirai.catalog.protocols import dataset_entries, read_benchmark  # noqa: E402
+from tysirai.catalog.tiers import Found  # noqa: E402
+from tysirai.eval.protocol import Protocol, load_protocol  # noqa: E402
 from tysirai.models.cards import CITATION_NEEDED  # noqa: E402
 from tysirai.runs.leaderboard.spec import load_board  # noqa: E402
 
@@ -67,6 +71,19 @@ except ValueError as exc:
 benchmarks = sorted((root / "benchmarks").glob("*/*.yaml"))
 for path in benchmarks:
     try:
+        head = yaml.safe_load(path.read_text("utf-8"))
+        if head.get("benchmark") == "benchmark/2":  # by the codes of the list of its card
+            name = head["dataset"].partition("@")[0]
+            if name not in cards:
+                problems.append(f"{path.relative_to(root)}: no card {head['dataset']}")
+                continue
+            card = cards[name]
+            ref = f"{head['name']}@{head['version']}"
+            parts = read_benchmark(Found(card, root / "datasets", True), ref)[1]
+            known = frozenset().union(*card.listed.splits.values())
+            if unknown := frozenset().union(*parts.values()) - known:
+                problems.append(f"{path.relative_to(root)}: {len(unknown)} codes not in {name}")
+            continue
         benchmark = Benchmark.load(path)
         name, _, version = benchmark.dataset.partition("@")
         card = cards.get(name)
@@ -89,6 +106,28 @@ for path in sorted((root / "protocols").glob("*/*.yaml")):
         problems += [f"{path.relative_to(root)}: {p}" for p in protocol.check_datasets()]
     except Exception as exc:
         problems.append(f"{path.relative_to(root)}: {exc}")
+beside = 0
+for name, card in cards.items():  # the files beside a card of the format 3
+    if card.files is None:
+        continue
+    try:
+        entries = dataset_entries(Found(card, root / "datasets", True))[0]
+        beside += len(entries)
+    except Exception as exc:
+        problems.append(f"{name}: protocols.yaml: {exc}")
+        entries = {}
+    for entry in entries:
+        try:
+            protocol = load_protocol(f"{name}/{entry}", [root / "datasets"])
+            problems += [f"{name}/{entry}: {p}" for p in protocol.check_datasets()]
+        except Exception as exc:
+            problems.append(f"{name}/{entry}: {exc}")
+    copies = root / "datasets" / card.short_name / "copies.tsv.gz"
+    if copies.is_file():
+        with gzip.open(copies, "rt", encoding="utf-8", newline="") as lines:
+            codes = {row["code"] for row in csv.DictReader(lines, delimiter="\t")}
+        if unknown := codes - frozenset().union(*card.listed.splits.values()):
+            problems.append(f"{name}: copies.tsv.gz: {len(unknown)} codes not in the list")
 for path in sorted((root / "boards").glob("*.yaml")):
     try:
         load_board(path)
@@ -133,7 +172,7 @@ for t in tasks:
             problems.append(f"tasks.yaml: {t.get('name')}: {other} is not another listed task")
 protocols = len(list((root / "protocols").glob("*/*.yaml")))
 print(
-    f"{len(cards)} cards, {len(benchmarks)} benchmarks, {protocols} protocols, "
+    f"{len(cards)} cards, {len(benchmarks)} benchmarks, {protocols + beside} protocols, "
     f"{len(tasks)} tasks, {len(modalities)} modalities, {len(evidence)} evidence files"
 )
 for p in problems:

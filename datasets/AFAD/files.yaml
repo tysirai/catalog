@@ -1,0 +1,7 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/AFAD@v1
+archives:
+  - {name: AFAD-Full.tar.xz, use: extract}
+tree:
+  - {path: "AFAD-Full/{age}/{gender}/{photo}-{face_number}.jpg", field: image, labels: in the name}

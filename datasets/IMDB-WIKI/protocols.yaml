@@ -1,0 +1,29 @@
+protocols: protocols/1
+dataset: tysirai/IMDB-WIKI@v1
+
+fields:
+  face:
+    from: image
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+  age:
+    from: [birth, year]
+    apply: age.matlab_date@1          # on 1 July of the year of the photo, the rule of the authors
+    when: once
+
+age@v1:
+  title: Age in years on the photos of Wikipedia
+  status: draft
+  task: facial-age-estimation
+  data: {split: wiki, where: {age: [0, 100]}}   # not the photos without an age
+  inputs: {images: face}
+  target: age
+  prediction: age:years
+  clip: [0, 120]
+  metrics: [mae, cs@5]
+  primary: mae
+  score: {by: [gender], age_groups: [0, 13, 20, 30, 40, 50, 60, 70]}
+  notes:
+    - The labels are not checked by people, so a score here says little; the authors made the dataset for training.

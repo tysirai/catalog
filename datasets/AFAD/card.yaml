@@ -1,0 +1,137 @@
+card: dataset-card/3
+name: tysirai/AFAD
+version: v1
+title: AFAD, Asian Face Age Dataset
+tasks:
+- facial-age-estimation
+lineage:
+  paper: 'Niu, Zhou, Wang, Gao and Hua, "Ordinal Regression with Multiple Output CNN for Age Estimation", CVPR 2016,
+    4920-4928, https://doi.org/10.1109/CVPR.2016.532'
+  source: https://github.com/afad-dataset/tarball
+license:
+  name: AFAD terms (academic use only)
+  url: https://github.com/afad-dataset/tarball
+  redistribution: unstated
+  commercial: forbidden
+  checked: '2026-12-30'
+acquire:
+  access: open
+  source: https://github.com/afad-dataset/tarball
+  instructions: '`tysirai data download` gets the 46 pieces of the archive from the repository of the authors and joins them.'
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - no_redistribution
+  - no_commercial
+  personal_data:
+  - faces
+samples:
+  id: '{path}'
+  media:
+    image: image
+  cluster:
+    unit: photo
+    pattern: '/([0-9]+)-[0-9]+\.jpg$'
+layers:
+  age:
+    level: sample
+    type: age.real
+    range: [15, 72]
+    scheme: age in whole years, the first folder of the path; all faces of one photo have the same age
+    coverage: 1.0
+    sensitive: false
+  gender:
+    level: sample
+    type: face.gender
+    values: {'111': male, '112': female}
+    scheme: the second folder of the path
+    coverage: 1.0
+    sensitive: false
+  photo:
+    level: sample
+    type: image.source_id
+    scheme: number of the photo that the face was cut from, 149,955 photos; not a person
+    coverage: 1.0
+    sensitive: false
+  face_number:
+    level: sample
+    type: image.number
+    range: [0, 100]
+    scheme: number of the face in its photo, from 0
+    coverage: 1.0
+    sensitive: false
+splits:
+  all:
+    size: 165501
+    official: true
+    note: The whole release, AFAD-Full. AFAD-Lite is the benchmark age/afad-lite@v1.
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: hidden
+  hidden_because: personal data; a file name has the age and the gender of a person
+  code: the first 16 characters of the sha256 of the path, a line break and the sha256 of the file
+  archives:
+    AFAD-Full.tar.xz:
+      url:                       # the authors cut the archive into 46 pieces
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzaa
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzab
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzac
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzad
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzae
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzaf
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzag
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzah
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzai
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzaj
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzak
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzal
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzam
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzan
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzao
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzap
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzaq
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzar
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzas
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzat
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzau
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzav
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzaw
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzax
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzay
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzaz
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzba
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbb
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbc
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbd
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbe
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbf
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbg
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbh
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbi
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbj
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbk
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbl
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbm
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbn
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbo
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbp
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbq
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbr
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbs
+      - https://raw.githubusercontent.com/afad-dataset/tarball/0511da136747c31c7f9a7efdde44e0c8f902457b/AFAD-Full.tar.xzbt
+      size: 1539051212
+      sha256: 5a11a3ee8759c959f15819ce4a56fe3d530631fa0a6530ce1c79e95ce402be39
+sha256:
+  files.yaml: 13fc9702f32cb3f836e1adcca2da9f234d2877fa48394f2edd264dd2a245341c
+  manifests/release.tsv.gz: 4ffa9fd37a2145c11c25a2f1062743f7cb8539516e019f9af9044d5c44f09763
+notes:
+- 'The faces are cut from the photos, many of them small. 7,773 photos have more than one face in the dataset. All faces of a
+  photo have the same age, also in the 3,343 photos with faces of both genders, so the age of some faces is probably that of another person.'
+- '408 groups of identical files, 881 files, are in copies.tsv.gz; 374 of the groups have different ages. In the 5 splits,
+  83, 115, 127, 133 and 105 test photos have an identical file in train. Copies saved in another way were not looked for.'
+- The README counts 101,526 male and 63,989 female photos; 14 of these files are Thumbs.db. There are 101,519 and 63,982 photos.
+- The MD5 of the joined archive is the one in restore.sh of the authors. The page afad-dataset.github.io is gone.

@@ -1,0 +1,24 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/IMDB-WIKI@v1
+archives:
+  - {name: "imdb_{part}.tar", use: extract}       # ten archives, 0 to 9
+  - {name: imdb_meta.tar, use: extract}
+  - {name: wiki.tar.gz, use: extract}
+  - {name: imdb_crop.tar, use: extract}             # the alternative `cropped`
+  - {name: wiki_crop.tar, use: extract}
+tree:
+  - {path: "imdb/{folder}/*.jpg", field: image}
+  - {path: "wiki/{folder}/*.jpg", field: image}
+  - path: imdb/imdb.mat                             # one row per photo
+    table:
+      variable: imdb
+      of: "imdb/{full_path}"
+      missing: ["nan", "inf", "-inf"]
+      columns: {birth: dob, year: photo_taken, gender: gender, name: name, face_box: face_location, face_score: face_score, second_face_score: second_face_score, celebrity: celeb_id}
+  - path: wiki/wiki.mat
+    table:
+      variable: wiki
+      of: "wiki/{full_path}"
+      missing: ["nan", "inf", "-inf"]
+      columns: {birth: dob, year: photo_taken, gender: gender, name: name, face_box: face_location, face_score: face_score, second_face_score: second_face_score}
