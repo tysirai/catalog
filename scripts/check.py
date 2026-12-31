@@ -25,6 +25,7 @@ import tysirai.packs.seg  # noqa: E402,F401
 import tysirai.packs.str  # noqa: E402,F401
 from tysirai.catalog.benchmarks import Benchmark  # noqa: E402
 from tysirai.catalog.cards import earlier_cards, load_catalog  # noqa: E402
+from tysirai.catalog.checks import copy_hash, load_checks, mark  # noqa: E402
 from tysirai.catalog.evidence import load_evidence  # noqa: E402
 from tysirai.catalog.names import load_names  # noqa: E402
 from tysirai.catalog.protocols import dataset_entries, read_benchmark  # noqa: E402
@@ -149,6 +150,13 @@ try:
     evidence = load_evidence(root)
 except ValueError as exc:
     problems += str(exc).splitlines()
+checks: dict = {}
+checks_read = True
+try:
+    checks = load_checks(root)
+except ValueError as exc:
+    checks_read = False
+    problems += str(exc).splitlines()
 
 
 def listed(file: str, key: str, required: tuple[str, ...]) -> list[dict]:
@@ -186,6 +194,15 @@ print(
     f"{len(cards)} cards, {len(earlier)} earlier versions, {len(benchmarks)} benchmarks, {protocols + beside} protocols, "
     f"{len(tasks)} tasks, {len(modalities)} modalities, {len(evidence)} evidence files"
 )
+for card, file in checks.values():
+    print(f"{card.name}@{card.version}: {mark(card, file)}")
+    for c in file.checks:
+        if c.copy_sha256 != copy_hash(card, c.variant):
+            print(f"{card.name}@{card.version}: the check of {c.variant} is out of date")
+if checks_read:
+    checked = {(card.name, card.version) for card, _ in checks.values()}
+    without = sum((card.name, card.version) not in checked for card in cards.values())
+    print(f"{without} datasets have no check.yaml")
 for p in problems:
     print(p)
 sys.exit(1 if problems else 0)
