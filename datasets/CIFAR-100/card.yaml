@@ -19,7 +19,8 @@ acquire:
   access: open
   source: https://www.cs.toronto.edu/~kriz/cifar.html
   instructions: The official archives are linked on the page; the MD5 of the Python version printed there
-    is eb9058c3a382ffc7106e4002c42a8d85. The variant hub is a parquet copy.
+    is eb9058c3a382ffc7106e4002c42a8d85. The variant hub is a parquet copy; the variant release is made
+    from the binary version, cifar-100-binary.tar.gz.
 governance:
   status: active
   access: public
@@ -73,6 +74,27 @@ variants:
     files:
       cifar100/train-00000-of-00001.parquet: 694865d6b990e234804f01268586c41e88bcbbb75e20858432c05ad4081aca23
       cifar100/test-00000-of-00001.parquet: 98776c529bb146a9c791229df74a5cf076be9b43d82dbbd334b6a7788d73dc68
+  release:
+    format: image-folder
+    manifest:
+      path: manifests/release.tsv
+      sha256: d1457a4b838a8d7290e5e9a0d658c22e9a39df4c234a2fe8312b5ea03be1e02b
+    labels: cifar.name
+    columns:
+      image: path
+      label: label
+    without:
+    - superclass
+    maker:
+      name: cifar.binary
+      settings:
+        archive: cifar-100-binary.tar.gz
+        parts:
+        - train.bin
+        - test.bin
+        label_bytes: 2
+      sources:
+        cifar-100-binary.tar.gz: 58a81ae192c23a4be8b1804d68e518ed807d710a4eb253b1f2a199162a40d8ec
 notes:
 - The accuracy on CIFAR-100 is the one of the 100 fine classes, unless a result says that it uses the
   20 superclasses.
@@ -81,7 +103,8 @@ notes:
 - 10% of the test images have a near-duplicate in the training images (Barz and Denzler, "Do We Train
   on Test Data? Purging CIFAR of Near-Duplicates", https://arxiv.org/abs/1902.00423); the ciFAIR test
   sets of that paper replace them and are other test sets.
-- The variant hub was not compared with the official archives. Its split sizes and its number of images
-  per class agree with the official page (dataset server of Hugging Face, 2026-12-26).
-- The variant hub names class 26 "cra"; the class is crab.
+- The variant hub was compared with the official binary archive on 2026-12-31 (check.yaml). The images and the labels
+  agree. It names class 26 "cra"; the class is crab. The labels are numbers, so no score changes.
+- The variant release is written by its maker from cifar-100-binary.tar.gz, the binary version of the official
+  page (MD5 03b5dce01913d631647c71ecec9e9cb8 there), one PPM file per image. The file name has the fine class only.
 - Five classes are people (baby, boy, girl, man, woman).
