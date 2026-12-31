@@ -1,0 +1,8 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/NCT-CRC-HE@v2
+archives:
+  - {name: "*.zip", use: extract, only: tree}
+tree:
+  - {path: "NCT-CRC-HE-100K/{tissue}/*.tif", field: image, labels: in the name}    # train
+  - {path: "CRC-VAL-HE-7K/{tissue}/*.tif", field: image, labels: in the name}      # test
