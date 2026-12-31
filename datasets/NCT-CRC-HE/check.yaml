@@ -1,0 +1,40 @@
+check: check/1
+card: tysirai/NCT-CRC-HE@v1
+checks:
+- variant: release
+  copy_sha256: a98201d487606650b31cfa4bf15e0e13b415c035a549617a806b7af94c74bca5
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: e9fd66c097fd53a2c68cd0aee2d86fd04f47cfb5
+  compared_with: original
+  originals:
+  - name: NCT-CRC-HE-100K.zip
+    url: https://zenodo.org/records/1214456/files/NCT-CRC-HE-100K.zip
+    bytes: 11690284003
+    sha256: 60793a1e3fc27aa192ac3cd5d590d0ac2c1d39405093b7a411d7f643c6d0cc48
+  - name: CRC-VAL-HE-7K.zip
+    url: https://zenodo.org/records/1214456/files/CRC-VAL-HE-7K.zip
+    bytes: 800276929
+    sha256: 1bcb631804a7136dbea427bc83826f2b6b6f61939470d8aec4aede93bfaaf1af
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        train: 100000
+        test: 7180
+    loader:
+      image:
+        result: passed
+        compared: 107180
+        missing: 0
+        differ: 0
+    labels:
+      tissue:
+        result: passed
+        compared: 107180
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run

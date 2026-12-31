@@ -1,0 +1,58 @@
+check: check/1
+card: tysirai/PatchCamelyon@v1
+checks:
+- variant: hub
+  copy_sha256: 4eb38582791f5b6b5ebde67adf17c48c0c88ed2cd337973dfac096c96f2c4486
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: e9fd66c097fd53a2c68cd0aee2d86fd04f47cfb5
+  compared_with: original
+  originals:
+  - name: camelyonpatch_level_2_split_train_x.h5.gz
+    url: https://zenodo.org/records/2546921/files/camelyonpatch_level_2_split_train_x.h5.gz
+    bytes: 6421353462
+    sha256: d619e741468a7ab35c7e4a75e6821b7e7e6c9411705d45708f2a0efc8960656c
+  - name: camelyonpatch_level_2_split_train_y.h5.gz
+    url: https://zenodo.org/records/2546921/files/camelyonpatch_level_2_split_train_y.h5.gz
+    bytes: 21378
+    sha256: b74126d2c01b20d3661f9b46765d29cf4e4fba6faba29c8e0d09d406331ab75a
+  - name: camelyonpatch_level_2_split_valid_x.h5.gz
+    url: https://zenodo.org/records/2546921/files/camelyonpatch_level_2_split_valid_x.h5.gz
+    bytes: 805965320
+    sha256: f82ee1670d027b4ec388048d9eabc2186b77c009655dae76d624c0ecb053ccb2
+  - name: camelyonpatch_level_2_split_valid_y.h5.gz
+    url: https://zenodo.org/records/2546921/files/camelyonpatch_level_2_split_valid_y.h5.gz
+    bytes: 3038
+    sha256: ce1ae30f08feb468447971cfd0472e7becd0ad96d877c64120c72571439ae48c
+  - name: camelyonpatch_level_2_split_test_x.h5.gz
+    url: https://zenodo.org/records/2546921/files/camelyonpatch_level_2_split_test_x.h5.gz
+    bytes: 800875929
+    sha256: 79174c2201ad521602a5888be8f36ee10875f37403dd3f2086caf2182ef87245
+  - name: camelyonpatch_level_2_split_test_y.h5.gz
+    url: https://zenodo.org/records/2546921/files/camelyonpatch_level_2_split_test_y.h5.gz
+    bytes: 3040
+    sha256: 0a522005fccc8bbd04c5a117bfaf81d8da2676f03a29d7499f71d0a0bd6068ef
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        train: 262144
+        valid: 32768
+        test: 32768
+    loader:
+      image:
+        result: passed
+        compared: 75536
+        missing: 0
+        differ: 0
+        seed: 0
+    labels:
+      label:
+        result: passed
+        compared: 327680
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run

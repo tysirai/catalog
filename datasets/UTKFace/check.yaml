@@ -1,0 +1,53 @@
+check: check/1
+card: tysirai/UTKFace@v2
+checks:
+- variant: files
+  copy_sha256: 5ff85d362bd20873df124d065ad6af908ddcf5ec6b4a1d4aa182c9eab9c4aa02
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: e9fd66c097fd53a2c68cd0aee2d86fd04f47cfb5
+  compared_with: original
+  originals:
+  - name: part1.tar.gz
+    url: https://drive.google.com/uc?id=1mb5Z24TsnKI3ygNIlX6ZFiwUj0_PmpAW
+    bytes: 873860912
+    sha256: 257a0396403395f54bb3d60dc920404c95619f9aaf6992c4990081420de5089c
+  - name: part2.tar.gz
+    url: https://drive.google.com/uc?id=19vdaXVRtkP-nyxz1MYwXiFsh_m_OL72b
+    bytes: 458577713
+    sha256: 20b1115b9f0395e37ee8372b7cab98907f5d3eb76764210edf3c93682640d09d
+  - name: part3.tar.gz
+    url: https://drive.google.com/uc?id=1oj9ZWsLV2-k2idoW_nRSrLQLUP3hus3b
+    bytes: 56967299
+    sha256: 64264819b916eddd9ba609ba280adbe41c07daae3085e02b145aeebedaff7930
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        all: 24108
+    loader:
+      image:
+        result: passed
+        compared: 24108
+        missing: 0
+        differ: 0
+    labels:
+      age:
+        result: passed
+        compared: 24108
+        missing: 0
+        differ: 0
+      gender:
+        result: passed
+        compared: 24104
+        missing: 4
+        differ: 0
+      race:
+        result: passed
+        compared: 24104
+        missing: 4
+        differ: 0
+    by_eye:
+      result: not_run

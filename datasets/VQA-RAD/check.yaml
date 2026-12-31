@@ -1,0 +1,44 @@
+check: check/1
+card: tysirai/VQA-RAD@v1
+checks:
+- variant: parquet
+  copy_sha256: 10c208b64d10303f00f5e90f4d5c9cc383d1b6a2be57f9543f25a6a613b8b7ef
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: e9fd66c097fd53a2c68cd0aee2d86fd04f47cfb5
+  compared_with: original
+  originals:
+  - name: VQA_RAD Dataset Public.json
+    url: https://osf.io/download/6qdas/
+    bytes: 1419295
+    sha256: 948b7156059b864cf72344fb10669233526b175c243e5a046d20d4201d297a95
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        train: 1793
+        test: 451
+    loader:
+      image:
+        result: passed
+        compared: 2244
+        missing: 0
+        differ: 0
+      question:
+        result: passed
+        compared: 2244
+        missing: 0
+        differ: 0
+    labels:
+      answer:
+        result: passed
+        compared: 2244
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run
+  note: The images are compared with those of `VQA_RAD Image Folder` of https://osf.io/89kps/. The mirror
+    wrote the texts in lower case and left out 4 repeated questions; the same is done to the official
+    file before the comparison.

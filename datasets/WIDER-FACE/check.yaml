@@ -1,0 +1,103 @@
+check: check/1
+card: tysirai/WIDER-FACE@v2
+checks:
+- variant: files
+  copy_sha256: 7659937f3d509b60817138f0a4b13e92e190590b29de5b219137bc4194f2d3a0
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: e9fd66c097fd53a2c68cd0aee2d86fd04f47cfb5
+  compared_with: original
+  originals:
+  - name: WIDER_train.zip
+    url: https://huggingface.co/datasets/CUHK-CSE/wider_face/resolve/db171f1b7fedf4d3453e81297ff02f9915356d19/data/WIDER_train.zip
+    bytes: 1465602149
+    sha256: e23b76129c825cafae8be944f65310b2e1ba1c76885afe732f179c41e5ed6d59
+  - name: WIDER_val.zip
+    url: https://huggingface.co/datasets/CUHK-CSE/wider_face/resolve/db171f1b7fedf4d3453e81297ff02f9915356d19/data/WIDER_val.zip
+    bytes: 362752168
+    sha256: f9efbd09f28c5d2d884be8c0eaef3967158c866a593fc36ab0413e4b2a58a17a
+  - name: WIDER_test.zip
+    url: https://huggingface.co/datasets/CUHK-CSE/wider_face/resolve/db171f1b7fedf4d3453e81297ff02f9915356d19/data/WIDER_test.zip
+    bytes: 1844140520
+    sha256: 3b0313e11ea292ec58894b47ac4c0503b230e12540330845d70a7798241f88d3
+  - name: wider_face_split.zip
+    url: http://shuoyang1213.me/WIDERFACE/support/bbx_annotation/wider_face_split.zip
+    bytes: 3591642
+    sha256: c7561e4f5e7a118c249e0a5c5c902b0de90bbf120d7da9fa28d99041f68a8a5c
+  - name: eval_tools.zip
+    url: http://shuoyang1213.me/WIDERFACE/support/eval_script/eval_tools.zip
+    bytes: 8447003
+    sha256: 1cf49c8243fa8a1632efe7f6aa09fd7a3994ac838c9008bdbc9dd1d547bb234a
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        train: 12880
+        val: 3226
+        test: 16097
+    loader:
+      image:
+        result: passed
+        compared: 32203
+        missing: 0
+        differ: 0
+    labels:
+      event:
+        result: passed
+        compared: 32203
+        missing: 0
+        differ: 0
+      faces:
+        result: passed
+        compared: 16106
+        missing: 16097
+        differ: 0
+      blur:
+        result: passed
+        compared: 16106
+        missing: 16097
+        differ: 0
+      expression:
+        result: passed
+        compared: 16106
+        missing: 16097
+        differ: 0
+      illumination:
+        result: passed
+        compared: 16106
+        missing: 16097
+        differ: 0
+      invalid:
+        result: passed
+        compared: 16106
+        missing: 16097
+        differ: 0
+      occlusion:
+        result: passed
+        compared: 16106
+        missing: 16097
+        differ: 0
+      pose:
+        result: passed
+        compared: 16106
+        missing: 16097
+        differ: 0
+      easy:
+        result: passed
+        compared: 3226
+        missing: 28977
+        differ: 0
+      medium:
+        result: passed
+        compared: 3226
+        missing: 28977
+        differ: 0
+      hard:
+        result: passed
+        compared: 3226
+        missing: 28977
+        differ: 0
+    by_eye:
+      result: not_run

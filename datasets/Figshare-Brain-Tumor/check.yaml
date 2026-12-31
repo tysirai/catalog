@@ -1,0 +1,55 @@
+check: check/1
+card: tysirai/Figshare-Brain-Tumor@v1
+checks:
+- variant: by-patient
+  copy_sha256: b4deaf765c28eb1324b6beabd2ebcf887e852d8c31e76bcfa19e2a859a8af2a0
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: e9fd66c097fd53a2c68cd0aee2d86fd04f47cfb5
+  compared_with: original
+  originals:
+  - name: brainTumorDataPublic_1-766.zip
+    url: https://ndownloader.figshare.com/files/3381290
+    bytes: 214401279
+    sha256: cdac0a7f4152cb34dd79b13543da96c37a6928ad8cb823e2662150b1a73ade54
+  - name: brainTumorDataPublic_767-1532.zip
+    url: https://ndownloader.figshare.com/files/3381296
+    bytes: 217848429
+    sha256: d18e896d14f7af791cdd3d9b9342f9f974742a06132effde5a5219209862b4ce
+  - name: brainTumorDataPublic_1533-2298.zip
+    url: https://ndownloader.figshare.com/files/3381293
+    bytes: 215563856
+    sha256: 612d9f506c55c54db5f2f38b6d50741ef97a6d7c32b3e1be76e789674a97aefb
+  - name: brainTumorDataPublic_2299-3064.zip
+    url: https://ndownloader.figshare.com/files/3381302
+    bytes: 231679762
+    sha256: 9a673c55d139133cfbc57097bf155b5ac9f33684ee97f40bf2afba332d416a3a
+  - name: cvind.mat
+    url: https://ndownloader.figshare.com/files/7005344
+    bytes: 5736
+    sha256: b4310122ee77e08cab74332c11d77ee4c34754fbcd9d5376cbbb88f7debbd5e8
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        fold1: 542
+        fold2: 679
+        fold3: 572
+        fold4: 628
+        fold5: 643
+    loader:
+      image:
+        result: passed
+        compared: 3064
+        missing: 0
+        differ: 0
+    labels:
+      tumor:
+        result: passed
+        compared: 3064
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run

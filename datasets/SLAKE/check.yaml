@@ -1,0 +1,69 @@
+check: check/1
+card: tysirai/SLAKE@v1
+checks:
+- variant: release
+  copy_sha256: e5ac3a4cc2263805794d4e1982c5c15336f4dbdb3b8721072dbb569003a9fcf7
+  date: '2026-12-31'
+  tysirai: 0.2.0.dev0
+  commit: e9fd66c097fd53a2c68cd0aee2d86fd04f47cfb5
+  compared_with: original
+  originals:
+  - name: train.json
+    url: https://huggingface.co/datasets/BoKelvin/SLAKE/resolve/a9083ce6c34ac3ffb17671a605962924d8a8f9e9/train.json
+    bytes: 2964571
+    sha256: 7a9fb81f9d7bb145c3d7e9bc8d3b9016ba18b6539ea5031a53bae8fd3cd991c3
+  - name: validation.json
+    url: https://huggingface.co/datasets/BoKelvin/SLAKE/resolve/a9083ce6c34ac3ffb17671a605962924d8a8f9e9/validation.json
+    bytes: 639139
+    sha256: 32b016440b0c3be11056a78a18eeab46333268407fbb6e6b32f9f4c2debc50f6
+  - name: test.json
+    url: https://huggingface.co/datasets/BoKelvin/SLAKE/resolve/a9083ce6c34ac3ffb17671a605962924d8a8f9e9/test.json
+    bytes: 635829
+    sha256: 6be8f7b4c5a46cdbc713a5210a25b6ed5aa1fd1574c83cefb4f998131f17c2c3
+  - name: imgs.zip
+    url: https://huggingface.co/datasets/BoKelvin/SLAKE/resolve/a9083ce6c34ac3ffb17671a605962924d8a8f9e9/imgs.zip
+    bytes: 212343373
+    sha256: 44eb7d9214e1ac5b7946e237b669401866df9114fd9a3618c5a84fbffcded0b0
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        train: 4919
+        validation: 1053
+        test: 1061
+    loader:
+      image:
+        result: passed
+        compared: 7033
+        missing: 0
+        differ: 0
+      question:
+        result: passed
+        compared: 7033
+        missing: 0
+        differ: 0
+    labels:
+      answer:
+        result: passed
+        compared: 7033
+        missing: 0
+        differ: 0
+      answer_type:
+        result: passed
+        compared: 7033
+        missing: 0
+        differ: 0
+      content_type:
+        result: passed
+        compared: 7033
+        missing: 0
+        differ: 0
+      qid:
+        result: passed
+        compared: 7033
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run
