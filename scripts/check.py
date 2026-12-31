@@ -110,6 +110,11 @@ beside = 0
 for name, card in cards.items():  # the files beside a card of the format 3
     if card.files is None:
         continue
+    for files in (card.listed, *card.alternative_lists.values()):
+        try:
+            _ = files.files  # a catalog is read without the lists, so they are checked here
+        except Exception as exc:
+            problems.append(str(exc))
     try:
         entries = dataset_entries(Found(card, root / "datasets", True))[0]
         beside += len(entries)
