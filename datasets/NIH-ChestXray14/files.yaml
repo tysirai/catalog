@@ -1,0 +1,16 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/NIH-ChestXray14@v2
+archives:
+  - {name: "images_*.tar.gz", use: extract, only: tree}
+  - {name: "*.csv", use: copy}
+  - {name: "*.txt", use: copy}
+tree:
+  - {path: "images/{patient}_{image_number}.png", field: image}
+  - path: Data_Entry_2017_v2020.csv       # a row per image, its findings in one cell: Mass|Edema, or No Finding
+    table:
+      read: findings.nih14@1
+      of: "images/{name}"
+      columns: {findings: [Atelectasis, Cardiomegaly, Effusion, Infiltration, Mass, Nodule, Pneumonia, Pneumothorax, Consolidation, Edema, Emphysema, Fibrosis, Pleural_Thickening, Hernia]}
+  - {path: train_val_list.txt}           # the official split, already in the list of the card
+  - {path: test_list.txt}
