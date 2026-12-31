@@ -1,0 +1,15 @@
+benchmark: benchmark/2
+name: age/afad-lite
+version: v1
+title: AFAD-Lite, the part of AFAD that the authors also give alone
+dataset: tysirai/AFAD@v1
+defined_by: Niu et al., CVPR 2016; github.com/afad-dataset/tarball-lite, commit a30a0a56
+kind: official
+parts:
+  file: afad-lite.tsv.gz
+  sha256: 36bc186b336dc3ae2043352a8e0b5ce7a7fd4d8cc7f111022547aad7ef6142f6
+  sizes: {lite: 59344}
+folds:
+- {test: [lite]}
+notes:
+- The 59,344 files are equal to those of AFAD-Full. Ages 18 to 39. The authors give no train and test split.

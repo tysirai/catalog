@@ -1,0 +1,105 @@
+card: dataset-card/3
+name: tysirai/B3FD
+version: v1
+title: B3FD, Biometrically Filtered Famous Figure Dataset
+tasks:
+- facial-age-estimation
+lineage:
+  paper: 'Bešenić, Ahlberg and Pandžić, "Picking out the bad apples: unsupervised biometric data filtering for refined age estimation",
+    The Visual Computer, 2022'
+  source: https://github.com/kbesenic/B3FD
+license:
+  name: B3FD terms (academic research only)
+  url: https://github.com/kbesenic/B3FD
+  redistribution: unstated
+  commercial: forbidden
+  checked: '2026-12-30'
+acquire:
+  access: open
+  source: https://github.com/kbesenic/B3FD
+  instructions: '`tysirai data download` gets the photos (5.7 GB) and the tables.'
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - no_redistribution
+  - no_commercial
+  personal_data:
+  - faces
+samples:
+  id: '{path}'
+  media:
+    image: image
+  cluster:
+    unit: person
+    pattern: ^B3FD/([^/]+)/
+layers:
+  age:
+    level: sample
+    type: age.real
+    range:
+    - 1
+    - 101
+    scheme: whole years, from the dates of IMDB-WIKI and CACD
+    coverage: 1.0
+    sensitive: false
+  gender:
+    level: sample
+    type: face.gender
+    values:
+      F: female
+      M: male
+    scheme: from IMDB-WIKI, so only in the split imdb-wiki
+    coverage: 0.6528
+    sensitive: false
+  source:
+    level: sample
+    type: image.source
+    values:
+      IWS: IMDB-WIKI
+      CS: CACD
+    scheme: the dataset that the photo is from, by the list that has it
+    coverage: 1.0
+    sensitive: false
+  name:
+    level: sample
+    type: person.name
+    scheme: name of the person without blanks, the folder of the photo
+    coverage: 1.0
+    sensitive: false
+splits:
+  imdb-wiki:
+    size: 245204
+    official: true
+    note: B3FD-IWS, the photos from IMDB-WIKI.
+  cacd:
+    size: 130388
+    official: true
+    note: B3FD-CS, the photos from CACD.
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: hidden
+  hidden_because: personal data; a path has the name of a person
+  archives:
+    B3FD_images.tar.gz:
+      url: https://ferhr-my.sharepoint.com/:u:/g/personal/kbr122017_fer_hr/EU4lr6xf_ZhBi9vN_i8h_XEB8aB1rCMGyZFGHAN55UHKIg?e=ahc9il&download=1
+      size: 6154540250
+      sha256: 1a2dc5dba4b19e553a132473278cb90eafe424120327c4aa4a39b9961bea3c3e
+    B3FD_metadata.tar.gz:
+      url: https://ferhr-my.sharepoint.com/:u:/g/personal/kbr122017_fer_hr/EcKiZtbTTb5Ep-fN32wCx4oBT8aQlsWhinBPfRhoZ9cGhQ?e=TukFyj&download=1
+      size: 10232332
+      sha256: fb93898aa1fa0160cca0ee450f4e314572a12d4cd7eaba88fdf2eec851c7f31a
+  code: the first 16 characters of the sha256 of the path, a line break and the sha256 of the file
+sha256:
+  files.yaml: 1137db52185900a70dcad51dd590d05577755ea76d5a1fdfc4f6569d6320c95f
+  manifests/release.tsv.gz: db60229c2ea14e68bd23b64d3834bdb3b889760c758639792a309dc861cb3a9b
+notes:
+- The photos are aligned face crops of 256 x 256, made by the authors from IMDB-WIKI and CACD. Joining B3FD with one of them, or with
+  IMDB-Clean, counts photos twice.
+- The page says ages 0 to 100; the table has 1 to 101.
+- 4,926 groups of identical files cover 10,415 photos (`copies.tsv.gz`), and 4,032 of these groups are in the folders of several persons.
+  No group is in both splits, but 1,640 of the 1,831 persons of `cacd` are also in `imdb-wiki`.
+- The authors also give lists of the kept photos of IMDB-WIKI and CACD (B3FD_filtration_lists.tar.gz), which are not read here.

@@ -1,0 +1,23 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/APPA-REAL@v2
+archives:
+  - {name: appa-real-release.zip, use: extract, strip: appa-real-release}
+  - {name: allcategories_trainvalidtest_split.zip, use: extract}    # the extended annotations
+tree:
+  - {path: "{split}/{number}.jpg", field: image}
+  - {path: "{split}/{number}.jpg_face.jpg", field: image_face, read: file}
+  - path: "gt_avg_{split}.csv"            # one row per photo
+    table:
+      of: "{split}/{file_name}"
+      columns: {age: real_age, apparent: apparent_age_avg, apparent_std: apparent_age_std, votes_count: num_ratings}
+  - path: "allcategories_{split}.csv"
+    table:
+      of: "{split}/{file}"
+      columns: {gender: gender, race: race, makeup: makeup, time: time, happiness: happiness}
+  - path: "gt_{split}.csv"                # one row per vote
+    table:
+      of: "{split}/{file_name}"
+      rows: many
+      missing: ["-1"]
+      columns: {votes: apparent_age, voter_age: worker_age, voter_gender: worker_gender}

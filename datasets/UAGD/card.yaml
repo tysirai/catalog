@@ -1,0 +1,107 @@
+card: dataset-card/3
+name: tysirai/UAGD
+version: v1
+title: UAGD, Uniform Age and Gender Dataset
+tasks:
+- facial-age-estimation
+lineage:
+  paper: 'Kong, Luo and Chen, "A Comparison Study: The Impact of Age and Gender Distribution on Age Estimation", MMAsia 2021, https://doi.org/10.1145/3469877.3490576'
+  source: https://github.com/clarkong/UAGD
+license:
+  name: UAGD terms (academic use only)
+  url: https://github.com/clarkong/UAGD
+  redistribution: unstated
+  commercial: forbidden
+  checked: '2026-12-30'
+acquire:
+  access: open
+  source: https://github.com/clarkong/UAGD
+  instructions: '`tysirai data download` gets the archive from Google Drive.'
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - no_redistribution
+  - no_commercial
+  personal_data:
+  - faces
+samples:
+  id: '{path}'
+  media:
+    image: image
+  cluster:
+    unit: photo
+    pattern: _([0-9a-f]{32})_bbox_
+layers:
+  age:
+    level: sample
+    type: age.real
+    range:
+    - 1
+    - 80
+    scheme: whole years, checked by people
+    coverage: 1.0
+    sensitive: false
+  gender:
+    level: sample
+    type: face.gender
+    values:
+      '0': female
+      '1': male
+    scheme: 0 and 1 are the reverse of UTKFace, compared on 5,264 photos that both have
+    coverage: 1.0
+    sensitive: false
+  source:
+    level: sample
+    type: image.source
+    values:
+      utkface: UTKFace
+      agedb: AgeDB
+      appareal: APPA-REAL
+    scheme: the dataset that the photo was taken from
+    coverage: 1.0
+    sensitive: false
+  original:
+    level: sample
+    type: image.source_id
+    scheme: 32 hexadecimal digits in the name, 11,812 of them; the release does not explain them. They are not the MD5 of the file
+    coverage: 1.0
+    sensitive: false
+  box:
+    level: sample
+    type: det.boxes
+    range:
+    - -10000
+    - 10000
+    scheme: 'the face in pixels of the photo: left, top, right, bottom'
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 7851
+    official: true
+  val:
+    size: 4000
+    official: true
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: hidden
+  hidden_because: personal data; a file name has the age and the gender of a person
+  archives:
+    uagd_dataset.zip:
+      url: https://drive.google.com/uc?id=1-69fWaalamYy_tk9SjxwVetGPr26B58U
+      size: 623405420
+      sha256: 5308ac26de243deb6fd44ef3c80915a7c1ce04283825de69a161acb37d47cac2
+  code: the first 16 characters of the sha256 of the path, a line break and the sha256 of the file
+sha256:
+  files.yaml: 99bfedea370f4632a38a6f49a86db8587f2df9601ee384c0e57a3d89927da31e
+  manifests/release.tsv.gz: 53899c7d41c7def5564517d9b6b4d0379a793eb5d4ef0fa321cfc1089307d165
+notes:
+- All photos come from UTKFace (5,274), AgeDB (4,574) and APPA-REAL (2,003). A model trained on one of them has seen test photos, and
+  joining UAGD with them counts photos twice.
+- 5,264 photos are byte for byte in UTKFace; 45 of them have another age here, and 7 another gender.
+- The authors count 11,852 photos; the archive has 11,851. 37 groups of identical files, 76 files, are in copies.tsv.gz; 15 groups are
+  in train and in val.

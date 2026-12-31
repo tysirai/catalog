@@ -1,0 +1,18 @@
+protocols: protocols/1
+dataset: tysirai/WIDER-FACE@v2
+
+detection@v1:
+  title: Face detection, official validation set
+  old_names: [face/wider@v1]
+  task: face-detection
+  data: {split: val}
+  inputs: {images: image}
+  target: faces
+  prediction: boxes
+  detection: {scores: scores, valid: valid}
+  preprocessing: the images as stored in the copy, decoded as RGB, one at a time at their own size; the input size of the detector is part of the model, set by its graph arguments
+  metrics: [ap@easy, ap@medium, ap@hard]
+  primary: ap@hard
+  notes:
+    - The scores are normalized over the whole set, then AP is computed at 1,000 score thresholds with an IoU of 0.5, as the official evaluation.
+    - Faces outside the subset that is scored are ignored; a prediction that matches one is neither a true nor a false positive.

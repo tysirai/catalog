@@ -1,0 +1,34 @@
+# The CACD protocol of the card v1, and age@v2 with the full photo where no face is found.
+protocols: protocols/1
+dataset: tysirai/CACD@v2
+
+fields:
+  face:
+    from: image
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+
+age@v1:
+  title: Age in years, the 120 celebrities of the test split
+  task: facial-age-estimation
+  old_names: [age/cacd@v1]
+  data: {split: test, missing: drop}
+  inputs: {images: face}
+  target: age
+  prediction: age:years
+  clip: [0, 120]
+  metrics: [mae, cs@5]
+  primary: mae
+  score: {age_groups: [0, 13, 20, 30, 40, 50, 60, 70]}
+  notes:
+    - Images where the prefix finds no face are not scored; their share is reported (no_face).
+    - The ages are the year of the photo minus the year of birth; the authors say they are rough.
+
+age@v2:
+  extends: age@v1
+  data: {missing: null}
+  notes:
+    - Photos where no face is found are scored on the full photo.
+    - The ages are the year of the photo minus the year of birth; the authors say they are rough.

@@ -1,0 +1,26 @@
+protocols: protocols/1
+dataset: tysirai/AFAD@v1
+
+fields:
+  face:
+    from: image
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+
+age@v1:
+  title: Age in years, test folders of the 5 splits of Paplham and Franc
+  status: draft
+  task: facial-age-estimation
+  data: {benchmark: age/afad-5splits@v1, fold: each}
+  inputs: {images: face}
+  target: age
+  prediction: age:years
+  clip: [0, 120]
+  metrics: [mae, cs@5]
+  primary: mae
+  score: {folds: mean, by: [gender], age_groups: [0, 20, 30, 40, 50, 60, 70]}
+  notes:
+    - Photos where no face is found are scored on the full photo, which is already a face crop.
+    - Our detector (YuNet) differs from the one of Paplham and Franc (RetinaFace), so the results are not equal to theirs.

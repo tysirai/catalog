@@ -1,0 +1,49 @@
+{
+  "schema": "graph/1",
+  "task": "face/alignment",
+  "inputs": {
+    "images": "image"
+  },
+  "slots": {
+    "detector": "tysirai/YuNet-FaceDet@v2"
+  },
+  "nodes": {
+    "det": {
+      "type": "graph",
+      "source": "${detector}",
+      "args": {
+        "score_threshold": 0.6,
+        "nms_threshold": 0.3,
+        "max_size": 640
+      },
+      "inputs": {
+        "images": "images"
+      }
+    },
+    "keep": {
+      "type": "face.KeepOne@1",
+      "inputs": {
+        "boxes": "det:boxes",
+        "landmarks": "det:landmarks",
+        "valid": "det:valid"
+      }
+    },
+    "align": {
+      "type": "face.Align5@1",
+      "args": {
+        "crop_size": 224,
+        "margin": 0.4
+      },
+      "inputs": {
+        "images": "images",
+        "landmarks": "keep:landmarks",
+        "found": "keep:found"
+      }
+    }
+  },
+  "outputs": {
+    "faces": "align:faces",
+    "found": "keep:found",
+    "landmarks": "keep:landmarks"
+  }
+}

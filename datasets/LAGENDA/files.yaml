@@ -1,0 +1,18 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/LAGENDA@v1
+archives:
+  - {name: lag_benchmark.zip, use: extract, only: tree}     # it also has a __MACOSX file for each photo
+  - {name: lagenda_annotation.csv, use: copy}
+tree:
+  - {path: "lag_benchmark/{number}.jpg", field: image, labels: in the name}
+  - path: lagenda_annotation.csv                             # one row per person of a photo
+    table:
+      of: "{img_name}"
+      rows: many
+      missing: ["-1"]
+      columns:
+        ages: age
+        genders: gender
+        face_boxes: [face_x0, face_y0, face_x1, face_y1]
+        person_boxes: [person_x0, person_y0, person_x1, person_y1]

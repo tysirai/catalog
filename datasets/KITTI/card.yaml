@@ -60,14 +60,21 @@ samples:
       stored: float32
       fields: {x: m, y: m, z: m, reflectance: null}
       sensor: &hdl64
-        beams: [2, 1.67, 1.33, 1, 0.67, 0.33, 0, -0.33, -0.67, -1, -1.33, -1.67, -2, -2.33, -2.67,
-          -3, -3.33, -3.66, -4, -4.33, -4.66, -5, -5.33, -5.66, -6, -6.33, -6.66, -7, -7.33,
-          -7.66, -8, -8.33, -8.83, -9.33, -9.83, -10.33, -10.83, -11.33, -11.83, -12.33,
-          -12.83, -13.33, -13.83, -14.33, -14.83, -15.33, -15.83, -16.33, -16.83, -17.33,
-          -17.83, -18.33, -18.83, -19.33, -19.83, -20.33, -20.83, -21.33, -21.83, -22.33,
-          -22.83, -23.33, -23.83, -24.33]
+        beams: [1.937, 1.574, 1.305, 0.872, 0.579, 0.181, -0.089, -0.452, -0.803, -1.201, -1.494,
+          -1.833, -2.208, -2.547, -2.874, -3.236, -3.539, -3.936, -4.216, -4.588, -4.914, -5.251,
+          -5.611, -5.958, -6.329, -6.676, -6.999, -7.287, -7.679, -8.058, -8.31, -8.711, -9.026,
+          -9.574, -10.062, -10.471, -10.957, -11.599, -12.115, -12.562, -13.041, -13.485, -14.048,
+          -14.598, -15.189, -15.657, -16.176, -16.554, -17.188, -17.731, -18.323, -18.798, -19.32,
+          -19.737, -20.222, -20.788, -21.316, -21.935, -22.438, -22.856, -23.323, -23.971, -24.507,
+          -24.999]
+        heights: [0.209, 0.209, 0.208, 0.208, 0.207, 0.207, 0.206, 0.206, 0.206, 0.205, 0.205,
+          0.204, 0.204, 0.204, 0.203, 0.203, 0.203, 0.202, 0.202, 0.201, 0.201, 0.201, 0.2, 0.2,
+          0.2, 0.2, 0.199, 0.199, 0.199, 0.198, 0.198, 0.198, 0.126, 0.125, 0.125, 0.125, 0.124,
+          0.124, 0.124, 0.123, 0.123, 0.123, 0.122, 0.122, 0.122, 0.121, 0.121, 0.121, 0.12, 0.12,
+          0.12, 0.119, 0.119, 0.119, 0.118, 0.118, 0.118, 0.118, 0.117, 0.117, 0.117, 0.117, 0.116,
+          0.116]
         rows: nearest
-        columns: 2083
+        columns: 2149
         azimuth: [180, -180]
         range: [0.9, 120]
     velodyne_odometry:
@@ -213,17 +220,18 @@ notes:
   on another.'
 - Of the 200 training images of the 2015 benchmarks (stereo, flow, semantics), the official mapping names
   the recording of 142, and 93 of these are also in object_train.
-- 'sensor: a Velodyne HDL-64E at 10 Hz with x forward, y left and z up (paper of 2013). The beam angles
-  are the nominal ones of the HDL-64E S2 manual (32 from 2 to -8.33 degrees in steps of 1/3, 32 from -8.83
-  to -24.33 in steps of 1/2), not measured on the scans. That the scanner is an S2 is taken from its 26.8
-  degrees of vertical field of view. A calibration file of an S2 on the KITTI site differs from these angles
-  by up to 0.68 degrees; the site does not say that it belongs to the recordings. The range (0.9 to 120
-  m) and the 2,083 points of a beam per turn at 10 Hz are of the same manual; the paper gives an angular
-  resolution of 0.09 degrees, which would be more columns.'
-- 'sensor, limits: the lasers do not start at one point, and their heights are not published for this scanner,
-  so `heights` is not given. The rows are therefore approximate: simulated with the angles and heights
-  of the calibration file above, more than half of the points get the row of another beam, by one row
-  at 50 m and up to four rows at 3 m, and 3 to 7 of the 64 rows stay empty. Do not compare results that
-  depend on the exact row until the angles are measured on the scans.'
+- 'sensor: a Velodyne HDL-64E at 10 Hz with x forward, y left and z up (paper of 2013). The angles and
+  the heights of the beams were measured on 2026-12-29 on the raw recordings 2011_09_26_drive_0001 and
+  0002 (184 scans): a scan holds the beams one after another, from the highest to the lowest, and a line
+  was fitted to the points of each beam. The two recordings differ by at most 0.003 degrees and less than
+  1 mm. The calibration file of an S2 on the KITTI site has the same angles within 0.004 degrees, so
+  it is of this scanner. The 2,149 columns are 360 degrees divided by the mean step of 0.1675 degrees between
+  two points of a beam. The range (0.9 to 120 m) is that of the HDL-64E S2 manual.'
+- 'sensor, limits: the values were checked on all five recording days, with every scan of 2011_09_26_drive_0001
+  and 0002, 2011_09_28_drive_0171, 2011_09_29_drive_0026, 2011_09_30_drive_0016 and 2011_10_03_drive_0047
+  (1,487 scans): over 99.99 percent of the points get the row of their own beam. One scan has only 49 beams
+  and was left out, so do not take the row from the order of the points. The scans of the odometry benchmark
+  (velodyne_odometry) have the same scanner but are corrected for the motion of the car; they were not tested.
+  A turn starts forward, so the first and the last points of a scan meet in the middle of the image.'
 - The depth benchmarks have over 93 thousand depth maps on the raw recordings, by their official page; their
   frames were not counted, so their train and validation parts are not splits here.

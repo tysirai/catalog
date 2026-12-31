@@ -1,0 +1,40 @@
+# The AgeDB protocols of the card v1, and age@v3 with the full photo where no face is found.
+protocols: protocols/1
+dataset: tysirai/AgeDB@v2
+
+fields:
+  face:                          # one aligned face per photo, as for UTKFace
+    from: image
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+
+age@v1:
+  title: Age in years, test folders of the 5 subject-exclusive splits of Paplham and Franc
+  task: facial-age-estimation
+  old_names: [age/agedb@v1]
+  data: {benchmark: age/agedb-5splits@v1, fold: each, missing: drop}
+  inputs: {images: face}
+  target: age
+  prediction: age:years
+  preprocessing: the images as stored in the copy, decoded as RGB; the prefix detects one face per image with YuNet (the largest face) and aligns it by its 5 landmarks to a 224 x 224 crop with a margin of 0.4; the model gets the uint8 crops
+  clip: [0, 120]
+  metrics: [mae, cs@5]
+  primary: mae
+  score: {folds: mean, age_groups: [0, 13, 20, 30, 40, 50, 60, 70]}
+  notes:
+    - Images where the prefix finds no face are not scored; their share is reported (no_face).
+    - Our detector (YuNet) differs from the one of Paplham and Franc (RetinaFace), so the results are not equal to theirs.
+
+age@v2:
+  extends: age@v1
+  old_names: [age/agedb@v2]
+  score: {by: [gender]}
+
+age@v3:
+  extends: age@v2
+  data: {missing: null}
+  notes:
+    - Photos where no face is found are scored on the full photo.
+    - Our detector (YuNet) differs from the one of Paplham and Franc (RetinaFace), so the results are not equal to theirs.

@@ -1,0 +1,36 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/IMDB-Clean@v2
+archives:
+  - {name: imdb_train_new.csv, use: copy, into: csvs}
+  - {name: imdb_valid_new.csv, use: copy, into: csvs}
+  - {name: imdb_test_new.csv, use: copy, into: csvs}
+  - {name: imdb_train_new_1024.csv, use: copy, into: csvs}
+  - {name: imdb_valid_new_1024.csv, use: copy, into: csvs}
+  - {name: imdb_test_new_1024.csv, use: copy, into: csvs}
+  - {name: imdb_1024_retinaface_predictions.csv, use: copy, into: csvs}
+  - {name: "imdb_{part}.tar", use: extract, only: listed}      # IMDB-Clean uses 285,946 of the photos of IMDB-WIKI
+  - {name: jpg.zip, use: extract, into: crops}                 # the alternative `cropped`
+tree:
+  - {path: "imdb/{folder:2}/{identity}_{photo}_{birth}_{year:4}.jpg", field: image, labels: in the name}
+  - path: "csvs/imdb_{split}_new.csv"                          # one row per face
+    table:
+      of: "imdb/{filename}"
+      columns:
+        age: age
+        gender: gender
+        box: [x_min, y_min, x_max, y_max]
+        head_roll: head_roll
+        head_yaw: head_yaw
+        head_pitch: head_pitch
+  - path: "csvs/imdb_{split}_new_1024.csv"                     # about the crops of the authors
+    table:
+      of: "imdb/{filename}"
+      columns: {crop_box: [x_min, y_min, x_max, y_max]}
+  - path: csvs/imdb_1024_retinaface_predictions.csv            # about the same crops
+    table:
+      of: "imdb/{filename}"
+      columns:
+        crop_found_box: [xmin, ymin, xmax, ymax]
+        crop_found_score: confidence
+        crop_points: [[lefteye_x, lefteye_y], [righteye_x, righteye_y], [nose_x, nose_y], [leftmouth_x, leftmouth_y], [rightmouth_x, rightmouth_y]]

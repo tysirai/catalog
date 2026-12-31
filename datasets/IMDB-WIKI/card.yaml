@@ -1,0 +1,209 @@
+card: dataset-card/3
+name: tysirai/IMDB-WIKI
+version: v1
+title: IMDB-WIKI, photos of known persons with the birth date
+tasks:
+- facial-age-estimation
+lineage:
+  paper: Rothe, Timofte and Van Gool, "Deep Expectation of Real and Apparent Age from a Single Image Without Facial Landmarks", IJCV
+    2018, https://doi.org/10.1007/s11263-016-0940-3
+  source: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/
+license:
+  name: IMDB-WIKI terms (academic research only)
+  url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/
+  redistribution: unstated
+  commercial: forbidden
+  checked: '2026-12-30'
+acquire:
+  access: open
+  source: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/
+  instructions: '`tysirai data download` gets the photos and the two tables (289 GB).'
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - no_redistribution
+  - no_commercial
+  personal_data:
+  - faces
+samples:
+  id: '{path}'
+  media:
+    image: image
+  cluster:
+    unit: person
+    pattern: /((?:nm)?[0-9]+)_[^/]*$
+layers:
+  birth:
+    level: sample
+    type: person.birth
+    range:
+    - 0
+    - 800000
+    scheme: birth date as the day number of MATLAB, column dob; some are wrong
+    coverage: 1.0
+    sensitive: false
+  year:
+    level: sample
+    type: image.year
+    range:
+    - 1900
+    - 2100
+    scheme: year of the photo, column photo_taken
+    coverage: 1.0
+    sensitive: false
+  gender:
+    level: sample
+    type: face.gender
+    values:
+      '0.0': female
+      '1.0': male
+    scheme: column gender
+    coverage: 0.98
+    sensitive: false
+  name:
+    level: sample
+    type: person.name
+    scheme: name of the person; 124 photos of Wikipedia have none
+    coverage: 1.0
+    sensitive: false
+  face_box:
+    level: sample
+    type: det.boxes
+    range:
+    - -100000
+    - 100000
+    scheme: 'column face_location: left, top, right, bottom in pixels from 1; the whole photo where no face was found'
+    coverage: 1.0
+    sensitive: false
+  face_score:
+    level: sample
+    type: det.scores
+    range:
+    - -10
+    - 10
+    scheme: score of the face detector; no value where it found no face
+    coverage: 0.8
+    sensitive: false
+  second_face_score:
+    level: sample
+    type: det.scores
+    range:
+    - -10
+    - 10
+    scheme: score of the second face; no value when there is none
+    coverage: 0.4
+    sensitive: false
+  celebrity:
+    level: sample
+    type: person.id
+    range:
+    - 1
+    - 20284
+    scheme: column celeb_id, only in the split imdb
+    coverage: 0.88
+    sensitive: false
+splits:
+  imdb:
+    size: 460723
+    official: true
+    note: Photos of the 100,000 most popular actors of IMDb.
+  wiki:
+    size: 62328
+    official: true
+    note: Photos of the pages of persons in Wikipedia.
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: hidden
+  hidden_because: personal data; a file name has the birth date of a person
+  archives:
+    imdb_0.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_0.tar
+      size: 28708782080
+      sha256: fb593bdef37685bf9b8bee23a934f0cd0132968a3060697c0d1743b1017a9242
+    imdb_1.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_1.tar
+      size: 27734599680
+      sha256: d79a34efed7d7aa407045991144bc74f74aaa5bab793177d5c9c6af8fddc7106
+    imdb_2.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_2.tar
+      size: 29475174400
+      sha256: 12153910668fdba051172df4c98f59de51c03828ad6f222ee65af5704df4de28
+    imdb_3.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_3.tar
+      size: 30881392640
+      sha256: dda3d23b16530b4d5f43b18dfc2dab40900ff07247076eb47ee12463a46d383c
+    imdb_4.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_4.tar
+      size: 27863429120
+      sha256: 0f9734113c7c6193470be4f798351f659f01b5e2dd11acb4e38931b5251b450a
+    imdb_5.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_5.tar
+      size: 30502092800
+      sha256: 60f034f3f8bf22b2179b55779db09f1264b7cd7e0a3c301e8f8b6b63a41075cb
+    imdb_6.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_6.tar
+      size: 28542679040
+      sha256: d8af3518fc1fdb3f4dcc25fc3b61fce4bca43a50af611cab011e8438ea8e768b
+    imdb_7.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_7.tar
+      size: 28599234560
+      sha256: 74255acb8aa4a1ae4e4b0dc21d3daa01e941bd8b035e37445473b34d80b235ea
+    imdb_8.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_8.tar
+      size: 27647651840
+      sha256: d01382347a3de7ce37e353b5e3425b2e4ede6910e04726ef161ef7eaf9c9fac3
+    imdb_9.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_9.tar
+      size: 25642557440
+      sha256: de75c1d7a01e4b2892448a3e852e4605754b80149e424340e37169a99fdfa450
+    imdb_meta.tar:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_meta.tar
+      size: 22937600
+      sha256: c32713eefdf07aa667c143eba6dcfaed7b0035628877e1cd7778fb14dcf2b74f
+    wiki.tar.gz:
+      url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/wiki.tar.gz
+      size: 3157487479
+      sha256: 3ddbb7d4aa9f1f2f4bcebb03eecb473f75a20b47c09a030cdde0f9c6120f8c5f
+  code: the first 16 characters of the sha256 of the path, a line break and the sha256 of the file
+sha256:
+  files.yaml: 69b899747dd623f7ab9023eec4f69be27217e8c8a190a9a1ea32be9e5fb2d0a1
+  manifests/release.tsv.gz: 88a749c0d50f933bff79fdf86effae362fbd71a3601a7487847d9a7756e1ae8f
+alternatives:
+  cropped:
+    what: the faces that the authors cut out with a margin of 40%
+    url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/
+    by: the authors
+    same_as_official: true
+    archives:
+      imdb_crop.tar:
+        url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/imdb_crop.tar
+        size: 7012157440
+        sha256: 604aa17ed89eee1364ec4b8107030278b5bba96ddd81506746c0fabce6c87025
+      wiki_crop.tar:
+        url: https://data.vision.ee.ethz.ch/cvl/rrothe/imdb-wiki/static/wiki_crop.tar
+        size: 811315200
+        sha256: bdf7daecaf76d97ef0fed0fe3230a852ddb1814cf0ad20680f382ec29b6ca5e5
+    checked: 2026-12-30
+    field: image_cropped
+    files:
+      list: manifests/cropped.tsv.gz
+      sha256: 7c5b532eeccd55f55b986d566b70f0404f97346d1a50c69c3d7e549ca243ab50
+      tree:
+      - imdb_crop/*/*.jpg
+      - wiki_crop/*/*.jpg
+      samples:          # the photo of each crop, so the crops work without the photos on the disk
+      - imdb/*/*.jpg
+      - wiki/*/*.jpg
+notes:
+- 'The labels are not checked: the authors took the photo with the strongest face as the person of the page. A gender is missing on
+  11,105 photos, and no face was found on 80,318.'
+- The derived field `age` follows the authors. 129 photos have no valid birth date, 1,819 would have an age below 0 and 523 above 100;
+  they have no age.
+- '109,917 groups of identical files cover 274,768 photos (`copies.tsv.gz`), and 109,256 of these groups are listed under several persons
+  with different ages: a photo of several actors is there once for each of them. The largest group has 8,070 files. A random 80/20 division
+  by person that keeps identical files puts 50.1% of the test photos of `imdb` in train as identical files (16.2% for `wiki`).'
+- IMDB-Clean, B3FD and other sets are made from these photos. Joining them counts photos twice.

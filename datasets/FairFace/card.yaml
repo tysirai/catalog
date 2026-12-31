@@ -1,0 +1,122 @@
+card: dataset-card/3
+name: tysirai/FairFace
+version: v1
+title: FairFace, faces balanced over seven race groups
+tasks:
+- facial-age-estimation
+lineage:
+  paper: 'Karkkainen and Joo, "FairFace: Face Attribute Dataset for Balanced Race, Gender, and Age for Bias Measurement and Mitigation",
+    WACV 2021, 1548-1558'
+  source: https://github.com/joojs/fairface
+license:
+  name: CC BY 4.0
+  url: https://github.com/joojs/fairface
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-30'
+acquire:
+  access: open
+  source: https://github.com/joojs/fairface
+  instructions: '`tysirai data download` gets the two archives and the two label files from Google Drive.'
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - commercial
+  - redistribution
+  personal_data:
+  - faces
+samples:
+  id: '{path}'
+  media:
+    image: image
+    image_wide: image
+layers:
+  age_group:
+    level: sample
+    type: age.group
+    values:
+      0-2: 0-2
+      3-9: 3-9
+      10-19: 10-19
+      20-29: 20-29
+      30-39: 30-39
+      40-49: 40-49
+      50-59: 50-59
+      60-69: 60-69
+      more than 70: more than 70
+    scheme: nine groups that people chose; the release has no exact age
+    coverage: 1.0
+    sensitive: false
+  gender:
+    level: sample
+    type: face.gender
+    values:
+      Male: male
+      Female: female
+    scheme: column gender, chosen by people
+    coverage: 1.0
+    sensitive: false
+  race:
+    level: sample
+    type: face.ethnicity
+    values:
+      White: White
+      Black: Black
+      Latino_Hispanic: Latino_Hispanic
+      East Asian: East Asian
+      Southeast Asian: Southeast Asian
+      Indian: Indian
+      Middle Eastern: Middle Eastern
+    scheme: seven groups, column race, chosen by people
+    coverage: 1.0
+    sensitive: true
+  service_test:
+    level: sample
+    type: face.subset
+    values:
+      'True': 'yes'
+      'False': 'no'
+    scheme: 'column service_test: the part balanced over race that the authors used to test commercial services'
+    coverage: 1.0
+    sensitive: false
+splits:
+  train:
+    size: 86744
+    official: true
+  val:
+    size: 10954
+    official: true
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: hidden
+  hidden_because: the photos are personal data; a file name is only a number, the names are hidden by the common rule
+  archives:
+    fairface-img-margin025-trainval.zip:
+      url: https://drive.google.com/uc?id=1Z1RqRo0_JiavaZw2yzZG6WETdZQ8qX86
+      size: 578232678
+      sha256: 654c9b042def71b70a63b4920b05ced0a5489dcfaee75ca5ab5f5583fe451801
+    fairface-img-margin125-trainval.zip:
+      url: https://drive.google.com/uc?id=1g7qNOZz9wC7OfOhcPqH1EZ5bk1UFGmlL
+      size: 2094293825
+      sha256: 033bb5c7ff6d2a24501f9b24c132e6b11702267d6776b19295231b4e36f7bb2b
+    fairface_label_train.csv:
+      url: https://drive.google.com/uc?id=1i1L3Yqwaio7YSOCj7ftgk8ZZchPG7dmH
+      size: 3793020
+      sha256: 90624451f2214ae1aa84021ae51c19ce45a375bd0bff901b935feadc59514795
+    fairface_label_val.csv:
+      url: https://drive.google.com/uc?id=1wOdja-ezstMEp81tX1a-EYkFebev4h7D
+      size: 447631
+      sha256: 19906f6917373dc19385e23ff0bacb75767fd0f99569ae6201d268af33d4c96b
+  code: the first 16 characters of the sha256 of the path, a line break and the sha256 of the file
+sha256:
+  files.yaml: 4eb387a706756c59d42e08deeb165ecd221d329eb2bd05c5859b7b58d1456117
+  manifests/release.tsv.gz: be3e5cda5631ec57ef3f817ad9bee61e77e02077b773922623e2904a787b93f7
+notes:
+- '`image` is the crop with padding 0.25 (224 x 224), `image_wide` the one with padding 1.25 (448 x 448), both aligned with dlib by
+  the authors.'
+- 158 groups of identical files, 319 files, are in copies.tsv.gz; 21 groups are in train and in val.
+- The authors keep the test split back; it is not in the release.

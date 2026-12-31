@@ -1,9 +1,9 @@
-card: dataset-card/2
+card: dataset-card/3
 name: tysirai/UTKFace
-version: v1
+version: v2
 title: UTKFace
 tasks:
-- face/age/real
+- facial-age-estimation
 lineage:
   paper: Zhang, Song and Qi, "Age Progression/Regression by Conditional Adversarial Autoencoder", CVPR
     2017, https://doi.org/10.1109/CVPR.2017.463
@@ -13,12 +13,12 @@ license:
   url: https://susanqq.github.io/UTKFace/
   redistribution: unstated
   commercial: forbidden
-  checked: '2026-12-05'
+  checked: '2026-12-30'
 acquire:
   access: open
   source: https://susanqq.github.io/UTKFace/
-  instructions: Download the in-the-wild images (parts 1 to 3, 1.3 GB) from the Google Drive link of the
-    page.
+  instructions: Download part1.tar.gz, part2.tar.gz and part3.tar.gz from the link "In-the-wild Faces" of the
+    page and extract them into one folder.
 governance:
   status: active
   access: public
@@ -30,103 +30,101 @@ governance:
   - faces
   - ethnicity
 samples:
-  id: '{path}'
+  id: '{path}'                  # made on your disk, never in a public file
   media:
     image: image
 layers:
   age:
     level: sample
     type: age.real
-    scheme: age 0 to 116, first field of the file name [age]_[gender]_[race]_[date&time].jpg; estimated
+    range: [1, 116]
+    scheme: age 1 to 116, first field of the file name [age]_[gender]_[race]_[date&time].jpg; estimated
       by DEX and checked by a human
     coverage: 1.0
     sensitive: false
   gender:
     level: sample
     type: face.gender
+    values: {'0': male, '1': female}
     scheme: 'second field of the file name: 0 male, 1 female'
     coverage: 0.9998
     sensitive: false
   race:
     level: sample
     type: face.ethnicity
+    values: {'0': White, '1': Black, '2': Asian, '3': Indian, '4': Others}
     scheme: 'third field of the file name: 0 White, 1 Black, 2 Asian, 3 Indian, 4 Others'
     coverage: 0.9998
     sensitive: true
 splits:
-  folder0:
-    size: 2411
-    official: false
-    note: Folder 0 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-  folder1:
-    size: 2411
-    official: false
-    note: Folder 1 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-  folder2:
-    size: 2411
-    official: false
-    note: Folder 2 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-  folder3:
-    size: 2411
-    official: false
-    note: Folder 3 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-  folder4:
-    size: 2411
-    official: false
-    note: Folder 4 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-  folder5:
-    size: 2411
-    official: false
-    note: Folder 5 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-  folder6:
-    size: 2411
-    official: false
-    note: Folder 6 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-  folder7:
-    size: 2410
-    official: false
-    note: Folder 7 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-  folder8:
-    size: 2410
-    official: false
-    note: Folder 8 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-  folder9:
-    size: 2410
-    official: false
-    note: Folder 9 of the 10 folders of the split files of Paplham and Franc (CVPR 2024), github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases
-      at commit 9be639bc.
-variants:
-  release:
-    format: image-folder
-    labels: age.utkface
-    columns:
-      image: path
-      age: age
-      gender: gender
-      race: race
-    manifest:
-      path: manifests/release.tsv
-      sha256: 7368e21b210629ebd0f5ee7cc34abe9cc22713245f7512c3f23e5af45ecf3810
+  all:
+    size: 24108
+    official: true
+    note: The whole release, part1 to part3. The authors give no train or test split.
+files:                            # one copy, so no `variants`
+  format: image-folder
+  tree: files.yaml                # also reads the labels from the names
+  list: manifests/release.tsv.gz
+  names: hidden
+  hidden_because: personal data; a file name has the age, the gender and the race
+  code: the first 16 characters of the sha256 of the path, a line break and the sha256 of the file
+  archives:
+    part1.tar.gz:
+      url: https://drive.google.com/uc?id=1mb5Z24TsnKI3ygNIlX6ZFiwUj0_PmpAW
+      size: 873860912
+      sha256: 257a0396403395f54bb3d60dc920404c95619f9aaf6992c4990081420de5089c
+    part2.tar.gz:
+      url: https://drive.google.com/uc?id=19vdaXVRtkP-nyxz1MYwXiFsh_m_OL72b
+      size: 458577713
+      sha256: 20b1115b9f0395e37ee8372b7cab98907f5d3eb76764210edf3c93682640d09d
+    part3.tar.gz:
+      url: https://drive.google.com/uc?id=1oj9ZWsLV2-k2idoW_nRSrLQLUP3hus3b
+      size: 56967299
+      sha256: 64264819b916eddd9ba609ba280adbe41c07daae3085e02b145aeebedaff7930
+sha256:            # a changed file is a new card version; protocols, check, evidence and copies are outside
+  files.yaml: a65a55deccda30065b8cb4d785f5984cf916551b629b3ca558a7c41bdd0f6762
+  manifests/release.tsv.gz: 58ee6d0ce792dec71e259d98eefffc6db82978c78f40e07f61756fc85e208cd6
+same_samples:                     # earlier versions with the same sample ids, for the leak check; outside the hash
+  v1: {splits: age/utkface-5splits@v1}    # folder0 to folder9 were splits of v1, they are parts there now
+alternatives:                     # not from the authors, never used unless asked for; outside the hash of the card
+  cropped:
+    what: aligned and cropped faces, 200 x 200, 23,708 images
+    url: https://huggingface.co/datasets/py97/UTKFace-Cropped
+    revision: e80f21fb21fa3631380c3cb634b79be3ac2f4cba
+    by: py97, not the authors
+    replaces: the aligned and cropped faces, whose official link is gone
+    same_as_official: unknown     # true, false or unknown; no official file is left to compare with
+    differs: 402 photos have no crop, and 2 crops have no photo with the same name
+    license_note: the page says MIT, but its author does not own the data; follow the UTKFace terms
+    archives:
+      UTKFace.tar.gz:
+        url: https://huggingface.co/datasets/py97/UTKFace-Cropped/resolve/e80f21fb21fa3631380c3cb634b79be3ac2f4cba/UTKFace.tar.gz
+        size: 106634631
+        sha256: 2c0655397b498e81b82d685ee74bee8c2e4364a5897caf3afec6ea48929024a7
+    checked: '2026-12-30'
+    field: image_cropped          # the name of these images as a field of a sample
+    files:
+      list: manifests/cropped.tsv.gz    # size, code, and the code of the photo with the same name
+      sha256: 7d8fb0191010862bc198851565ee6eb6ff4ed0f5655f487b79e8871a90dc75d5
+      tree: ["UTKFace/{age}_*.chip.jpg"]
 notes:
-- 4 of the 24,107 file names have no gender or race field (61_3_20170109150557335.jpg,
-  61_1_20170109142408075.jpg, 39_1_20170116174525125.jpg, 53__0_20170116184028385.jpg); their gender and
-  race are missing.
+- 'One image of part3 has no dot before "jpg" in its name. 9 other names do not follow the pattern: 4 of
+  them have no gender or race field, so their gender and race are missing.'
+- 'All other files have the ending .jpg, except one with .pg. Inside, 24,085 are JPEG (11 of them
+  grayscale), 19 PNG and 3 MPO. The median size is 558 x 643 pixels.'
+- 'The website says ages 0 to 116. The file names have 1 to 116.'
+- 'The same photo is in the release several times: 316 groups of identical files (645 images), and 618 groups
+  (1,273 images) with resized and recompressed copies. 562 of the 618 groups are in more than one of the 10
+  folders of Paplham and Franc, and 392 have different ages. The groups are in copies.tsv.gz. They were found with a hash of the picture on
+  2026-12-30; 24 random pairs that are not identical files were looked at, and all were copies. The search
+  does not find every copy.'
+- 'No longer available on 2026-12-30: the aligned and cropped faces, the 68 landmarks and the Matlab demo.
+  Their links on the page and in the README give 404. A copy of the cropped faces is in alternatives.'
 - The authors ask to cite the CVPR 2017 paper; the dataset has no paper of its own.
 - The images come from the web and their copyright stays with their owners; the authors remove images
   on request.
 - The GitHub repository linked by the page (susanqq/UTKFace) returns 404; the README is at github.com/aicip/UTKFace.
-- 'no_subject_ids: the images carry no identity, so its folders cannot be subject-exclusive.'
-- The folders cover the 24,107 in-the-wild images (parts 1 to 3); the aligned and cropped faces are another
-  set of files.
+- 'no_subject_ids: the images carry no identity, so no split of it can be subject-exclusive.'
 - 'The maintainer''s results labelled crops-2021 were made on face crops of this dataset, following the protocol
   of Bekhouche et al., Expert Systems with Applications 80, 297-310, 2017 (MTCNN of facenet-pytorch, 160 x 160
   crops; dlib CNN detector when MTCNN finds no face; the whole image when neither does). The crops and their

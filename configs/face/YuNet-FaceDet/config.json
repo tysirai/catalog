@@ -24,5 +24,10 @@
     "landmarks": "detect:landmarks",
     "scores": "detect:scores",
     "valid": "detect:valid"
+  },
+  "params": {
+    "score_threshold": "detect.score_threshold",
+    "nms_threshold": "detect.nms_threshold",
+    "max_size": "detect.max_size"
   }
 }

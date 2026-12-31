@@ -1,0 +1,87 @@
+# age@v1, age@v2 and age-groups@v1 score the same images as the protocols of the card v1. age@v3 is new. The others use the full photo or the crops.
+protocols: protocols/1
+dataset: tysirai/UTKFace@v2
+
+fields:                          # fields made from other fields; every protocol here can use them, and a person too
+  face:                          # one aligned face per photo
+    from: image
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found                 # false: no face was found; the full photo is used, unless a protocol says `missing: drop`
+    when: once
+  face_cropped:                  # the same, from the crops of the alternative `cropped`
+    from: image_cropped
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+
+age@v1:
+  title: Age in years, test folders of the 5 splits of Paplham and Franc
+  task: facial-age-estimation
+  old_names: [age/utkface@v1]
+  data: {benchmark: age/utkface-5splits@v1, fold: each, missing: drop}    # as in the published results: a photo without a face is not scored
+  inputs: {images: face}         # the cropped face
+  target: age
+  prediction: age:years
+  preprocessing: the images as stored in the copy, decoded as RGB; the prefix detects one face per image with YuNet (the largest face) and aligns it by its 5 landmarks to a 224 x 224 crop with a margin of 0.4; the model gets the uint8 crops
+  clip: [0, 120]
+  metrics: [mae, cs@5]
+  primary: mae
+  score: {folds: mean, age_groups: [0, 13, 20, 30, 40, 50, 60, 70]}
+  notes:
+    - Images where the prefix finds no face are not scored; their share is reported (no_face).
+    - Our detector (YuNet) differs from the one of Paplham and Franc (RetinaFace), so the results are not equal to theirs.
+
+age@v2:                          # only what differs from v1
+  extends: age@v1
+  old_names: [age/utkface@v2]
+  score: {by: [gender, race]}    # read by the evaluator only, the model never sees them
+
+age@v3:                          # no test image with a copy outside its test set
+  extends: age@v2
+  title: Age in years, 5 test sets without copies
+  data: {benchmark: age/utkface-5splits@v2, missing: null}    # the default: a photo without a face is scored on the full photo
+  notes:
+    - Photos where no face is found are scored on the full photo, scaled into the size of a face with black borders.
+    - Our detector (YuNet) differs from the one of Paplham and Franc (RetinaFace), so the results are not equal to theirs.
+
+age-full@v1:                     # the full photo in place of the face
+  extends: age@v1
+  status: draft
+  title: Age in years from the full photo, the same test sets
+  data: {missing: null}
+  inputs: {images: image}
+  preprocessing: the images as stored in the copy, decoded as RGB
+  notes: null
+
+age-cropped@v1:                  # the crops of the alternative `cropped`, not from the authors
+  extends: age@v1
+  status: draft
+  title: Age in years from the aligned and cropped faces of py97/UTKFace-Cropped, the same test sets
+  data: {missing: drop}          # 402 photos of the release have no crop; written again, since it matters here
+  inputs: {images: image_cropped}
+  preprocessing: the crops of 200 x 200 pixels as stored, decoded as RGB; no face detection
+  notes:
+    - Test images without a crop are left out, so the scores are not comparable with those of age@v1.
+    - It is not known whether the crops are the files of the authors.
+    - The age models of TysirAI expect the faces of the field `face`, so they score badly on the crops as stored; age-cropped-aligned@v1 is for them.
+
+age-cropped-aligned@v1:          # the crops, detected and aligned like the photos of age@v1
+  extends: age-cropped@v1
+  title: Age in years from the faces of py97/UTKFace-Cropped, aligned like in age@v1, the same test sets
+  inputs: {images: face_cropped}
+  preprocessing: the crops of 200 x 200 pixels as stored, decoded as RGB; the prefix detects and aligns the face like in age@v1
+  notes:
+    - Test images without a crop are left out, so the scores are not comparable with those of age@v1.
+
+age-groups@v1:
+  extends: age@v1
+  title: Age as one of the 9 FairFace classes, the same images
+  old_names: [age/utkface-groups@v1]
+  prediction: age:group
+  classes: [0, 3, 10, 20, 30, 40, 50, 60, 70]
+  clip: null                     # null removes what v1 has
+  metrics: [class_accuracy, one_off]
+  primary: class_accuracy
+  score: {age_groups: null}
