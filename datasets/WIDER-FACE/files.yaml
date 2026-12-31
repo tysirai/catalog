@@ -1,0 +1,21 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/WIDER-FACE@v2
+archives:
+  - {name: "WIDER_*.zip", use: extract, only: tree}
+  - {name: wider_face_split.zip, use: extract, only: tree}
+  - {name: eval_tools.zip, use: extract, only: tree}         # the lists of the Easy, Medium and Hard faces
+tree:
+  - {path: "WIDER_{split}/images/{event}--*/*.jpg", field: image, labels: in the name}
+  - path: "wider_face_split/wider_face_{split}_bbx_gt.txt"   # a name, the number of faces, a line for each; none for test
+    table:
+      read: boxes.wider@1
+      of: "WIDER_{split}/images/{name}"
+      rows: many
+      columns: {faces: [x, y, w, h], blur: blur, expression: expression, illumination: illumination, invalid: invalid, occlusion: occlusion, pose: pose}
+  - path: eval_tools/ground_truth/wider_easy_val.mat
+    table: {read: boxes.wider_subset@1, of: "WIDER_val/images/{name}.jpg", rows: many, columns: {easy: index}}
+  - path: eval_tools/ground_truth/wider_medium_val.mat
+    table: {read: boxes.wider_subset@1, of: "WIDER_val/images/{name}.jpg", rows: many, columns: {medium: index}}
+  - path: eval_tools/ground_truth/wider_hard_val.mat
+    table: {read: boxes.wider_subset@1, of: "WIDER_val/images/{name}.jpg", rows: many, columns: {hard: index}}

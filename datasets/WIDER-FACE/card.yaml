@@ -1,25 +1,24 @@
-card: dataset-card/2
+card: dataset-card/3
 name: tysirai/WIDER-FACE
-version: v1
-title: WIDER FACE, validation set
+version: v2
+title: WIDER FACE
 tasks:
-- face/detection
+- face-detection
 lineage:
   paper: 'Yang, Luo, Loy and Tang, "WIDER FACE: A Face Detection Benchmark", CVPR 2016'
-  source: https://huggingface.co/datasets/CUHK-CSE/wider_face
+  source: http://shuoyang1213.me/WIDERFACE/
   images: WIDER dataset (images of 61 event classes)
 license:
   name: CC-BY-NC-ND-4.0
   url: https://huggingface.co/datasets/CUHK-CSE/wider_face
   redistribution: allowed
   commercial: forbidden
-  checked: '2026-12-07'
+  checked: '2026-12-31'
 acquire:
   access: open
-  source: https://huggingface.co/datasets/CUHK-CSE/wider_face
-  instructions: Download data/WIDER_val.zip (362,752,168 bytes) of the dataset repository at revision
-    db171f1b7fedf4d3453e81297ff02f9915356d19 and unzip it; the copy is the folder that holds WIDER_val.
-    The ground truth of the evaluation is read by the face pack (label reader face.wider).
+  source: http://shuoyang1213.me/WIDERFACE/
+  instructions: '`tysirai data download` gets the photos from the Hugging Face repository that the page links, and the labels and the
+    evaluation tools from the page.'
 governance:
   status: active
   access: public
@@ -33,55 +32,212 @@ samples:
   media:
     image: image
 layers:
-  faces:
+  event:
     level: sample
-    type: det.boxes
-    scheme: 'every annotated face as x, y, w, h in pixels, from wider_face_val.mat of the evaluation tools
-      (39,708 faces)'
+    type: image.scene
+    values:
+      '0': Parade
+      '1': Handshaking
+      '2': Demonstration
+      '3': Riot
+      '4': Dancing
+      '5': Car Accident
+      '6': Funeral
+      '7': Cheering
+      '8': Election Campain
+      '9': Press Conference
+      '10': People Marching
+      '11': Meeting
+      '12': Group
+      '13': Interview
+      '14': Traffic
+      '15': Stock Market
+      '16': Award Ceremony
+      '17': Ceremony
+      '18': Concerts
+      '19': Couple
+      '20': Family Group
+      '21': Festival
+      '22': Picnic
+      '23': Shoppers
+      '24': Soldier Firing
+      '25': Soldier Patrol
+      '26': Soldier Drilling
+      '27': Spa
+      '28': Sports Fan
+      '29': Students Schoolkids
+      '30': Surgeons
+      '31': Waiter Waitress
+      '32': Worker Laborer
+      '33': Running
+      '34': Baseball
+      '35': Basketball
+      '36': Football
+      '37': Soccer
+      '38': Tennis
+      '39': Ice Skating
+      '40': Gymnastics
+      '41': Swimming
+      '42': Car Racing
+      '43': Row Boat
+      '44': Aerobics
+      '45': Balloonist
+      '46': Jockey
+      '47': Matador Bullfighter
+      '48': Parachutist Paratrooper
+      '49': Greeting
+      '50': Celebration Or Party
+      '51': Dresses
+      '52': Photographers
+      '53': Raid
+      '54': Rescue
+      '55': Sports Coach Trainer
+      '56': Voter
+      '57': Angler
+      '58': Hockey
+      '59': people
+      '61': Street Battle
+    scheme: the event class, the folder of the photo
     coverage: 1.0
+    sensitive: false
+  faces:
+    level: instance
+    type: det.boxes
+    range:
+    - 0
+    - 10000
+    scheme: every labelled face as x, y, w, h in pixels, x and y of the corner at the top left
+    coverage: 0.5001
+    sensitive: false
+  blur:
+    level: instance
+    type: face.blur
+    values:
+      '0': clear
+      '1': normal
+      '2': heavy
+    scheme: of each face
+    coverage: 0.5001
+    sensitive: false
+  expression:
+    level: instance
+    type: face.expression
+    values:
+      '0': typical
+      '1': exaggerated
+    scheme: of each face
+    coverage: 0.5001
+    sensitive: false
+  illumination:
+    level: instance
+    type: face.illumination
+    values:
+      '0': normal
+      '1': extreme
+    scheme: of each face
+    coverage: 0.5001
+    sensitive: false
+  invalid:
+    level: instance
+    type: det.ignore
+    values:
+      '0': 'no'
+      '1': 'yes'
+    scheme: 'of each face: yes for a face that the authors call invalid'
+    coverage: 0.5001
+    sensitive: false
+  occlusion:
+    level: instance
+    type: face.occlusion
+    values:
+      '0': none
+      '1': partial
+      '2': heavy
+    scheme: of each face
+    coverage: 0.5001
+    sensitive: false
+  pose:
+    level: instance
+    type: face.pose
+    values:
+      '0': typical
+      '1': atypical
+    scheme: of each face
+    coverage: 0.5001
     sensitive: false
   easy:
-    level: sample
+    level: instance
     type: det.subset
-    scheme: 0-based indices into faces of the faces of the Easy subset (wider_easy_val.mat, 7,211 faces)
-    coverage: 1.0
+    range:
+    - 0
+    - 10000
+    scheme: places in `faces`, from 0, of the 7,211 faces that the Easy subset of the evaluation scores
+    coverage: 0.1002
     sensitive: false
   medium:
-    level: sample
+    level: instance
     type: det.subset
-    scheme: 0-based indices into faces of the faces of the Medium subset (wider_medium_val.mat, 13,319
-      faces)
-    coverage: 1.0
+    range:
+    - 0
+    - 10000
+    scheme: places in `faces`, from 0, of the 13,319 faces that the Medium subset of the evaluation scores
+    coverage: 0.1002
     sensitive: false
   hard:
-    level: sample
+    level: instance
     type: det.subset
-    scheme: 0-based indices into faces of the faces of the Hard subset (wider_hard_val.mat, 31,958 faces)
-    coverage: 1.0
+    range:
+    - 0
+    - 10000
+    scheme: places in `faces`, from 0, of the 31,958 faces that the Hard subset of the evaluation scores
+    coverage: 0.1002
     sensitive: false
 splits:
+  train:
+    size: 12880
+    official: true
   val:
     size: 3226
     official: true
-    note: The validation set; the test boxes are not released.
-variants:
-  official:
-    format: image-folder
-    labels: face.wider
-    columns:
-      image: path
-      faces: faces
-      easy: easy
-      medium: medium
-      hard: hard
-    manifest:
-      path: manifests/val.tsv
-      sha256: f3c8456a33268e4a1f4413093a8721443a3464afff74c0a7a0e4260dace930f2
+  test:
+    size: 16097
+    official: true
+    note: The authors keep the labels of the faces back.
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: readable
+  archives:
+    WIDER_train.zip:
+      url: https://huggingface.co/datasets/CUHK-CSE/wider_face/resolve/db171f1b7fedf4d3453e81297ff02f9915356d19/data/WIDER_train.zip
+      size: 1465602149
+      sha256: e23b76129c825cafae8be944f65310b2e1ba1c76885afe732f179c41e5ed6d59
+    WIDER_val.zip:
+      url: https://huggingface.co/datasets/CUHK-CSE/wider_face/resolve/db171f1b7fedf4d3453e81297ff02f9915356d19/data/WIDER_val.zip
+      size: 362752168
+      sha256: f9efbd09f28c5d2d884be8c0eaef3967158c866a593fc36ab0413e4b2a58a17a
+    WIDER_test.zip:
+      url: https://huggingface.co/datasets/CUHK-CSE/wider_face/resolve/db171f1b7fedf4d3453e81297ff02f9915356d19/data/WIDER_test.zip
+      size: 1844140520
+      sha256: 3b0313e11ea292ec58894b47ac4c0503b230e12540330845d70a7798241f88d3
+    wider_face_split.zip:
+      url: http://shuoyang1213.me/WIDERFACE/support/bbx_annotation/wider_face_split.zip
+      size: 3591642
+      sha256: c7561e4f5e7a118c249e0a5c5c902b0de90bbf120d7da9fa28d99041f68a8a5c
+    eval_tools.zip:
+      url: http://shuoyang1213.me/WIDERFACE/support/eval_script/eval_tools.zip
+      size: 8447003
+      sha256: 1cf49c8243fa8a1632efe7f6aa09fd7a3994ac838c9008bdbc9dd1d547bb234a
+sha256:
+  files.yaml: bb964aedeaeae348c337d4900201cc8b1f31473222d449dad77bac6b58600650
+  manifests/release.tsv.gz: 0602f8655a23f4cb13c3b1cc1dd78251c69f3ca0d7f1f232c5d455e94fbd7a88
+same_samples:
+  v1: {}
 notes:
-- The license is the one of the Hugging Face card of CUHK-CSE/wider_face (CC BY-NC-ND 4.0), the repository
-  linked by the official homepage; the homepage itself could not be read on 2026-12-07 (TLS error).
-- The Easy, Medium and Hard lists are the ground-truth files of the official evaluation tools; they are not
-  in the Hugging Face copy. The face pack reads them from biubug6/Pytorch_Retinaface (widerface_evaluate/ground_truth,
-  MIT repository; the license of the files themselves is not stated) at commit b984b4b775b2c4dced95c1eadd195a5c7d32a60b,
-  checked against their SHA-256.
-- Faces outside a subset are ignored when that subset is scored (7,750 of the 39,708 faces are in no subset).
+- 'train has 159,420 faces and val 39,708. 4 photos of train have no face: their lists are empty, not missing.'
+- '27 faces of train and 11 of val have a width or a height of 0; they are as the authors wrote them. The label file and the evaluation
+  file of val differ in one box: the width of face 7 (from 0) of 39_Ice_Skating_iceskiing_39_583.jpg is 0 in the first and -2 in the
+  second. v1 has the second.'
+- 'The evaluation of the authors ignores the faces outside the subset that is scored: 7,750 of the 39,708 faces of val are in no subset.'
+- 12 groups of identical files, 24 files, are in copies.tsv.gz; 5 groups are in more than one split.
