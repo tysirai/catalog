@@ -27,6 +27,7 @@ from tysirai.catalog.benchmarks import Benchmark  # noqa: E402
 from tysirai.catalog.cards import earlier_cards, load_catalog  # noqa: E402
 from tysirai.catalog.checks import copy_hash, load_checks, mark  # noqa: E402
 from tysirai.catalog.evidence import load_evidence  # noqa: E402
+from tysirai.catalog.groups import NotListed, groups_across_splits  # noqa: E402
 from tysirai.catalog.names import load_names  # noqa: E402
 from tysirai.catalog.protocols import dataset_entries, read_benchmark  # noqa: E402
 from tysirai.catalog.tiers import Found  # noqa: E402
@@ -203,6 +204,25 @@ if checks_read:
     checked = {(card.name, card.version) for card, _ in checks.values()}
     without = sum((card.name, card.version) not in checked for card in cards.values())
     print(f"{without} datasets have no check.yaml")
+# One person or patient in two splits: reported, no problem of the catalog. Numbers only, since a
+# group can have the name of a person.
+not_compared: dict[str, list[str]] = {}
+for card in cards.values():
+    try:
+        pairs = groups_across_splits(card)
+    except NotListed as exc:
+        not_compared.setdefault(str(exc), []).append(card.short_name)
+        continue
+    found = [pair for pair in pairs if pair.groups]
+    unit = card.cluster.unit
+    print(f"{card.name}@{card.version}: groups ({unit}) in both splits for {len(found)} of {len(pairs)} pairs of splits")
+    for pair in found:
+        print(
+            f"  {pair.one}, {pair.two}: {len(pair.groups)} groups, "
+            f"{len(pair.rows)} of the {card.splits[pair.two].size} samples of {pair.two}"
+        )
+for reason, names in not_compared.items():
+    print(f"groups not checked, {reason}: {', '.join(names)}")
 for p in problems:
     print(p)
 sys.exit(1 if problems else 0)
