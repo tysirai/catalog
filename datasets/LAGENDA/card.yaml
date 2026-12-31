@@ -1,0 +1,102 @@
+card: dataset-card/3
+name: tysirai/LAGENDA
+version: v1
+title: LAGENDA, Layer Age and Gender Dataset
+tasks:
+- facial-age-estimation
+lineage:
+  paper: 'Kuprashevich and Tolstykh, "MiVOLO: Multi-input Transformer for Age and Gender Estimation", 2023, https://arxiv.org/abs/2307.04616'
+  source: https://wildchlamydia.github.io/lagenda/
+license:
+  name: CC BY 2.0
+  url: https://wildchlamydia.github.io/lagenda/
+  redistribution: allowed
+  commercial: allowed
+  checked: '2026-12-30'
+acquire:
+  access: open
+  source: https://wildchlamydia.github.io/lagenda/
+  instructions: '`tysirai data download` gets the archive (51 GB) and the annotations from Google Drive.'
+governance:
+  status: active
+  access: public
+  allowed_uses:
+  - research
+  - commercial
+  - redistribution
+  personal_data:
+  - faces
+samples:
+  id: '{path}'
+  media:
+    image: image
+layers:
+  number:
+    level: sample
+    type: image.source_id
+    scheme: name of the photo in Open Images
+    coverage: 1.0
+    sensitive: false
+  ages:
+    level: instance
+    type: age.apparent
+    range:
+    - 0
+    - 95
+    scheme: whole years, from several people for each person; no value for the 263,317 faces and persons that were only detected
+    coverage: 1.0
+    sensitive: false
+  genders:
+    level: instance
+    type: face.gender
+    values:
+      F: female
+      M: male
+    scheme: chosen by people; no value where the age has none
+    coverage: 1.0
+    sensitive: false
+  face_boxes:
+    level: instance
+    type: det.boxes
+    range:
+    - 0
+    - 1280
+    scheme: 'the face in pixels: left, top, right, bottom, found by the detector of the authors'
+    coverage: 1.0
+    sensitive: false
+  person_boxes:
+    level: instance
+    type: det.boxes
+    range:
+    - 0
+    - 1280
+    scheme: the whole person in pixels, in the same order
+    coverage: 1.0
+    sensitive: false
+splits:
+  all:
+    size: 67159
+    official: true
+    note: The authors use the whole set as a test set.
+files:
+  format: image-folder
+  tree: files.yaml
+  list: manifests/release.tsv.gz
+  names: hidden
+  hidden_because: photos of persons; the common rule hides the names
+  archives:
+    lag_benchmark.zip:
+      url: https://drive.google.com/uc?id=1QXO0NlkABPZT6x1_0Uc2i6KAtdcrpTbG
+      size: 50573002321
+      sha256: d0eb5245a71207f2caaada027167f4a2308b440ed462a0e79488b6fd9414252b
+    lagenda_annotation.csv:
+      url: https://drive.google.com/uc?id=1mNYjYFb3MuKg-OL1UISoYsKObMUllbJx
+      size: 24843169
+      sha256: 65e011b749d07df5310226d4790f045995dc8eb9d0add7fd9172b8c5c4fe1466
+  code: the first 16 characters of the sha256 of the path, a line break and the sha256 of the file
+sha256:
+  files.yaml: 4f3af1da2eee89e0b377074b27f2e0d45b9768d862fc9f8323fbd4831be628c9
+  manifests/release.tsv.gz: 4cb89cb9f93b1fe397f591c44bdeb5625611507442f5df836996f08ca3679795
+notes:
+- A sample is a photo, and its labels are lists with one item per person. 84,192 persons have an age and a gender.
+- The order of the items is the same in the four lists.

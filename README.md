@@ -7,7 +7,7 @@ models, kept outside the code and the package.
 
 | Folder | Content |
 |---|---|
-| `datasets/` | Dataset cards (`<name>/card.yaml`), with their splits files and manifests, and optionally `evidence.yaml`: the address, the date and the SHA-256 of the license text that was read, and `clusters.tsv`: the slide or the image of each sample, when the sample id does not name it. No data. |
+| `datasets/` | Dataset cards (`<name>/card.yaml`), with their splits files and manifests, and optionally `evidence.yaml`: the address, the date and the SHA-256 of the license text that was read, and `clusters.tsv`: the slide or the image of each sample, when the sample id does not name it. A card of the format `dataset-card/3` also has `files.yaml` (the folder tree, and where each label is read), `manifests/` (the list of the files, by size and code), `protocols.yaml` (the protocols of this dataset) and `copies.tsv.gz` (groups of the same photo). No data. |
 | `benchmarks/<domain>/` | Benchmarks, `<name>-<version>.yaml`: named and cited splits of one dataset (official parts or files of sample ids), with their split files. |
 | `protocols/<pack>/` | Evaluation protocols, `<name>-<version>.yaml`, and their prefix graphs. |
 | `boards/` | Leaderboard specifications. |

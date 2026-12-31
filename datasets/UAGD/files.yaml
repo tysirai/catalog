@@ -1,0 +1,9 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/UAGD@v1
+archives:
+  - {name: uagd_dataset.zip, use: extract}
+tree:
+  - path: "uagd_dataset/{split}/age_{age}_gender_{gender}_{source}_{original}_bbox_{x1}_{y1}_{x2}_{y2}.jpg"
+    field: image
+    labels: {age: age, gender: gender, source: source, original: original, box: [x1, y1, x2, y2]}

@@ -1,0 +1,20 @@
+benchmark: benchmark/2
+name: age/afad-5splits
+version: v1
+title: AFAD, test folders of the 5 splits of Paplham and Franc
+dataset: tysirai/AFAD@v1
+defined_by: Paplham and Franc, CVPR 2024; the split files at github.com/paplhjak/Facial-Age-Estimation-Benchmark-Databases, commit 9be639bc
+kind: official
+parts:
+  file: afad-folders.tsv.gz
+  sha256: c4b9e22b5d388e8b599602cea7660618e710daff1908d6960584a75e1a3d0409
+  sizes: {folder0: 16506, folder1: 16561, folder2: 16477, folder3: 16608, folder4: 16574, folder5: 16488, folder6: 16554, folder7: 16572, folder8: 16580, folder9: 16581}
+folds:
+- {test: [folder8, folder9]}
+- {test: [folder0, folder1]}
+- {test: [folder2, folder3]}
+- {test: [folder3, folder4]}
+- {test: [folder4, folder5]}
+notes:
+- The faces of one photo are always in the same folder. Persons are not known.
+- Folds 2 and 3 share folder 3, and folders 6 and 7 are never tested, as in the README of the split repository. So the scores can be averaged, but not pooled.

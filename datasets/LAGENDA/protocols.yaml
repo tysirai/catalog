@@ -1,0 +1,12 @@
+protocols: protocols/1
+dataset: tysirai/LAGENDA@v1
+
+fields:
+  face:
+    from: image
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+
+# No protocol yet: a protocol scores one age per sample, and a photo here has several persons.

@@ -1,0 +1,25 @@
+protocols: protocols/1
+dataset: tysirai/FairFace@v1
+
+fields:
+  face:
+    from: image
+    model: tysirai/YuNet-FaceCrop@v1
+    output: faces
+    found: found
+    when: once
+  youngest:
+    from: age_group
+    map: {0-2: 0, 3-9: 3, 10-19: 10, 20-29: 20, 30-39: 30, 40-49: 40, 50-59: 50, 60-69: 60, more than 70: 70}
+
+age-groups@v1:
+  title: The nine age groups, official val split
+  status: draft
+  task: facial-age-estimation
+  data: {split: val}
+  inputs: {images: face}
+  target: youngest                 # the first age of the group
+  prediction: age:group
+  classes: [0, 3, 10, 20, 30, 40, 50, 60, 70]
+  metrics: [class_accuracy, one_off]
+  primary: class_accuracy          # no score per gender and race: that exists for mae only

@@ -1,0 +1,16 @@
+# Where things are. The complete list is in manifests/.
+files: files/1
+card: tysirai/B3FD@v1
+archives:
+  - {name: B3FD_images.tar.gz, use: extract}
+  - {name: B3FD_metadata.tar.gz, use: extract}
+tree:
+  - {path: "B3FD/{name}/*.jpg", field: image, labels: in the name}
+  - path: B3FD_metadata/B3FD_age.csv                         # a blank between the columns, no header
+    table: {of: "B3FD/{A}", header: false, separator: blanks, columns: {age: B}}
+  - path: B3FD_metadata/B3FD-IMDB_age_gender.csv
+    table: {of: "B3FD/{A}", header: false, separator: blanks, columns: {gender: C}}
+  - path: B3FD_metadata/B3FD-WIKI_age_gender.csv
+    table: {of: "B3FD/{A}", header: false, separator: blanks, columns: {gender: C}}
+  - path: "B3FD_metadata/B3FD-{source}_age.csv"               # one file for each source, with the ages again
+    table: {of: "B3FD/{A}", header: false, separator: blanks, columns: {source: source}}
