@@ -143,7 +143,9 @@ for name, card in cards.items():  # the files beside a card of the format 3
             problems.append(f"{name}: copies.tsv.gz: {len(unknown)} codes not in the list")
 for path in sorted((root / "boards").glob("*.yaml")):
     try:
-        load_board(path)
+        # Boards of TysirAI rank published TysirAI models only (tysirai#1162).
+        if getattr(load_board(path), "outside", None):
+            raise ValueError("outside: models of other libraries are not on a board of this catalog")
     except Exception as exc:
         problems.append(f"{path.relative_to(root)}: {exc}")
 evidence: dict = {}
