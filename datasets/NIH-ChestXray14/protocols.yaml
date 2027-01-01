@@ -1,0 +1,53 @@
+protocols: protocols/1
+dataset: tysirai/NIH-ChestXray14@v2
+
+findings@v1:
+  title: NIH ChestX-ray14, official test split
+  old_names:
+  - cxr/nih14@v1
+  task: medical/classification/multilabel
+  data:
+    split: test
+  inputs:
+    images: image
+  target: findings
+  prediction: multilabel:probs
+  preprocessing: the PNG images as stored, decoded as RGB (three equal channels), one at a time at 1024 x 1024; resizing, normalization and the
+    choice of channels are part of the model, and its card states them
+  classes:
+  - Atelectasis
+  - Cardiomegaly
+  - Effusion
+  - Infiltration
+  - Mass
+  - Nodule
+  - Pneumonia
+  - Pneumothorax
+  - Consolidation
+  - Edema
+  - Emphysema
+  - Fibrosis
+  - Pleural_Thickening
+  - Hernia
+  metrics:
+  - auroc_mean
+  - auroc_atelectasis
+  - auroc_cardiomegaly
+  - auroc_effusion
+  - auroc_infiltration
+  - auroc_mass
+  - auroc_nodule
+  - auroc_pneumonia
+  - auroc_pneumothorax
+  - auroc_consolidation
+  - auroc_edema
+  - auroc_emphysema
+  - auroc_fibrosis
+  - auroc_pleural_thickening
+  - auroc_hernia
+  primary: auroc_mean
+  notes:
+  - The scores are compared at the AUROC level, so a model may give probabilities or logits.
+  - Three test images form four pixel-identical pairs with training images (see the card); they are kept, so the split is the official one, and
+    a model trained on train_val has seen them.
+  - A model trained on a random split of all images (as several CheXNet reimplementations) has seen test images; its board row is flagged.
