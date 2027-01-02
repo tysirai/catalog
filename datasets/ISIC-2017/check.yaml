@@ -1,0 +1,41 @@
+check: check/1
+card: tysirai/ISIC-2017@v1
+checks:
+- variant: release
+  copy_sha256: 8562d386c1b2028eab4e03cf009dc752c9a7c9e2bad48e194b0af4b87c343001
+  date: '2027-01-02'
+  tysirai: 0.2.1.dev0
+  commit: b32d3d64a777e96a5ac332b0422dace2047ecabc
+  compared_with: original
+  originals:
+  - name: ISIC-2017_Test_v2_Data.zip
+    url: https://isic-archive.s3.amazonaws.com/challenges/2017/ISIC-2017_Test_v2_Data.zip
+    bytes: 5826753548
+    sha256: fee6006e774c7f46fc806f3af7f54af6d5f7d3c8ce65e992edff52915902f14f
+  - name: ISIC-2017_Test_v2_Part1_GroundTruth.zip
+    url: https://isic-archive.s3.amazonaws.com/challenges/2017/ISIC-2017_Test_v2_Part1_GroundTruth.zip
+    bytes: 19120388
+    sha256: 027abe293f3344bff7e346f95986d449a4776d5b7d2bc0ee809bc44cc175faaa
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        test: 600
+    loader:
+      image:
+        result: passed
+        compared: 600
+        missing: 0
+        differ: 0
+    labels:
+      mask:
+        result: passed
+        compared: 600
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run
+  note: 'The official page gives no checksum: the sizes are those of its server. The copy has the test
+    split only.'

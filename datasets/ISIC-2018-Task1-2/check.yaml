@@ -1,0 +1,41 @@
+check: check/1
+card: tysirai/ISIC-2018-Task1-2@v1
+checks:
+- variant: release
+  copy_sha256: 93a89587da2b69e3c1e630c387700d7083304e7cc0f65cace762e42789c7e065
+  date: '2027-01-02'
+  tysirai: 0.2.1.dev0
+  commit: b32d3d64a777e96a5ac332b0422dace2047ecabc
+  compared_with: original
+  originals:
+  - name: ISIC2018_Task1-2_Test_Input.zip
+    url: https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task1-2_Test_Input.zip
+    bytes: 2370457338
+    sha256: e59ae1f69f4ed16f09db2cb1d76c2a828487b63d28f6ab85997f5616869b127d
+  - name: ISIC2018_Task1_Test_GroundTruth.zip
+    url: https://isic-archive.s3.amazonaws.com/challenges/2018/ISIC2018_Task1_Test_GroundTruth.zip
+    bytes: 9680101
+    sha256: 2e8f6edce454a5bdee52485e39f92bd6eddf357e81f39018d05512175238ef82
+  steps:
+    files:
+      result: passed
+    count:
+      result: passed
+      found:
+        test: 1000
+    loader:
+      image:
+        result: passed
+        compared: 1000
+        missing: 0
+        differ: 0
+    labels:
+      mask:
+        result: passed
+        compared: 1000
+        missing: 0
+        differ: 0
+    by_eye:
+      result: not_run
+  note: 'The official page gives no checksum: the sizes are those of its server. The copy has the test
+    split only.'
